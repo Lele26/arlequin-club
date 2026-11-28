@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.car {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    "aile-avg  capot  aile-avd"
+    "porte-avg toit   porte-avd"
+    "porte-arg toit   porte-ard"
+    "aile-arg  hayon  aile-ard";
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 3 / 4;
+  margin-inline: auto;
+}
+
+.car-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+              filter 0.35s ease;
+
+  span {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.55rem, 1.4vw, 0.8rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  &.is-clicked {
+    filter: brightness(1.25);
+  }
+}

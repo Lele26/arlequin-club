@@ -1,0 +1,12 @@
+<div class="car" aria-hidden="true">
+  @for (p of panels(); track p.pos; let i = $index) {
+    <div class="car-panel"
+         [class.is-clicked]="p.clicked"
+         [style.grid-area]="p.pos"
+         [style.background-color]="p.hex"
+         [style.transform]="parallax(i)"
+         (click)="onPanelClick(i)">
+      <span>{{ p.label }}</span>
+    </div>
+  }
+</div>

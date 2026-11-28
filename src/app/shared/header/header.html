@@ -1,0 +1,20 @@
+<header id="site-header">
+  <a routerLink="/" class="site-logo" (click)="close()">
+    <span class="logo-text"><em>c</em><em>l</em><em>i</em><em>o</em> arlequin<span class="dot">.</span></span>
+  </a>
+
+  <nav id="primary-nav" aria-label="Navigation principale">
+    <ul id="nav-menu" class="nav-links" [class.is-open]="open()">
+      <li><a routerLink="/" (click)="close()">accueil.</a></li>
+      <li><a routerLink="/blog" (click)="close()">le blog.</a></li>
+      <li><a routerLink="/raids" (click)="close()">les raids.</a></li>
+      <li><a routerLink="/sponsors" (click)="close()">sponsors.</a></li>
+      <li><a routerLink="/" fragment="contact" (click)="close()">contact.</a></li>
+    </ul>
+  </nav>
+
+  <button class="nav-burger" [class.is-open]="open()" (click)="toggle()"
+          [attr.aria-expanded]="open()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
