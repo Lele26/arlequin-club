@@ -3,15 +3,20 @@ import { DOCUMENT } from '@angular/common';
 import { ColorName, PALETTE, hexOf, pickOtherColor } from '../palette';
 
 interface Panel {
-  pos: string;       // nom de la zone de la grille
+  id: string;
   label: string;
-  hex: string;       // couleur actuelle
+  hex: string;
   clicked: boolean;
+  d: string;     // tracé SVG de la pièce
+  lx: number;    // position du libellé
+  ly: number;
+  rot: number;   // rotation du libellé (les pièces étroites sont lues à la verticale)
 }
 
-const makePanel = (pos: string, label: string, color: ColorName): Panel => ({
-  pos, label, hex: hexOf(color), clicked: false,
-});
+const make = (
+  id: string, label: string, color: ColorName,
+  d: string, lx: number, ly: number, rot = 0,
+): Panel => ({ id, label, hex: hexOf(color), clicked: false, d, lx, ly, rot });
 
 @Component({
   selector: 'app-car-panels',
@@ -22,17 +27,31 @@ export class CarPanels {
   private document = inject(DOCUMENT);
 
   panels = signal<Panel[]>([
-    makePanel('aile-avg',  'AILE AVG',  'rouge'),
-    makePanel('capot',     'CAPOT',     'bleu'),
-    makePanel('aile-avd',  'AILE AVD',  'jaune'),
-    makePanel('porte-avg', 'PORTE AVG', 'vert'),
-    makePanel('toit',      'TOIT',      'orange'),
-    makePanel('porte-avd', 'PORTE AVD', 'violet'),
-    makePanel('porte-arg', 'PORTE ARG', 'bleu'),
-    makePanel('porte-ard', 'PORTE ARD', 'rouge'),
-    makePanel('aile-arg',  'AILE ARG',  'jaune'),
-    makePanel('hayon',     'HAYON',     'violet'),
-    makePanel('aile-ard',  'AILE ARD',  'vert'),
+    make('aile-avg', 'AILE AVG', 'rouge',
+      'M86 30 L78 165 L38 165 Q28 165 28 155 L28 100 Q30 50 66 32 Q76 28 86 30 Z', 55, 98, -90),
+    make('capot', 'CAPOT', 'bleu',
+      'M92 26 Q150 18 208 26 L216 165 L84 165 Z', 150, 95),
+    make('aile-avd', 'AILE AVD', 'jaune',
+      'M214 30 L222 165 L262 165 Q272 165 272 155 L272 100 Q270 50 234 32 Q224 28 214 30 Z', 245, 98, 90),
+
+    make('porte-avg', 'PORTE AVG', 'vert',
+      'M76 171 L38 171 Q28 171 28 181 L28 312 L76 312 Z', 52, 242, -90),
+    make('toit', 'TOIT', 'orange',
+      'M84 171 L216 171 L218 422 L82 422 Z', 150, 296),
+    make('porte-avd', 'PORTE AVD', 'violet',
+      'M224 171 L262 171 Q272 171 272 181 L272 312 L224 312 Z', 248, 242, 90),
+
+    make('porte-arg', 'PORTE ARG', 'bleu',
+      'M76 318 L28 318 L28 422 L76 422 Z', 52, 370, -90),
+    make('porte-ard', 'PORTE ARD', 'rouge',
+      'M224 318 L272 318 L272 422 L224 422 Z', 248, 370, 90),
+
+    make('aile-arg', 'AILE ARG', 'jaune',
+      'M28 428 L76 428 L80 522 Q45 518 34 480 Q28 455 28 428 Z', 52, 468, -90),
+    make('hayon', 'HAYON', 'violet',
+      'M84 428 L216 428 L212 522 Q150 534 88 522 Z', 150, 472),
+    make('aile-ard', 'AILE ARD', 'vert',
+      'M272 428 L224 428 L220 522 Q255 518 266 480 Q272 455 272 428 Z', 248, 468, 90),
   ]);
 
   onPanelClick(index: number): void {
@@ -66,6 +85,6 @@ export class CarPanels {
 
   parallax(index: number): string {
     const dir = index % 2 === 0 ? 1 : -1;
-    return `translateY(${dir * this.scrollY() * 0.04}px)`;
+    return `translateY(${dir * this.scrollY() * 0.02}px)`;
   }
 }

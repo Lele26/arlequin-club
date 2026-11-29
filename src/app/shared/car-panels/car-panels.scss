@@ -4,42 +4,49 @@
 }
 
 .car {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr 1fr;
-  grid-template-rows: repeat(4, 1fr);
-  grid-template-areas:
-    "aile-avg  capot  aile-avd"
-    "porte-avg toit   porte-avd"
-    "porte-arg toit   porte-ard"
-    "aile-arg  hayon  aile-ard";
-  gap: 6px;
-  width: 100%;
-  max-width: 480px;
-  aspect-ratio: 3 / 4;
+  display: block;
+  height: min(640px, calc(100dvh - 160px));
+  aspect-ratio: 300 / 560;
+  width: auto;
+  max-width: 100%;
   margin-inline: auto;
+  overflow: visible;
 }
 
-.car-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
+.wheel {
+  fill: #1b1b1b;
+  stroke: #3a3a3a;
+  stroke-width: 1.5;
+}
+
+.panel {
   cursor: pointer;
-  user-select: none;
-  transition: background-color 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-              filter 0.35s ease;
 
-  span {
-    font-family: 'Space Mono', monospace;
-    font-size: clamp(0.55rem, 1.4vw, 0.8rem);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.9);
-    text-align: center;
-    padding: 0 4px;
+  path {
+    transition: fill 0.35s cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  &.is-clicked {
-    filter: brightness(1.25);
+  text {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    fill: #ffffff;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &:hover path {
+    filter: brightness(1.12);
+  }
+
+  &.is-clicked path {
+    filter: brightness(1.3);
   }
 }
+
+.light-front { fill: #f5f0c8; pointer-events: none; }
+.light-rear  { fill: #ff3b3b; pointer-events: none; }
+

@@ -1,6 +1,11 @@
 
 <section id="accueil" class="section-hero">
   <div class="hero-grid">
+    <video class="hero-video" autoplay [muted]="true" loop playsinline
+         preload="metadata" poster="videos/hero-poster.jpg" aria-hidden="true">
+    <source src="videos/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-veil"></div>
     <app-car-panels />
 
     <div class="hero-text">
@@ -11,7 +16,8 @@
         <span class="line-jaune">un</span>
         <span class="line-vert">bolide.</span>
       </h1>
-      <p class="hero-sub fade-up delay-2">une clio 1 multicolore, des pistes, des aventures. bienvenue dans le garage.</p>
+      <p class="hero-sub fade-up delay-2">une clio 1 multicolore, des pistes, des aventures.</p>
+      <p class="hero-sub2 fade-up delay-2">bienvenue dans notre garage.</p>
       <a routerLink="/" fragment="raids" class="hero-cta fade-up delay-3">voir les raids. →</a>
     </div>
   </div>
@@ -20,5 +26,43 @@
     <span>défiler pour découvrir</span>
     <div class="scroll-line"></div>
     <span>↓</span>
+  </div>
+</section>
+<section id="about" class="section-about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-eyebrow">le garage.</p>
+      <div class="about-head">
+      <h2 class="section-title">l'association automobile<br>arlequin club.</h2>
+      <figure class="about-photo">
+        <img src="images/alex-lea.jpg" alt="Alex et Léa" loading="lazy">
+      </figure>
+      </div>
+      <div class="entry-content">
+        <p>Nous sommes Alex et Léa, un couple passionné de vieilles voitures : deux Clio 1 et une Mercedes Kompressor font partie de la famille.
+          <br>En découvrant le raid humanitaire Clio Tour, nous nous sommes dit : pourquoi pas ?
+          <br>Alex est une vraie passionnée d'automobile, et Léa est toujours prête à partir à l'aventure. 
+          <br>Ensemble, il ne nous manque plus que vous pour prendre la route. 
+          <br>N'hésitez pas à nous soutenir !
+        </p>
+      </div>
+    </div>
+
+    
+
+    <div class="asso-stats">
+      <div class="stat-block">
+        <span class="stat-num" style="color:var(--rouge)">2026</span>
+        <span class="stat-label">année de création</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num" style="color:var(--bleu)">0</span>
+        <span class="stat-label">raids accomplis</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num" style="color:var(--jaune)">0</span>
+        <span class="stat-label">km parcourus</span>
+      </div>
+    </div>
   </div>
 </section>
