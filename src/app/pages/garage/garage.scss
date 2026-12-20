@@ -143,7 +143,18 @@
   margin-bottom: 5rem;
   max-width: 760px;
   display: grid;
-  gap: 3.5rem;
+  gap: 2rem;
+}
+
+/* petite barre de séparation entre deux blocs (Clio Tour / Autres) */
+.prep + .prep::before {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-bottom: 2rem;
+  background: var(--jaune);
+  border-radius: 2px;
 }
 
 .prep-empty {
