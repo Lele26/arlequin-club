@@ -26,18 +26,18 @@ interface Task {
 export class Garage {
   cars: Car[] = [
     {
-      num: '01', name: 'Clio 1 n°1', model: 'Renault Clio 1 phase 1', accent: 'var(--rouge)',
-      status: 'à compléter',
+      num: '01', name: 'Clio 1 phase 1', model: 'Renault · 1992', accent: 'var(--rouge)',
+      status: 'au quotidien',
       specs: [
         { label: 'année', value: '1992' },
         { label: 'moteur', value: 'C1E Cléon-Fonte 1.1' },
         { label: 'couleur', value: 'rouge' },
         { label: 'kilométrage', value: '—' },
-        { label: 'rôle', value: '—' },
+        { label: 'rôle', value: 'quotidien' },
       ],
     },
     {
-      num: '02', name: 'Clio 1 n°2', model: 'Renault Clio 1 phase 3', accent: 'var(--vert)',
+      num: '02', name: 'Clio 1 phase 3', model: 'Renault · 1996', accent: 'var(--vert)',
       status: 'en préparation',
       specs: [
         { label: 'année', value: '1996' },
@@ -48,14 +48,14 @@ export class Garage {
       ],
     },
     {
-      num: '03', name: 'CLK 200 K', model: 'Mercedes CLK 200 K · 2001', accent: 'var(--jaune)',
-      status: 'à compléter',
+      num: '03', name: 'CLK 200 K', model: 'Mercedes · 2001', accent: 'var(--jaune)',
+      status: 'au quotidien',
       specs: [
         { label: 'année', value: '2001' },
-        { label: 'moteur', value: '—' },
-        { label: 'couleur', value: '—' },
-        { label: 'kilométrage', value: '—' },
-        { label: 'rôle', value: '—' },
+        { label: 'moteur', value: 'M111 956 · W208.244' },
+        { label: 'couleur', value: 'grise' },
+        { label: 'kilométrage', value: '400 000 km' },
+        { label: 'rôle', value: 'quotidien' },
       ],
     },
   ];
