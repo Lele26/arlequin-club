@@ -41,7 +41,9 @@
 <section class="preps">
   @for (g of view(); track g.title; let gi = $index) {
   <div class="prep">
-    <p class="section-eyebrow" [class.is-empty]="!g.eyebrow" [attr.aria-hidden]="g.eyebrow ? null : true">{{ g.eyebrow ?? ' ' }}</p>
+    @if (g.eyebrow) {
+      <p class="section-eyebrow">{{ g.eyebrow }}</p>
+    }
     <h2 class="prep-title">{{ g.title }}.</h2>
 
     @if (g.total) {

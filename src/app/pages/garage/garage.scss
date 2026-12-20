@@ -138,19 +138,13 @@
 
 /* ── Préparation ── */
 .preps {
-  /* annule le padding global des <section> ; les blocs sont côte à côte */
+  /* annule le padding global des <section> ; les blocs sont empilés */
   padding: 0;
   margin-bottom: 5rem;
+  max-width: 760px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 3rem 4rem;
-  align-items: start;
+  gap: 3.5rem;
 }
-
-.prep { min-width: 0; }
-
-/* petit titre absent : on garde sa place pour aligner les grands titres */
-.section-eyebrow.is-empty { visibility: hidden; }
 
 .prep-title {
   font-family: 'Bebas Neue', sans-serif;
