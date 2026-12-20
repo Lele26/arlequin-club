@@ -63,17 +63,14 @@ export class Garage {
     },
   ];
 
-  tasks = signal<Task[]>([
-    { label: 'choisir la voiture du raid', done: false },
-    { label: 'révision complète', done: false },
-    { label: 'pneus tout-terrain', done: false },
-    { label: 'protections et équipements de sécurité', done: false },
-    { label: 'aménagement intérieur', done: false },
-    { label: 'décoration arlequin', done: false },
-  ]);
+  // À remplir : ajouter des étapes ici, ex. { label: 'révision complète', done: false }
+  tasks = signal<Task[]>([]);
 
   doneCount = computed(() => this.tasks().filter(t => t.done).length);
-  progress = computed(() => Math.round((this.doneCount() / this.tasks().length) * 100));
+  progress = computed(() => {
+    const total = this.tasks().length;
+    return total ? Math.round((this.doneCount() / total) * 100) : 0;
+  });
 
   toggle(index: number): void {
     this.tasks.update(list => list.map((t, i) => (i === index ? { ...t, done: !t.done } : t)));

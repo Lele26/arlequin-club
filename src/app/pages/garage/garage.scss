@@ -33,10 +33,11 @@
 /* ── Cartes voitures ── */
 .cars {
   padding-top: 0;
+  padding-bottom: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
-  margin-bottom: 5rem;
+  margin-bottom: 3rem;
 }
 
 .car-card {
@@ -136,7 +137,20 @@
 }
 
 /* ── Préparation ── */
-.prep { margin-bottom: 5rem; max-width: 760px; }
+.prep {
+  /* annule le padding haut global des <section> pour rapprocher du bloc des voitures */
+  padding-top: 0;
+  margin-bottom: 5rem;
+  max-width: 760px;
+}
+
+.prep-empty {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  opacity: 0.6;
+  margin: 0;
+}
 
 .prep-title {
   font-family: 'Bebas Neue', sans-serif;
