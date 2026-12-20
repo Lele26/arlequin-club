@@ -46,10 +46,10 @@ export class Garage {
       ],
     },
     {
-      num: '03', name: 'Kompressor', model: 'Mercedes Kompressor', accent: 'var(--jaune)',
+      num: '03', name: 'CLK 200 K', model: 'Mercedes CLK 200 K · 2001', accent: 'var(--jaune)',
       status: 'à compléter',
       specs: [
-        { label: 'année', value: '—' },
+        { label: 'année', value: '2001' },
         { label: 'moteur', value: '—' },
         { label: 'kilométrage', value: '—' },
         { label: 'rôle', value: '—' },
