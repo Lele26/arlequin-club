@@ -146,6 +146,14 @@
   gap: 3.5rem;
 }
 
+.prep-empty {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  opacity: 0.6;
+  margin: 0;
+}
+
 .prep-title {
   font-family: 'Bebas Neue', sans-serif;
   font-size: clamp(2.4rem, 6vw, 4.5rem);
