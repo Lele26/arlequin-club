@@ -212,3 +212,11 @@
 .colonnes.seule {
   display: block;
 }
+
+/* lien de retour au-dessus du titre (sans cela le titre le recouvre et bloque le clic) */
+.blog-hero .carte-lien {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
