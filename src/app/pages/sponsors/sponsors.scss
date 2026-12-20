@@ -1,5 +1,4 @@
 :host {
-  --car-blue: #2f58c8;   /* la couleur de la carrosserie */
   display: block;
   padding: 3rem clamp(1.25rem, 5vw, 4rem) 5rem;
 }
@@ -132,55 +131,6 @@
   .track { transition: none; }
 }
 
-/* ── dessin de la voiture ── */
-.ground { fill: rgba(255, 255, 255, 0.07); }
-.underbody, .arch { fill: #070707; }
-
-.body { fill: var(--car-blue); stroke: rgba(0, 0, 30, 0.45); stroke-width: 1.5; stroke-linejoin: round; }
-.body-hi { fill: rgba(255, 255, 255, 0.1); }
-.body-lo { fill: rgba(0, 0, 30, 0.28); }
-.hood { fill: rgba(255, 255, 255, 0.07); }
-.crease { fill: none; stroke: rgba(0, 0, 40, 0.22); stroke-width: 2; }
-.seam { fill: none; stroke: rgba(0, 0, 40, 0.5); stroke-width: 1.5; }
-
-.pillars { fill: #121212; }
-.glass { fill: #2b3843; stroke: #0a0a0a; stroke-width: 3; stroke-linejoin: round; }
-.seat { fill: rgba(0, 0, 0, 0.35); }
-.shine { fill: rgba(255, 255, 255, 0.08); }
-.rearview { fill: #111; }
-.wiper { fill: none; stroke: #0d0d0d; stroke-width: 3; stroke-linecap: round; }
-
-.mirror { fill: #161616; stroke: #000; stroke-width: 1.5; }
-.headlight { fill: #dfe3e6; stroke: #7b8086; stroke-width: 1.5; }
-.lens { fill: rgba(120, 140, 160, 0.45); }
-.taillight { fill: #b3121f; stroke: #5a0a10; stroke-width: 1.5; }
-.amber { fill: #e08a1e; }
-.reverse { fill: #ece8e0; }
-
-.trim { fill: #202226; }
-.diamond { fill: #d4d8dc; stroke: #555; stroke-width: 1; }
-.diamond-in { fill: #8d9298; }
-.bumper { fill: #4a4d52; stroke: #2a2c30; stroke-width: 1.5; stroke-linejoin: round; }
-.slit { fill: #2a2c30; }
-.plate-w { fill: #eef0f2; stroke: #333; }
-.plate-y { fill: #f0c419; stroke: #333; }
-.molding { fill: #3b3e43; stroke: #25272a; }
-.handle { fill: #2a2c30; stroke: #15171a; }
-
-.badge {
-  font-family: 'Space Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  fill: #cfd3d7;
-}
-.badge-it { font-style: italic; letter-spacing: 0.05em; }
-
-.tire { fill: #141414; stroke: #000; stroke-width: 2; }
-.cap { fill: #c9cdd2; stroke: #8e9399; stroke-width: 1.5; }
-.cap-ring { fill: none; stroke: #9aa0a6; stroke-width: 1.5; }
-.cap-rib { fill: #9aa0a6; }
-.cap-hub { fill: #e3e6e9; stroke: #8e9399; }
-
 /* ── autocollants ── */
 .zone {
   cursor: pointer;
@@ -206,7 +156,7 @@
 
   &.is-free {
     .sticker {
-      fill: rgba(8, 16, 48, 0.35);
+      fill: rgba(10, 10, 10, 0.78);
       stroke: rgba(255, 255, 255, 0.6);
       stroke-width: 1.5;
       stroke-dasharray: 5 4;
