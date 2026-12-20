@@ -131,6 +131,18 @@
   .track { transition: none; }
 }
 
+/* ── dessin de la voiture : traits simples et arrondis, sans fond ── */
+.croquis {
+  fill: none;
+  stroke: #f2ecdc;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+
+  * { vector-effect: non-scaling-stroke; }
+}
+
 /* ── autocollants ── */
 .zone {
   cursor: pointer;
