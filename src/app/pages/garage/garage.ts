@@ -17,6 +17,11 @@ interface Task {
   done: boolean;
 }
 
+interface TaskGroup {
+  title: string;
+  tasks: Task[];
+}
+
 @Component({
   selector: 'app-garage',
   imports: [RouterLink, NgOptimizedImage],
@@ -63,19 +68,28 @@ export class Garage {
     },
   ];
 
-  // À remplir : ajouter des étapes ici, ex. { label: 'révision complète', done: false }
-  tasks = signal<Task[]>([]);
+  // À remplir : ajouter des étapes dans `tasks`, ex. { label: 'révision complète', done: false }
+  groups = signal<TaskGroup[]>([
+    { title: 'Clio Tour', tasks: [] },
+    { title: 'Autres', tasks: [] },
+  ]);
 
-  // Autres préparatifs (hors voitures) : ajouter des lignes ici, ex. 'papiers et assurances'
-  autres: string[] = [];
+  /** Les groupes avec leur avancement calculé (évite toute division par zéro). */
+  view = computed(() =>
+    this.groups().map(g => {
+      const total = g.tasks.length;
+      const done = g.tasks.filter(t => t.done).length;
+      return { ...g, total, done, progress: total ? Math.round((done / total) * 100) : 0 };
+    }),
+  );
 
-  doneCount = computed(() => this.tasks().filter(t => t.done).length);
-  progress = computed(() => {
-    const total = this.tasks().length;
-    return total ? Math.round((this.doneCount() / total) * 100) : 0;
-  });
-
-  toggle(index: number): void {
-    this.tasks.update(list => list.map((t, i) => (i === index ? { ...t, done: !t.done } : t)));
+  toggle(group: number, task: number): void {
+    this.groups.update(list =>
+      list.map((g, gi) =>
+        gi === group
+          ? { ...g, tasks: g.tasks.map((t, ti) => (ti === task ? { ...t, done: !t.done } : t)) }
+          : g,
+      ),
+    );
   }
 }

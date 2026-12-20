@@ -38,41 +38,32 @@
   }
 </section>
 
-<section class="prep">
-  <p class="section-eyebrow">la préparation.</p>
-  <h2 class="prep-title">Clio Tour.</h2>
+@for (g of view(); track g.title; let gi = $index) {
+  <section class="prep">
+    <p class="section-eyebrow">la préparation.</p>
+    <h2 class="prep-title">{{ g.title }}.</h2>
 
-  @if (tasks().length) {
-    <div class="prep-bar" role="progressbar" aria-label="Avancement de la préparation" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
-      <div class="prep-bar-fill" [style.width.%]="progress()"></div>
-    </div>
-    <p class="prep-count">{{ doneCount() }} / {{ tasks().length }} étapes · {{ progress() }} %</p>
+    @if (g.total) {
+      <div class="prep-bar" role="progressbar" [attr.aria-label]="'Avancement : ' + g.title" [attr.aria-valuenow]="g.progress" aria-valuemin="0" aria-valuemax="100">
+        <div class="prep-bar-fill" [style.width.%]="g.progress"></div>
+      </div>
+      <p class="prep-count">{{ g.done }} / {{ g.total }} étapes · {{ g.progress }} %</p>
 
-    <ul class="prep-list">
-      @for (t of tasks(); track t.label; let i = $index) {
-        <li>
-          <button type="button" class="prep-item" [class.is-done]="t.done" [attr.aria-pressed]="t.done" (click)="toggle(i)">
-            <span class="prep-check" aria-hidden="true">{{ t.done ? '✓' : '' }}</span>
-            <span>{{ t.label }}.</span>
-          </button>
-        </li>
-      }
-    </ul>
-  } @else {
-    <p class="prep-empty">à remplir.</p>
-  }
-
-  <h3 class="prep-sub">Autres.</h3>
-  @if (autres.length) {
-    <ul class="prep-others">
-      @for (a of autres; track a) {
-        <li>{{ a }}.</li>
-      }
-    </ul>
-  } @else {
-    <p class="prep-empty">à remplir.</p>
-  }
-</section>
+      <ul class="prep-list">
+        @for (t of g.tasks; track t.label; let ti = $index) {
+          <li>
+            <button type="button" class="prep-item" [class.is-done]="t.done" [attr.aria-pressed]="t.done" (click)="toggle(gi, ti)">
+              <span class="prep-check" aria-hidden="true">{{ t.done ? '✓' : '' }}</span>
+              <span>{{ t.label }}.</span>
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="prep-empty">à remplir.</p>
+    }
+  </section>
+}
 
 <section class="garage-cta">
   <h2 class="cta-title">envie de nous <span class="line-jaune">aider ?</span></h2>
