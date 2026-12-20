@@ -150,10 +150,10 @@
 .prep + .prep::before {
   content: '';
   display: block;
-  width: 7rem;
+  width: 30rem;
   height: 3px;
   margin-bottom: 2rem;
-  background: var(--jaune);
+  background: var(--gris);
   border-radius: 2px;
 }
 
