@@ -9,4 +9,7 @@ import { CarPanels } from '../../shared/car-panels/car-panels';
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
-export class Home {}
+export class Home {
+  /** Raids à faire ou en cours (Clio Tour). À mettre à jour au fil des raids. */
+  raidsActifs = 1;
+}

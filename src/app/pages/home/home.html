@@ -36,7 +36,7 @@
       <div class="about-head">
       <h2 class="section-title">l'association automobile<br>arlequin club.</h2>
       <figure class="about-photo">
-        <img ngSrc="images/alex-lea.jpg" width="400" height="400" alt="Alex et Léa">
+        <img ngSrc="images/alex-lea.jpg" width="800" height="800" alt="Alex et Léa appuyés sur leur Clio rouge, devant des montagnes enneigées">
       </figure>
       </div>
       <div class="entry-content">
@@ -61,11 +61,16 @@
         <span class="stat-label">raids accomplis</span>
       </div>
       <div class="stat-block">
+        <span class="stat-num" style="color:var(--vert)">{{ raidsActifs }}</span>
+        <span class="stat-label">raid à faire / en cours</span>
+      </div>
+      <div class="stat-block">
         <span class="stat-num" style="color:var(--jaune)">0</span>
         <span class="stat-label">km parcourus</span>
       </div>
     </div>
   </div>
+
 </section>
 
 <section id="contact" class="section-contact">
