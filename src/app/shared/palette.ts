@@ -15,7 +15,9 @@ export const PALETTE: readonly PaletteColor[] = [
 ];
 
 export function hexOf(name: ColorName): string {
-  return PALETTE.find(c => c.name === name)!.hex;
+  const color = PALETTE.find(c => c.name === name);
+  if (!color) throw new Error(`Couleur inconnue : ${name}`);
+  return color.hex;
 }
 
 /** Couleur aléatoire différente de la couleur actuelle */

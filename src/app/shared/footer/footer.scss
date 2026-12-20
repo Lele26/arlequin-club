@@ -1,0 +1,37 @@
+#site-footer { background: var(--gris); border-top: 1px solid rgba(255,255,255,0.06); }
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 4rem 2.5rem 2rem;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.footer-tagline {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  max-width: 320px;
+}
+.footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-nav a { font-size: 0.72rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); }
+.footer-nav a:hover { color: var(--jaune); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-bottom span { font-size: 0.62rem; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; }
+
+@media (max-width: 640px) {
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}

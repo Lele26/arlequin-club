@@ -13,16 +13,11 @@
   overflow: visible;
 }
 
-.wheel {
-  fill: #1b1b1b;
-  stroke: #3a3a3a;
-  stroke-width: 2rem;
-}
-
+.wheel,
 .wheel-bas {
   fill: #1b1b1b;
   stroke: #3a3a3a;
-  stroke-width: 2rem;
+  stroke-width: 2px;
 }
 
 .panel {
@@ -52,7 +47,3 @@
     filter: brightness(1.3);
   }
 }
-
-.light-front { fill: #f5f0c8; pointer-events: none; }
-.light-rear  { fill: #ff3b3b; pointer-events: none; }
-

@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { ColorName, PALETTE, hexOf, pickOtherColor } from '../palette';
 
@@ -22,6 +22,7 @@ const make = (
   selector: 'app-car-panels',
   templateUrl: './car-panels.html',
   styleUrl: './car-panels.scss',
+  host: { '(window:scroll)': 'onScroll()' },
 })
 export class CarPanels {
   private document = inject(DOCUMENT);
@@ -72,10 +73,10 @@ export class CarPanels {
   /* Parallaxe */
   scrollY = signal(0);
   private ticking = false;
+  private reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-  @HostListener('window:scroll')
   onScroll(): void {
-    if (this.ticking) return;
+    if (this.reduceMotion || this.ticking) return;
     this.ticking = true;
     requestAnimationFrame(() => {
       this.scrollY.set(window.scrollY);
