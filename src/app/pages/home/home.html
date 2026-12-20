@@ -74,7 +74,7 @@
 </section>
 
 @if (derniers().length) {
-  <section id="blog" class="section-blog">
+  <section id="blog" class="section-blog" (click)="scroll.memoriser()">
     <p class="section-eyebrow"><a routerLink="/blog" class="titre-lien">le blog.</a></p>
     <h2 class="section-title">
       <a routerLink="/blog" class="titre-lien">le journal <span style="color: var(--jaune)">de bord.</span></a>

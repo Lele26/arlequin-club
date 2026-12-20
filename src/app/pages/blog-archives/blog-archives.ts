@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AccueilScroll } from '../../shared/accueil-scroll';
 import { ArticlesService, imageUrl } from '../../shared/articles.service';
 import { extrait, premiereImage } from '../../shared/extrait';
 
@@ -10,7 +11,7 @@ import { extrait, premiereImage } from '../../shared/extrait';
   styleUrl: '../blog/blog.scss',
   template: `
     <section class="blog-hero">
-      <a [routerLink]="retour().url" class="carte-lien">{{ retour().label }}</a>
+      <a [routerLink]="retour().url" class="carte-lien" (click)="retourne()">{{ retour().label }}</a>
       <h1 class="blog-title">tous les articles.</h1>
     </section>
 
@@ -38,7 +39,7 @@ import { extrait, premiereImage } from '../../shared/extrait';
       } @else {
         <p class="post-text">aucun article pour l'instant.</p>
       }
-      <a class="btn-tous" [routerLink]="retour().url">{{ retour().label }}</a>
+      <a class="btn-tous" [routerLink]="retour().url" (click)="retourne()">{{ retour().label }}</a>
     </section>
   `,
 })
@@ -50,6 +51,11 @@ export class BlogArchives {
       ? { url: '/', label: "← retour à l'accueil" }
       : { url: '/blog', label: '← retour au blog' },
   );
+
+  private readonly scroll = inject(AccueilScroll);
+  protected retourne() {
+    if (this.depuis() === 'accueil') this.scroll.demanderRestauration();
+  }
 
   private readonly service = inject(ArticlesService);
   protected readonly extrait = extrait;

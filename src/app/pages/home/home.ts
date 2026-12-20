@@ -1,6 +1,7 @@
-import { afterNextRender, Component, computed, ElementRef, inject, resource, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, effect, ElementRef, inject, resource, viewChild } from '@angular/core';
 import { DatePipe, NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { AccueilScroll } from '../../shared/accueil-scroll';
 import { ArticlesService, imageUrl } from '../../shared/articles.service';
 import { CarPanels } from '../../shared/car-panels/car-panels';
 import { extrait, premiereImage } from '../../shared/extrait';
@@ -22,9 +23,20 @@ export class Home {
   protected readonly extrait = extrait;
   protected readonly vignette = (a: { image?: string; texte: string }) => premiereImage(a, imageUrl);
 
+  protected readonly scroll = inject(AccueilScroll);
+  private positionARestaurer = this.scroll.consommer();
+
   private heroVideo = viewChild<ElementRef<HTMLVideoElement>>('heroVideo');
 
   constructor() {
+    // Retour depuis un article : on attend que les articles soient chargés (la page prend alors sa hauteur définitive)
+    effect(() => {
+      if (this.positionARestaurer === null || this.articlesData.isLoading()) return;
+      const y = this.positionARestaurer;
+      this.positionARestaurer = null;
+      setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' }), 50);
+    });
+
     // L'attribut `muted` posé par Angular après coup n'est pas pris en compte par les navigateurs :
     // sans muet réel, l'autoplay est bloqué après un rechargement (F5). On force donc muet + lecture.
     afterNextRender(() => {

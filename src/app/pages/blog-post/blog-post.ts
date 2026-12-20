@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AccueilScroll } from '../../shared/accueil-scroll';
 import { ArticlesService, imageUrl } from '../../shared/articles.service';
 import { MarkdownPipe } from '../../shared/markdown.pipe';
 
@@ -10,7 +11,7 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
   styleUrl: '../blog/blog.scss',
   template: `
     <section class="blog-hero">
-      <a [routerLink]="retour().url" class="carte-lien">{{ retour().label }}</a>
+      <a [routerLink]="retour().url" class="carte-lien" (click)="retourne()">{{ retour().label }}</a>
     </section>
 
     <div class="colonnes seule">
@@ -29,7 +30,7 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
       } @else {
         <p class="post-text">article introuvable.</p>
       }
-      <a class="btn-tous" [routerLink]="retour().url">{{ retour().label }}</a>
+      <a class="btn-tous" [routerLink]="retour().url" (click)="retourne()">{{ retour().label }}</a>
     </section>
     </div>
   `,
@@ -53,5 +54,10 @@ export class BlogPost {
         return { url: '/blog/tous', label: '← tous les articles' };
     }
   });
+  private readonly scroll = inject(AccueilScroll);
+  protected retourne() {
+    if (this.depuis() === 'accueil') this.scroll.demanderRestauration();
+  }
+
   protected readonly article = computed(() => this.data.value()?.find((a) => a.id === this.id()));
 }
