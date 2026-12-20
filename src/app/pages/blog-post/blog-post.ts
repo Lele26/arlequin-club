@@ -10,9 +10,10 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
   styleUrl: '../blog/blog.scss',
   template: `
     <section class="blog-hero">
-      <a routerLink="/blog" class="carte-lien">← tous les articles</a>
+      <a routerLink="/blog/tous" class="carte-lien">← tous les articles</a>
     </section>
 
+    <div class="colonnes seule">
     <section class="posts">
       @if (article(); as a) {
         <article class="post">
@@ -29,6 +30,7 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
         <p class="post-text">article introuvable.</p>
       }
     </section>
+    </div>
   `,
 })
 export class BlogPost {

@@ -144,6 +144,7 @@
   border: 1px solid var(--gris);
   border-radius: 8px;
   display: grid;
+  align-content: start;
   gap: 0.8rem;
 }
 
@@ -206,4 +207,8 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1.5rem;
   }
+}
+
+.colonnes.seule {
+  display: block;
 }

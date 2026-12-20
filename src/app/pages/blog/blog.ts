@@ -1,12 +1,9 @@
-import { DatePipe, registerLocaleData } from '@angular/common';
-import localeFr from '@angular/common/locales/fr';
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticlesService, imageUrl } from '../../shared/articles.service';
 import { extrait, premiereImage } from '../../shared/extrait';
 import { MarkdownPipe } from '../../shared/markdown.pipe';
-
-registerLocaleData(localeFr);
 
 /** Nombre d'anciens articles montrés dans la colonne de droite. */
 const MAX_PRECEDENTS = 4;

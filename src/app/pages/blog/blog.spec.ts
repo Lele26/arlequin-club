@@ -1,7 +1,11 @@
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ArticlesService } from '../../shared/articles.service';
 import { Blog } from './blog';
+
+registerLocaleData(localeFr);
 
 describe('Blog', () => {
   let fixture: ComponentFixture<Blog>;
