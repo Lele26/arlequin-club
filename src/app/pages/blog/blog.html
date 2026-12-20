@@ -13,7 +13,7 @@
       <h2 class="section-titre">à la une.</h2>
       <time class="post-date" [attr.datetime]="a.date">{{ a.date | date: 'd MMMM y' : '' : 'fr' }}</time>
       <h2 class="post-title">
-        <a [routerLink]="['/blog', a.id]">{{ a.titre }}</a>
+        <a [routerLink]="['/blog', a.id]" [queryParams]="{ depuis: 'blog' }">{{ a.titre }}</a>
       </h2>
       @if (a.image) {
         <img class="post-img" [src]="imageUrl(a.image)" [alt]="a.legende ?? a.titre" />
@@ -42,7 +42,7 @@
           <time class="post-date" [attr.datetime]="a.date">{{ a.date | date: 'd MMMM y' : '' : 'fr' }}</time>
           <h3 class="carte-titre">{{ a.titre }}</h3>
           <p class="carte-extrait">{{ extrait(a.texte) }}</p>
-          <a class="carte-lien" [routerLink]="['/blog', a.id]">lire la suite →</a>
+          <a class="carte-lien" [routerLink]="['/blog', a.id]" [queryParams]="{ depuis: 'blog' }">lire la suite →</a>
           </div>
         </li>
       }

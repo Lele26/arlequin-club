@@ -10,7 +10,7 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
   styleUrl: '../blog/blog.scss',
   template: `
     <section class="blog-hero">
-      <a routerLink="/blog/tous" class="carte-lien">← tous les articles</a>
+      <a [routerLink]="retour().url" class="carte-lien">{{ retour().label }}</a>
     </section>
 
     <div class="colonnes seule">
@@ -29,7 +29,7 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
       } @else {
         <p class="post-text">article introuvable.</p>
       }
-      <a class="btn-tous" routerLink="/blog/tous">← tous les articles</a>
+      <a class="btn-tous" [routerLink]="retour().url">{{ retour().label }}</a>
     </section>
     </div>
   `,
@@ -37,9 +37,16 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
 export class BlogPost {
   /** Paramètre de route :id */
   readonly id = input.required<string>();
+  /** Paramètre ?depuis=blog : on arrive depuis la page du blog (sinon, depuis « tous les articles »). */
+  readonly depuis = input<string>();
 
   private readonly service = inject(ArticlesService);
   protected readonly imageUrl = imageUrl;
   protected readonly data = resource({ loader: () => this.service.list() });
+  protected readonly retour = computed(() =>
+    this.depuis() === 'blog'
+      ? { url: '/blog', label: '← retour au blog' }
+      : { url: '/blog/tous', label: '← tous les articles' },
+  );
   protected readonly article = computed(() => this.data.value()?.find((a) => a.id === this.id()));
 }
