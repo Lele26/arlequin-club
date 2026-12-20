@@ -61,6 +61,17 @@
   } @else {
     <p class="prep-empty">à remplir.</p>
   }
+
+  <h3 class="prep-sub">Autres.</h3>
+  @if (autres.length) {
+    <ul class="prep-others">
+      @for (a of autres; track a) {
+        <li>{{ a }}.</li>
+      }
+    </ul>
+  } @else {
+    <p class="prep-empty">à remplir.</p>
+  }
 </section>
 
 <section class="garage-cta">

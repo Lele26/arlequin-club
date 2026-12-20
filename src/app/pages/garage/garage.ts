@@ -66,6 +66,9 @@ export class Garage {
   // À remplir : ajouter des étapes ici, ex. { label: 'révision complète', done: false }
   tasks = signal<Task[]>([]);
 
+  // Autres préparatifs (hors voitures) : ajouter des lignes ici, ex. 'papiers et assurances'
+  autres: string[] = [];
+
   doneCount = computed(() => this.tasks().filter(t => t.done).length);
   progress = computed(() => {
     const total = this.tasks().length;
