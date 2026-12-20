@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: arlequin-club
+    container_name: arlequin-club
+    restart: unless-stopped
+    ports:
+      - '8080:80'
