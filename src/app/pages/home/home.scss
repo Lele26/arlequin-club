@@ -127,3 +127,14 @@ app-car-panels {
   font-size: 1.15rem;
   color: var(--jaune);
 }
+
+.titre-lien {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+}

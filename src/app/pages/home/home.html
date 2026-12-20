@@ -76,7 +76,9 @@
 @if (derniers().length) {
   <section id="blog" class="section-blog">
     <p class="section-eyebrow">le blog.</p>
-    <h2 class="section-title">le journal <span style="color: var(--jaune)">de bord.</span></h2>
+    <h2 class="section-title">
+      <a routerLink="/blog" class="titre-lien">le journal <span style="color: var(--jaune)">de bord.</span></a>
+    </h2>
 
     <ul class="blog-cartes">
       @for (a of derniers(); track a.id; let premier = $first) {
@@ -87,12 +89,12 @@
           <time class="blog-date" [attr.datetime]="a.date">{{ premier ? 'le dernier · ' : '' }}{{ a.date | date: 'd MMMM y' : '' : 'fr' }}</time>
           <h3 class="blog-carte-titre">{{ a.titre }}</h3>
           <p class="blog-carte-extrait">{{ extrait(a.texte, premier ? 260 : 120) }}</p>
-          <a class="blog-carte-lien" [routerLink]="['/blog', a.id]" [queryParams]="{ depuis: 'blog' }">lire la suite →</a>
+          <a class="blog-carte-lien" [routerLink]="['/blog', a.id]" [queryParams]="{ depuis: 'accueil' }">lire la suite →</a>
         </li>
       }
     </ul>
 
-    <a routerLink="/blog/tous" class="hero-cta">voir tous les articles →</a>
+    <a routerLink="/blog/tous" [queryParams]="{ depuis: 'accueil' }" class="hero-cta">voir tous les articles →</a>
   </section>
 }
 

@@ -30,6 +30,12 @@ describe('BlogPost : lien de retour', () => {
     expect(a.textContent).toContain('retour au blog');
   });
 
+  it("depuis l'accueil : retour à l'accueil", async () => {
+    const a = await rendre('accueil');
+    expect(a.getAttribute('href')).toBe('/');
+    expect(a.textContent).toContain("accueil");
+  });
+
   it('sinon : retour à tous les articles', async () => {
     expect((await rendre()).getAttribute('href')).toBe('/blog/tous');
   });

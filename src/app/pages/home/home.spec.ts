@@ -35,6 +35,6 @@ describe('Home', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('.blog-carte').length).toBe(1);
-    expect(el.querySelector('#blog a[href="/blog/tous"]')).toBeTruthy();
+    expect(el.querySelector('#blog a[href="/blog/tous?depuis=accueil"]')).toBeTruthy();
   });
 });

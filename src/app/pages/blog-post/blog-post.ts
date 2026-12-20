@@ -37,16 +37,21 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
 export class BlogPost {
   /** Paramètre de route :id */
   readonly id = input.required<string>();
-  /** Paramètre ?depuis=blog : on arrive depuis la page du blog (sinon, depuis « tous les articles »). */
+  /** Paramètre ?depuis=accueil|blog : d'où l'on vient (sinon, de « tous les articles »). */
   readonly depuis = input<string>();
 
   private readonly service = inject(ArticlesService);
   protected readonly imageUrl = imageUrl;
   protected readonly data = resource({ loader: () => this.service.list() });
-  protected readonly retour = computed(() =>
-    this.depuis() === 'blog'
-      ? { url: '/blog', label: '← retour au blog' }
-      : { url: '/blog/tous', label: '← tous les articles' },
-  );
+  protected readonly retour = computed(() => {
+    switch (this.depuis()) {
+      case 'accueil':
+        return { url: '/', label: "← retour à l'accueil" };
+      case 'blog':
+        return { url: '/blog', label: '← retour au blog' };
+      default:
+        return { url: '/blog/tous', label: '← tous les articles' };
+    }
+  });
   protected readonly article = computed(() => this.data.value()?.find((a) => a.id === this.id()));
 }

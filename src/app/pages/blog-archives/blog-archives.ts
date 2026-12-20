@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, resource } from '@angular/core';
+import { Component, computed, inject, input, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticlesService, imageUrl } from '../../shared/articles.service';
 import { extrait, premiereImage } from '../../shared/extrait';
@@ -10,7 +10,7 @@ import { extrait, premiereImage } from '../../shared/extrait';
   styleUrl: '../blog/blog.scss',
   template: `
     <section class="blog-hero">
-      <a routerLink="/blog" class="carte-lien">← retour au blog</a>
+      <a [routerLink]="retour().url" class="carte-lien">{{ retour().label }}</a>
       <h1 class="blog-title">tous les articles.</h1>
     </section>
 
@@ -38,11 +38,19 @@ import { extrait, premiereImage } from '../../shared/extrait';
       } @else {
         <p class="post-text">aucun article pour l'instant.</p>
       }
-      <a class="btn-tous" routerLink="/blog">← retour au blog</a>
+      <a class="btn-tous" [routerLink]="retour().url">{{ retour().label }}</a>
     </section>
   `,
 })
 export class BlogArchives {
+  /** ?depuis=accueil : on arrive depuis l'accueil, le retour y ramène (sinon, au blog). */
+  readonly depuis = input<string>();
+  protected readonly retour = computed(() =>
+    this.depuis() === 'accueil'
+      ? { url: '/', label: "← retour à l'accueil" }
+      : { url: '/blog', label: '← retour au blog' },
+  );
+
   private readonly service = inject(ArticlesService);
   protected readonly extrait = extrait;
   protected readonly vignette = (a: { image?: string; texte: string }) => premiereImage(a, imageUrl);

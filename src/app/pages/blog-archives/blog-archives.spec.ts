@@ -30,4 +30,17 @@ describe('BlogArchives', () => {
     expect(el.querySelectorAll('.carte').length).toBe(2);
     expect(el.querySelectorAll('.carte-lien').length).toBeGreaterThanOrEqual(2);
   });
+
+  it("le retour mène à l'accueil si on vient de l'accueil", async () => {
+    registerLocaleData(localeFr);
+    await TestBed.configureTestingModule({
+      imports: [BlogArchives],
+      providers: [provideRouter([]), { provide: ArticlesService, useValue: { list: async () => [] } }],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(BlogArchives);
+    fixture.componentRef.setInput('depuis', 'accueil');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.carte-lien')?.getAttribute('href')).toBe('/');
+  });
 });
