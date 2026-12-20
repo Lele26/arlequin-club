@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
-/** Endpoint unique du formulaire de contact (WordPress). */
-export const CONTACT_ENDPOINT = 'https://clio.zozo-land.fr/wp-json/cac/v1/contact';
+/** Endpoint du formulaire de contact : relayé par Nginx vers le service `mail-api` (voir nginx.conf). */
+export const CONTACT_ENDPOINT = '/api/contact';
 
 const TIMEOUT_MS = 10_000;
 

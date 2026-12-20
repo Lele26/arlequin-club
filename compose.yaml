@@ -6,3 +6,14 @@ services:
     restart: unless-stopped
     ports:
       - '8080:80'
+    depends_on:
+      - contact-api
+
+  # Petit service Node qui reçoit le formulaire de contact et envoie l'e-mail (SMTP).
+  # Non exposé à l'extérieur : seul Nginx (service web) l'appelle via /api/contact.
+  contact-api:
+    build: ./mail-api
+    image: arlequin-contact-api
+    container_name: arlequin-contact-api
+    restart: unless-stopped
+    env_file: .env
