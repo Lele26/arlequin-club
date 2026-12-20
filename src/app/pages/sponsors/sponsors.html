@@ -36,16 +36,16 @@
             <svg class="car-svg" viewBox="0 0 800 340" role="group" [attr.aria-label]="'Voiture, vue ' + v.title">
               @switch (v.id) {
                 @case ('avant') {
-                  <image href="images/sponsors/avant.webp" x="210" y="14" width="380" height="310" aria-hidden="true" />
+                  <image href="images/sponsors/avant.webp" x="220" y="10" width="361" height="322" aria-hidden="true" />
                 }
                 @case ('arriere') {
-                  <image href="images/sponsors/arriere.webp" x="243" y="16" width="322" height="300" aria-hidden="true" />
+                  <image href="images/sponsors/arriere.webp" x="225" y="10" width="351" height="322" aria-hidden="true" />
                 }
-                <!-- les côtés : la vue de droite est le miroir de celle de gauche -->
+                @case ('droite') {
+                  <image href="images/sponsors/cote-droit.webp" x="30" y="10" width="740" height="322" aria-hidden="true" />
+                }
                 @default {
-                  <g [attr.transform]="v.t">
-                    <image href="images/sponsors/cote.webp" x="30" y="16" width="740" height="299" aria-hidden="true" />
-                  </g>
+                  <image href="images/sponsors/cote-gauche.webp" x="30" y="10" width="740" height="322" aria-hidden="true" />
                 }
               }
 

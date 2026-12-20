@@ -53,42 +53,42 @@ interface Slot extends ZoneDef {
 /* Les coordonnées suivent les dessins de public/images/sponsors (repère 800 × 340) */
 const AVANT_ZONES: ZoneDef[] = [
   { key: 'bandeau', where: 'sur le bandeau du pare-brise',
-    x: 316, y: 67, w: 150, h: 12, fs: 9, lw: 140, lh: 10 },
+    x: 320, y: 71, w: 150, h: 12, fs: 8, lw: 140, lh: 10 },
   { key: 'capot', where: 'sur le capot',
-    x: 322, y: 158, w: 140, h: 24, fs: 16, lw: 130, lh: 18 },
+    x: 332, y: 162, w: 138, h: 22, fs: 14, lw: 128, lh: 16 },
   { key: 'pare-chocs-gauche', where: 'sur le pare-chocs avant, à gauche',
-    x: 258, y: 236, w: 80, h: 13, fs: 8, lw: 74, lh: 10 },
+    x: 252, y: 242, w: 86, h: 11, fs: 7, lw: 80, lh: 9 },
   { key: 'pare-chocs-droit', where: 'sur le pare-chocs avant, à droite',
-    x: 448, y: 236, w: 80, h: 13, fs: 8, lw: 74, lh: 10 },
+    x: 462, y: 242, w: 86, h: 11, fs: 7, lw: 80, lh: 9 },
 ];
 
 const ARRIERE_ZONES: ZoneDef[] = [
   { key: 'bandeau', where: 'sur le bandeau de la lunette arrière',
-    x: 332, y: 64, w: 138, h: 14, fs: 9, lw: 128, lh: 11 },
+    x: 316, y: 60, w: 170, h: 11, fs: 8, lw: 160, lh: 9 },
   { key: 'hayon', where: 'sur le hayon',
-    x: 300, y: 156, w: 190, h: 12, fs: 9, lw: 180, lh: 10 },
+    x: 280, y: 163, w: 200, h: 11, fs: 8, lw: 190, lh: 9 },
   { key: 'pare-chocs-gauche', where: 'sur le pare-chocs arrière, à gauche',
-    x: 290, y: 248, w: 104, h: 13, fs: 8, lw: 96, lh: 10 },
+    x: 254, y: 258, w: 82, h: 12, fs: 7, lw: 76, lh: 9 },
   { key: 'pare-chocs-droit', where: 'sur le pare-chocs arrière, à droite',
-    x: 406, y: 248, w: 104, h: 13, fs: 8, lw: 96, lh: 10 },
+    x: 464, y: 258, w: 82, h: 12, fs: 7, lw: 76, lh: 9 },
 ];
 
-/* Dessinés pour la vue de gauche (l'avant est à gauche) ; la vue de droite est son miroir */
+/* Repérés sur le dessin de la vue de gauche (l'avant est à gauche) ; la vue de droite est son miroir */
 const SIDE_ZONES: ZoneDef[] = [
   { key: 'pare-chocs-av', where: 'sur le pare-chocs avant',
-    x: 40, y: 224, w: 68, h: 28, fs: 9, lw: 60, lh: 20 },
+    x: 38, y: 238, w: 68, h: 28, fs: 9, lw: 60, lh: 20 },
   { key: 'aile-av', where: "sur l'aile avant",
-    x: 92, y: 150, w: 112, h: 38, fs: 12, lw: 102, lh: 30 },
+    x: 112, y: 166, w: 108, h: 30, fs: 11, lw: 98, lh: 22 },
   { key: 'porte-av', where: 'sur la porte avant',
-    x: 276, y: 162, w: 130, h: 38, fs: 16, lw: 118, lh: 30 },
+    x: 272, y: 188, w: 150, h: 30, fs: 15, lw: 138, lh: 22 },
   { key: 'porte-ar', where: 'sur la porte arrière',
-    x: 480, y: 166, w: 112, h: 36, fs: 14, lw: 102, lh: 28 },
+    x: 470, y: 188, w: 150, h: 30, fs: 15, lw: 138, lh: 22 },
   { key: 'aile-ar', where: "sur l'aile arrière",
-    x: 646, y: 142, w: 82, h: 38, fs: 10, lw: 72, lh: 30 },
+    x: 650, y: 152, w: 70, h: 26, fs: 9, lw: 62, lh: 18 },
   { key: 'pare-chocs-ar', where: 'sur le pare-chocs arrière',
-    x: 704, y: 206, w: 40, h: 50, rot: -90, fs: 8, lw: 44, lh: 30 },
+    x: 728, y: 222, w: 34, h: 44, rot: -90, fs: 8, lw: 40, lh: 26 },
   { key: 'bas-de-caisse', where: 'sur le bas de caisse',
-    x: 268, y: 206, w: 296, h: 15, fs: 10, lw: 284, lh: 11 },
+    x: 270, y: 280, w: 300, h: 11, fs: 8, lw: 290, lh: 9 },
 ];
 
 /* L'ordre de cette liste est l'ordre du carrousel */
