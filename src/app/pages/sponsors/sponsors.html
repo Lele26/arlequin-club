@@ -35,80 +35,16 @@
 
             <svg class="car-svg" viewBox="0 0 800 340" role="group" [attr.aria-label]="'Voiture, vue ' + v.title">
               @switch (v.id) {
-
-                <!-- ════════ FACE AVANT ════════ -->
                 @case ('avant') {
-                  <g class="croquis" transform="translate(210 14) scale(0.4539)">
-                    <path d="M418 0 V104" />
-                    <path d="M205 125 Q215 105 262 103 H574 Q621 105 631 125 L716 300 L731 312 L720 600 Q418 650 116 600 L105 312 L120 300 Z" />
-                    <path d="M232 152 Q418 130 604 152 L655 285 Q418 262 181 285 Z" />
-                    <path d="M120 300 Q418 262 716 300" />
-                    <path d="M28 288 Q24 266 50 264 H92 Q104 266 104 282 V318 Q104 332 90 334 H48 Q30 330 28 288 Z" />
-                    <path d="M732 288 Q736 266 710 264 H668 Q656 266 656 282 V318 Q656 332 670 334 H712 Q730 330 732 288 Z" />
-                    <rect x="108" y="372" width="124" height="68" rx="26" />
-                    <rect x="604" y="372" width="124" height="68" rx="26" />
-                    <path d="M418 394 L434 412 L418 430 L402 412 Z" />
-                    <rect x="250" y="452" width="336" height="24" rx="12" />
-                    <path d="M108 478 Q418 446 728 478" />
-                    <rect x="312" y="498" width="196" height="46" rx="12" />
-                    <rect x="244" y="556" width="348" height="40" rx="20" />
-                    <rect x="126" y="548" width="96" height="46" rx="23" />
-                    <rect x="614" y="548" width="96" height="46" rx="23" />
-                    <path d="M62 520 L52 650 Q52 683 90 683 H150 Q176 683 178 650 L182 600" />
-                    <path d="M774 520 L784 650 Q784 683 746 683 H686 Q660 683 658 650 L654 600" />
-                  </g>
+                  <image href="images/sponsors/avant.webp" x="210" y="14" width="380" height="310" aria-hidden="true" />
                 }
-
-                <!-- ════════ FACE ARRIÈRE ════════ -->
                 @case ('arriere') {
-                  <g class="croquis" transform="translate(235.7 12.3) scale(0.366)">
-                    <path d="M460 15 V105" />
-                    <path d="M205 128 Q215 104 260 102 H650 Q695 104 705 128 L790 330 L835 398 L848 520 H62 L78 398 L125 330 Z" />
-                    <path d="M247 192 Q455 170 663 192 L755 322 Q455 346 155 322 Z" />
-                    <rect x="418" y="364" width="88" height="24" rx="12" />
-                    <path d="M30 330 Q30 312 52 312 H88 Q102 314 102 332 V352 Q100 372 82 372 H52 Q30 370 30 330 Z" />
-                    <path d="M890 330 Q890 312 868 312 H832 Q818 314 818 332 V352 Q820 372 838 372 H868 Q890 370 890 330 Z" />
-                    <path d="M100 428 Q100 424 106 424 H200 Q232 440 232 470 V504 H100 Z" />
-                    <path d="M830 428 Q830 424 824 424 H730 Q698 440 698 470 V504 H830 Z" />
-                    <path d="M460 428 L476 448 L460 468 L444 448 Z" />
-                    <rect x="428" y="490" width="68" height="12" rx="6" />
-                    <path d="M62 520 Q455 500 848 520 L856 572 Q455 552 58 572 Z" />
-                    <rect x="330" y="572" width="268" height="60" rx="14" />
-                    <path d="M78 576 L88 690 Q455 750 828 690 L842 576" />
-                    <circle cx="275" cy="700" r="24" />
-                    <path d="M70 700 L64 790 Q64 826 100 826 H170 Q206 826 206 790 V705" />
-                    <path d="M712 705 V790 Q712 826 750 826 H820 Q858 826 858 790 L852 700" />
-                    <path d="M30 822 H890" />
-                  </g>
+                  <image href="images/sponsors/arriere.webp" x="243" y="16" width="322" height="300" aria-hidden="true" />
                 }
-
-                <!-- ════════ CÔTÉS (la vue de droite est le miroir de celle de gauche) ════════ -->
+                <!-- les côtés : la vue de droite est le miroir de celle de gauche -->
                 @default {
                   <g [attr.transform]="v.t">
-                    <g class="croquis" transform="translate(30 16) scale(0.5863)">
-                      <path d="M30 250 Q60 224 120 212 Q250 182 330 162 L395 150 L548 40 Q560 28 600 24 H1000 Q1050 24 1065 38 L1215 170 Q1232 190 1230 230 L1246 300 Q1262 312 1258 382 Q1254 408 1215 405 H1170" />
-                      <path d="M1170 405 A125 125 0 0 0 920 405 H370 A125 125 0 0 0 120 405 L60 440 Q20 442 16 402 L10 330 Q8 304 30 300" />
-                      <path d="M385 160 Q372 280 380 400" />
-                      <path d="M735 48 Q722 230 728 400" />
-                      <path d="M1056 120 Q1046 250 1040 340" />
-                      <path d="M470 180 L556 58 Q640 50 735 48 V186 Z" />
-                      <path d="M770 48 H935 L1010 160 Q1016 182 998 182 H770 Z" />
-                      <rect x="648" y="208" width="56" height="20" rx="10" />
-                      <rect x="978" y="194" width="52" height="18" rx="9" />
-                      <path d="M425 178 Q428 156 462 152 Q496 152 492 180 L470 206 L436 202 Z" />
-                      <rect x="395" y="318" width="560" height="26" rx="13" />
-                      <path d="M40 258 L96 248 Q102 250 102 258 V290 Q102 296 96 296 H48 Q40 296 40 288 Z" />
-                      <path d="M1172 240 L1214 230 Q1222 232 1222 240 V290 Q1222 298 1214 298 H1180 Q1172 298 1172 290 Z" />
-                      <circle cx="1130" cy="252" r="18" />
-                      <rect x="30" y="372" width="30" height="42" rx="15" />
-                      <circle cx="245" cy="395" r="108" />
-                      <circle cx="245" cy="395" r="68" />
-                      <circle cx="245" cy="395" r="22" />
-                      <circle cx="1045" cy="395" r="108" />
-                      <circle cx="1045" cy="395" r="68" />
-                      <circle cx="1045" cy="395" r="22" />
-                      <path d="M40 497 H1250" />
-                    </g>
+                    <image href="images/sponsors/cote.webp" x="30" y="16" width="740" height="299" aria-hidden="true" />
                   </g>
                 }
               }
