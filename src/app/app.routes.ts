@@ -2,12 +2,15 @@ import { Routes } from '@angular/router';
 
 const SITE = 'Arlequin Club';
 
+// Pages en cours de préparation : voir la branche `work` pour leur version complète.
+const maintenance = () => import('./pages/maintenance/maintenance').then(m => m.Maintenance);
+
 export const routes: Routes = [
   { path: '', title: SITE, loadComponent: () => import('./pages/home/home').then(m => m.Home) },
-  { path: 'garage', title: `Le garage · ${SITE}`, loadComponent: () => import('./pages/garage/garage').then(m => m.Garage) },
-  { path: 'blog', title: `Le blog · ${SITE}`, loadComponent: () => import('./pages/blog/blog').then(m => m.Blog) },
-  { path: 'raids', title: `Les raids · ${SITE}`, loadComponent: () => import('./pages/raids/raids').then(m => m.Raids) },
-  { path: 'sponsors', title: `Sponsors · ${SITE}`, loadComponent: () => import('./pages/sponsors/sponsors').then(m => m.Sponsors) },
   { path: 'contact', title: `Contact · ${SITE}`, loadComponent: () => import('./pages/contact/contact').then(m => m.Contact) },
+  { path: 'garage', title: `En maintenance · ${SITE}`, loadComponent: maintenance },
+  { path: 'blog', title: `En maintenance · ${SITE}`, loadComponent: maintenance },
+  { path: 'raids', title: `En maintenance · ${SITE}`, loadComponent: maintenance },
+  { path: 'sponsors', title: `En maintenance · ${SITE}`, loadComponent: maintenance },
   { path: '**', redirectTo: '' },
 ];
