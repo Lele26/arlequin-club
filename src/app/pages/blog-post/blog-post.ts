@@ -29,6 +29,7 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
       } @else {
         <p class="post-text">article introuvable.</p>
       }
+      <a class="btn-tous" routerLink="/blog/tous">← tous les articles</a>
     </section>
     </div>
   `,

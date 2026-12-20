@@ -38,6 +38,7 @@ import { extrait, premiereImage } from '../../shared/extrait';
       } @else {
         <p class="post-text">aucun article pour l'instant.</p>
       }
+      <a class="btn-tous" routerLink="/blog">← retour au blog</a>
     </section>
   `,
 })
