@@ -40,6 +40,7 @@ export class Garage {
     {
       num: '02', name: 'Clio 1 phase 3', model: 'Renault · 1996', accent: 'var(--vert)',
       status: 'en préparation',
+      photo: 'images/garage/clio-1-phase-3.jpg',
       specs: [
         { label: 'année', value: '1996' },
         { label: 'moteur', value: 'F3P 1.8' },
