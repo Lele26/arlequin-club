@@ -63,3 +63,69 @@ app-car-panels {
     object-fit: cover;
   }
 }
+
+/* ── raids à faire / en cours ── */
+.raids-todo {
+  margin-top: 5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.raids-todo-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--jaune);
+  margin-bottom: 1.5rem;
+}
+
+.raids-todo-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.raid-card {
+  --tone: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--gris2);
+  border-left: 4px solid var(--tone);
+
+  &[data-status='en-cours'] { --tone: var(--vert); }
+  &[data-status='termine']  { --tone: #9a9a9a; }
+}
+
+.raid-name {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.raid-detail {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.raid-status {
+  flex-shrink: 0;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--tone);
+  color: var(--tone);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.raid-empty {
+  color: rgba(255, 255, 255, 0.65);
+  font-style: italic;
+}
