@@ -63,3 +63,67 @@ app-car-panels {
     object-fit: cover;
   }
 }
+
+/* ── Encart blog ── */
+.blog-cartes {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 2.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .blog-cartes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.blog-carte {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+
+  &.premier {
+    border-color: var(--jaune);
+  }
+}
+
+.blog-carte-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.blog-date {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  opacity: 0.65;
+}
+
+.blog-carte-titre {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.9rem;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.blog-carte-extrait {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.15rem;
+  opacity: 0.8;
+}
+
+.blog-carte-lien {
+  justify-self: start;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--jaune);
+}

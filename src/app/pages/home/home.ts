@@ -1,17 +1,26 @@
-import { afterNextRender, Component, ElementRef, viewChild } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { afterNextRender, Component, computed, ElementRef, inject, resource, viewChild } from '@angular/core';
+import { DatePipe, NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ArticlesService, imageUrl } from '../../shared/articles.service';
 import { CarPanels } from '../../shared/car-panels/car-panels';
+import { extrait, premiereImage } from '../../shared/extrait';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CarPanels, NgOptimizedImage],
+  imports: [RouterLink, CarPanels, NgOptimizedImage, DatePipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
   /** Raids à faire ou en cours (Clio Tour). À mettre à jour au fil des raids. */
   raidsActifs = 1;
+
+  /** Les 3 derniers articles du blog (le plus récent en premier) ; vide si le service est indisponible. */
+  private readonly articlesService = inject(ArticlesService);
+  private readonly articlesData = resource({ loader: () => this.articlesService.list() });
+  protected readonly derniers = computed(() => (this.articlesData.hasValue() ? this.articlesData.value().slice(0, 3) : []));
+  protected readonly extrait = extrait;
+  protected readonly vignette = (a: { image?: string; texte: string }) => premiereImage(a, imageUrl);
 
   private heroVideo = viewChild<ElementRef<HTMLVideoElement>>('heroVideo');
 

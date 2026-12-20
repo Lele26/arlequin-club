@@ -73,6 +73,29 @@
 
 </section>
 
+@if (derniers().length) {
+  <section id="blog" class="section-blog">
+    <p class="section-eyebrow">le blog.</p>
+    <h2 class="section-title">le journal <span style="color: var(--jaune)">de bord.</span></h2>
+
+    <ul class="blog-cartes">
+      @for (a of derniers(); track a.id; let premier = $first) {
+        <li class="blog-carte" [class.premier]="premier">
+          @if (vignette(a); as src) {
+            <img class="blog-carte-img" [src]="src" alt="" loading="lazy" />
+          }
+          <time class="blog-date" [attr.datetime]="a.date">{{ premier ? 'le dernier · ' : '' }}{{ a.date | date: 'd MMMM y' : '' : 'fr' }}</time>
+          <h3 class="blog-carte-titre">{{ a.titre }}</h3>
+          <p class="blog-carte-extrait">{{ extrait(a.texte, premier ? 260 : 120) }}</p>
+          <a class="blog-carte-lien" [routerLink]="['/blog', a.id]" [queryParams]="{ depuis: 'blog' }">lire la suite →</a>
+        </li>
+      }
+    </ul>
+
+    <a routerLink="/blog/tous" class="hero-cta">voir tous les articles →</a>
+  </section>
+}
+
 <section id="contact" class="section-contact">
   <p class="section-eyebrow">un projet ensemble ?</p>
   <h2 class="section-title">devenez<br><span style="color: var(--jaune)">partenaire.</span></h2>
