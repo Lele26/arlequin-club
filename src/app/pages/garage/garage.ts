@@ -19,6 +19,7 @@ interface Task {
 
 interface TaskGroup {
   title: string;
+  eyebrow?: string;      // petit titre au-dessus (facultatif)
   tasks: Task[];
 }
 
@@ -68,9 +69,10 @@ export class Garage {
     },
   ];
 
+  // Un bloc par raid (Clio Tour, …) + « Autres » pour les voitures hors raid.
   // À remplir : ajouter des étapes dans `tasks`, ex. { label: 'révision complète', done: false }
   groups = signal<TaskGroup[]>([
-    { title: 'Clio Tour', tasks: [] },
+    { title: 'Clio Tour', eyebrow: 'la préparation.', tasks: [] },
     { title: 'Autres', tasks: [] },
   ]);
 
