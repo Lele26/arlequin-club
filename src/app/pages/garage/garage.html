@@ -1,0 +1,66 @@
+<section class="garage-hero">
+  <p class="section-eyebrow">le garage.</p>
+  <h1 class="garage-title">
+    <span class="line-rouge">trois voitures.</span>
+    <span class="line-bleu">une famille.</span>
+  </h1>
+  <p class="garage-sub">de vieilles autos, beaucoup de passion, et un départ pour le Clio Tour.</p>
+</section>
+
+<section class="cars">
+  @for (c of cars; track c.num) {
+    <article class="car-card" [style.--accent]="c.accent">
+      <span class="car-num" aria-hidden="true">{{ c.num }}</span>
+
+      <div class="car-photo">
+        @if (c.photo) {
+          <img [ngSrc]="c.photo" [alt]="c.name" fill>
+        } @else {
+          <span class="car-photo-empty">photo à venir.</span>
+        }
+      </div>
+
+      <div class="car-body">
+        <span class="car-status">{{ c.status }}</span>
+        <h2 class="car-name">{{ c.name }}.</h2>
+        <p class="car-model">{{ c.model }}</p>
+
+        <dl class="car-specs">
+          @for (s of c.specs; track s.label) {
+            <div>
+              <dt>{{ s.label }}</dt>
+              <dd>{{ s.value }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </article>
+  }
+</section>
+
+<section class="prep">
+  <p class="section-eyebrow">la préparation.</p>
+  <h2 class="prep-title">avant le départ.</h2>
+
+  <div class="prep-bar" role="progressbar" aria-label="Avancement de la préparation" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+    <div class="prep-bar-fill" [style.width.%]="progress()"></div>
+  </div>
+  <p class="prep-count">{{ doneCount() }} / {{ tasks().length }} étapes · {{ progress() }} %</p>
+
+  <ul class="prep-list">
+    @for (t of tasks(); track t.label; let i = $index) {
+      <li>
+        <button type="button" class="prep-item" [class.is-done]="t.done" [attr.aria-pressed]="t.done" (click)="toggle(i)">
+          <span class="prep-check" aria-hidden="true">{{ t.done ? '✓' : '' }}</span>
+          <span>{{ t.label }}.</span>
+        </button>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="garage-cta">
+  <h2 class="cta-title">envie de nous <span class="line-jaune">aider ?</span></h2>
+  <p>chaque soutien nous rapproche de la ligne de départ.</p>
+  <a routerLink="/contact" class="hero-cta">nous soutenir. →</a>
+</section>

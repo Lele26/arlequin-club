@@ -1,8 +1,9 @@
 
 <section id="accueil" class="section-hero">
   <div class="hero-grid">
-    <video class="hero-video" autoplay [muted]="true" loop playsinline
+    <video class="hero-video" autoplay muted loop playsinline
          preload="metadata" poster="videos/hero-poster.jpg" aria-hidden="true">
+    <source src="videos/hero.webm" type="video/webm">
     <source src="videos/hero.mp4" type="video/mp4">
   </video>
   <div class="hero-veil"></div>
@@ -18,7 +19,7 @@
       </h1>
       <p class="hero-sub fade-up delay-2">une clio 1 multicolore, des pistes, des aventures.</p>
       <p class="hero-sub2 fade-up delay-2">bienvenue dans notre garage.</p>
-      <a routerLink="/" fragment="raids" class="hero-cta fade-up delay-3">voir les raids. →</a>
+      <a routerLink="/raids" class="hero-cta fade-up delay-3">voir les raids. →</a>
     </div>
   </div>
 
@@ -35,7 +36,7 @@
       <div class="about-head">
       <h2 class="section-title">l'association automobile<br>arlequin club.</h2>
       <figure class="about-photo">
-        <img src="images/alex-lea.jpg" alt="Alex et Léa" loading="lazy">
+        <img ngSrc="images/alex-lea.jpg" width="400" height="400" alt="Alex et Léa">
       </figure>
       </div>
       <div class="entry-content">
@@ -64,5 +65,17 @@
         <span class="stat-label">km parcourus</span>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="contact" class="section-contact">
+  <p class="section-eyebrow">un projet ensemble ?</p>
+  <h2 class="section-title">devenez<br><span style="color: var(--jaune)">partenaire.</span></h2>
+  <p class="contact-sub">votre marque sur une clio arlequin qui sillonne les pistes. parlons-en.</p>
+
+  <a routerLink="/contact" class="hero-cta">nous écrire. →</a>
+
+  <div class="sponsor-contact">
+    <a href="mailto:contact@zozo-land.fr">contact@zozo-land.fr</a>
   </div>
 </section>

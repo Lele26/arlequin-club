@@ -1,0 +1,217 @@
+<section class="sp-hero">
+  <p class="section-eyebrow">ils nous soutiennent.</p>
+  <h1 class="sp-title">
+    <span class="line-rouge">leur nom,</span>
+    <span class="line-jaune">sur notre</span>
+    <span class="line-vert">carrosserie.</span>
+  </h1>
+  <p class="sp-sub">
+    fais le tour de la voiture et clique sur un autocollant pour lire le mot du sponsor.
+    {{ freeCount }} emplacements attendent encore leur marque.
+  </p>
+</section>
+
+<section id="car-carousel" class="carousel" aria-roledescription="carousel" aria-label="Les vues de la voiture"
+         tabindex="0" (keydown.arrowleft)="prev()" (keydown.arrowright)="next()">
+
+  <div class="car-head">
+    <h2 class="view-title">{{ current().title }}</h2>
+    <div class="tabs">
+      @for (v of views; track v.id; let i = $index) {
+        <button type="button" class="tab" [class.is-on]="i === index()"
+                [attr.aria-pressed]="i === index()" (click)="go(i)">{{ v.title }}</button>
+      }
+    </div>
+  </div>
+
+  <div class="stage">
+    <button type="button" class="nav" aria-label="Vue précédente" (click)="prev()">←</button>
+
+    <div class="viewport">
+      <div class="track" [style.transform]="'translateX(' + (-index() * 100) + '%)'">
+        @for (v of views; track v.id; let i = $index) {
+          <div class="slide" role="group" [attr.aria-label]="v.title"
+               [attr.aria-hidden]="i !== index()" [attr.inert]="i !== index() ? '' : null">
+
+            <svg class="car-svg" viewBox="0 0 800 340" role="group" [attr.aria-label]="'Voiture, vue ' + v.title">
+              <ellipse class="ground" cx="400" cy="325" ry="7"
+                       [attr.rx]="v.id === 'avant' || v.id === 'arriere' ? 230 : 385" />
+
+              @switch (v.id) {
+
+                <!-- ════════ FACE AVANT ════════ -->
+                @case ('avant') {
+                  @for (m of pair; track $index) {
+                    <g [attr.transform]="m">
+                      <rect class="tire" x="236" y="292" width="42" height="32" rx="7" />
+                    </g>
+                  }
+                  <path class="body" d="M226 150 Q226 140 238 138 L562 138 Q574 140 574 150 L588 262 L212 262 Z" />
+                  <path class="hood" d="M246 146 L554 146 L568 232 Q400 244 232 232 Z" />
+                  <path class="crease" d="M300 150 L288 226 M500 150 L512 226" />
+                  <path class="pillars" d="M250 148 L296 46 Q400 24 504 46 L550 148 Z" />
+                  <path class="body" d="M296 46 Q400 22 504 46 L498 57 Q400 34 302 57 Z" />
+                  <path class="glass" d="M262 144 L306 60 Q400 40 494 60 L538 144 Z" />
+                  <rect class="seat" x="330" y="90" width="38" height="40" rx="10" />
+                  <rect class="seat" x="432" y="90" width="38" height="40" rx="10" />
+                  <rect class="rearview" x="388" y="72" width="24" height="9" rx="3" />
+                  <path class="wiper" d="M274 140 L390 126 M410 126 L526 140" />
+                  @for (m of pair; track $index) {
+                    <g [attr.transform]="m">
+                      <path class="mirror" d="M232 152 Q206 150 204 164 Q206 178 232 176 Z" />
+                      <path class="headlight" d="M222 232 Q222 226 230 226 L316 232 L314 260 L226 261 Q220 261 220 256 Z" />
+                      <path class="lens" d="M236 238 L306 241 L304 255 L238 256 Z" />
+                    </g>
+                  }
+                  <rect class="trim" x="318" y="244" width="164" height="14" rx="4" />
+                  <path class="diamond" d="M400 222 L411 236 L400 250 L389 236 Z" />
+                  <path class="diamond-in" d="M400 228 L406 236 L400 244 L394 236 Z" />
+                  <path class="bumper" d="M212 268 Q212 262 220 262 L580 262 Q588 262 588 268 L592 306 Q592 314 584 314 L216 314 Q208 314 208 306 Z" />
+                  <rect class="slit" x="240" y="298" width="320" height="6" rx="3" />
+                  <rect class="plate-w" x="372" y="274" width="56" height="16" rx="2" />
+                }
+
+                <!-- ════════ FACE ARRIÈRE ════════ -->
+                @case ('arriere') {
+                  @for (m of pair; track $index) {
+                    <g [attr.transform]="m">
+                      <rect class="tire" x="236" y="292" width="42" height="32" rx="7" />
+                    </g>
+                  }
+                  <path class="body" d="M226 150 Q226 140 238 138 L562 138 Q574 140 574 150 L588 262 L212 262 Z" />
+                  <path class="pillars" d="M250 148 L300 46 Q400 26 500 46 L550 148 Z" />
+                  <path class="body" d="M300 46 Q400 24 500 46 L494 57 Q400 36 306 57 Z" />
+                  <path class="glass" d="M258 144 L306 60 Q400 44 494 60 L542 144 Q400 154 258 144 Z" />
+                  <rect class="seat" x="332" y="92" width="38" height="38" rx="10" />
+                  <rect class="seat" x="430" y="92" width="38" height="38" rx="10" />
+                  <path class="shine" d="M290 140 L330 70 L350 70 L312 140 Z" />
+                  @for (m of pair; track $index) {
+                    <g [attr.transform]="m">
+                      <path class="taillight" d="M222 222 L300 226 L298 258 L228 259 Q220 259 220 252 Z" />
+                      <rect class="amber" x="228" y="236" width="32" height="14" rx="2" />
+                      <rect class="reverse" x="264" y="240" width="30" height="12" rx="2" />
+                    </g>
+                  }
+                  <text class="badge" x="338" y="233" text-anchor="middle">RENAULT</text>
+                  <text class="badge badge-it" x="466" y="233" text-anchor="middle">Clio</text>
+                  <rect class="trim" x="384" y="238" width="32" height="9" rx="3" />
+                  <path class="bumper" d="M212 268 Q212 262 220 262 L580 262 Q588 262 588 268 L592 306 Q592 314 584 314 L216 314 Q208 314 208 306 Z" />
+                  <rect class="slit" x="240" y="298" width="320" height="6" rx="3" />
+                  <rect class="plate-y" x="366" y="273" width="68" height="18" rx="2" />
+                }
+
+                <!-- ════════ CÔTÉS (la vue de droite est le miroir de celle de gauche) ════════ -->
+                @default {
+                  <g [attr.transform]="v.t">
+                    <rect class="underbody" x="60" y="268" width="680" height="16" />
+                    <path class="pillars" d="M258 136 L332 44 Q470 34 600 44 L738 136 Z" />
+                    <path class="glass" d="M274 134 L336 58 L436 58 L436 134 Z" />
+                    <path class="glass" d="M452 134 L452 58 L596 58 L712 134 Z" />
+                    <rect class="seat" x="352" y="94" width="34" height="40" rx="10" />
+                    <rect class="seat" x="504" y="102" width="38" height="32" rx="10" />
+                    <path class="shine" d="M296 134 L350 68 L372 68 L318 134 Z" />
+                    <path class="body" d="M332 44 Q470 34 600 44 L606 54 Q470 44 338 54 Z" />
+
+                    <path class="body" d="M40 252 Q34 240 36 214 L38 178 Q40 158 56 152 L258 136 L738 136 Q756 148 758 170 L758 250 Q758 270 742 272 L50 272 Q42 270 40 252 Z" />
+                    <path class="body-hi" d="M62 158 L258 141 L736 141 L745 150 L66 164 Z" />
+                    <path class="body-lo" d="M40 252 L758 252 Q758 270 742 272 L50 272 Q42 270 40 252 Z" />
+                    <path class="bumper" d="M38 206 L128 206 L128 272 L50 272 Q40 270 38 252 Z" />
+                    <path class="bumper" d="M690 202 L758 202 L758 250 Q758 270 742 272 L690 272 Z" />
+
+                    <path class="seam" d="M258 136 L258 252 M440 136 L440 252 M560 136 L560 252 M258 252 L560 252" />
+                    <rect class="molding" x="266" y="212" width="296" height="9" rx="3" />
+                    <rect class="handle" x="392" y="147" width="24" height="5" rx="2.5" />
+                    <rect class="handle" x="520" y="147" width="24" height="5" rx="2.5" />
+                    <path class="mirror" d="M262 140 L240 136 Q236 122 250 120 L268 124 Z" />
+                    <path class="headlight" d="M40 160 L98 150 L98 180 L40 186 Z" />
+                    <path class="taillight" d="M746 150 L758 158 L758 198 L748 196 Z" />
+
+                    @for (cx of wheels; track cx) {
+                      <path class="arch"
+                            [attr.d]="'M' + (cx - 47) + ' 262 A47 47 0 0 1 ' + (cx + 47) + ' 262 L' + (cx + 47) + ' 272 L' + (cx - 47) + ' 272 Z'" />
+                      <g [attr.transform]="'translate(' + cx + ' 262)'">
+                        <circle class="tire" r="38" />
+                        <circle class="cap" r="27" />
+                        <circle class="cap-ring" r="20" />
+                        @for (a of ribs; track a) {
+                          <rect class="cap-rib" x="-1.5" y="-26" width="3" height="11" [attr.transform]="'rotate(' + a + ')'" />
+                        }
+                        <circle class="cap-hub" r="5" />
+                      </g>
+                    }
+                  </g>
+                }
+              }
+
+              <!-- autocollants des sponsors -->
+              @for (s of v.slots; track s.id) {
+                <g class="zone"
+                   [class.is-free]="!s.sponsor"
+                   [class.is-active]="s.sponsor && isActive(s.sponsor.id)"
+                   role="button" tabindex="0"
+                   [attr.aria-label]="s.sponsor ? s.sponsor.name + ', ' + s.place : 'Emplacement libre ' + s.place"
+                   (click)="onZone(s)"
+                   (keydown.enter)="onZone(s)"
+                   (keydown.space)="$event.preventDefault(); onZone(s)"
+                   (mouseenter)="hovered.set(s.sponsor?.id ?? null)"
+                   (mouseleave)="hovered.set(null)">
+                  <rect class="sticker" rx="5"
+                        [attr.x]="s.sx" [attr.y]="s.y" [attr.width]="s.w" [attr.height]="s.h"
+                        [style.fill]="s.sponsor?.color ?? null" />
+
+                  <g [attr.transform]="'translate(' + s.cx + ' ' + s.cy + ') rotate(' + (s.rot ?? 0) + ')'">
+                    @if (s.sponsor?.logo; as logo) {
+                      <rect [attr.x]="-s.lw / 2 - 2" [attr.y]="-s.lh / 2 - 2"
+                            [attr.width]="s.lw + 4" [attr.height]="s.lh + 4" rx="3" fill="#fff" />
+                      <image [attr.href]="logo" [attr.x]="-s.lw / 2" [attr.y]="-s.lh / 2"
+                             [attr.width]="s.lw" [attr.height]="s.lh" preserveAspectRatio="xMidYMid meet" />
+                    } @else {
+                      <text [style.fill]="s.sponsor?.ink ?? null" [style.font-size.px]="s.fontSize">{{ s.label }}</text>
+                    }
+                  </g>
+                </g>
+              }
+            </svg>
+          </div>
+        }
+      </div>
+    </div>
+
+    <button type="button" class="nav" aria-label="Vue suivante" (click)="next()">→</button>
+  </div>
+</section>
+
+@if (sponsors.length) {
+<section class="words">
+  <p class="section-eyebrow">un mot de chacun.</p>
+  <h2 class="words-title">ce qu'ils nous disent.</h2>
+
+  <div class="words-grid">
+    @for (s of sponsors; track s.id) {
+      <article class="word-card"
+               [id]="'sponsor-' + s.id"
+               [class.is-active]="isActive(s.id)"
+               [style.--accent]="s.color"
+               (mouseenter)="hovered.set(s.id)"
+               (mouseleave)="hovered.set(null)">
+        <header>
+          <span class="level">{{ s.level }}</span>
+          <h3>{{ s.name }}.</h3>
+          <span class="place">{{ placeOf(s) }}</span>
+        </header>
+
+        <blockquote>« {{ s.quote }} »</blockquote>
+        <footer>— {{ s.author }}</footer>
+
+        <button type="button" class="see" (click)="showOnCar(s)">voir sur la voiture →</button>
+      </article>
+    }
+  </div>
+</section>
+}
+
+<section class="sp-cta">
+  <h2>ta marque <span>ici ?</span></h2>
+  <p>il reste {{ freeCount }} emplacements sur la carrosserie.</p>
+  <a routerLink="/contact" class="hero-cta">devenir sponsor. →</a>
+</section>

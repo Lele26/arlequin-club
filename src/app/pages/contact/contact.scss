@@ -1,0 +1,212 @@
+:host {
+  display: block;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem) 5rem;
+}
+
+.contact-page {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+/* ── colonne gauche ── */
+.contact-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.2rem, 8vw, 7rem);
+  line-height: 0.95;
+  margin: 0.5rem 0 1.5rem;
+  text-transform: uppercase;
+
+  span { display: block; }
+  .line-rouge { color: var(--rouge); }
+  .line-jaune { color: var(--jaune); }
+  .line-vert  { color: var(--vert); }
+}
+
+.contact-lead {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin: 0 0 2rem;
+  max-width: 34ch;
+}
+
+.contact-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+
+  li {
+    display: grid;
+    gap: 0.2rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--jaune);
+  }
+
+  .point-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  a { color: var(--jaune); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+
+/* ── formulaire ── */
+.contact-form {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 5px solid var(--bleu);
+  border-radius: 16px;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  display: grid;
+  gap: 1.4rem;
+}
+
+.subject-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+
+  legend {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.7rem;
+    padding: 0;
+  }
+}
+
+.subject-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip {
+  cursor: pointer;
+
+  input { position: absolute; opacity: 0; pointer-events: none; }
+
+  span {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    border: 1.5px solid var(--chip);
+    border-radius: 999px;
+    color: var(--chip);
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  &:hover span { transform: translateY(-2px); }
+
+  input:checked + span {
+    background: var(--chip);
+    color: #0d0d0d;
+    font-weight: 700;
+  }
+
+  input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+
+  label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+
+    em { text-transform: none; opacity: 0.6; }
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem 0.9rem;
+    background: #0d0d0d;
+    color: inherit;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+
+    &:focus { outline: none; border-color: var(--jaune); }
+    &.has-error { border-color: var(--rouge); }
+  }
+
+  textarea { resize: vertical; min-height: 140px; }
+
+  .error {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--rouge);
+  }
+}
+
+.gotcha {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+.send-btn {
+  justify-self: start;
+  padding: 0.9rem 2rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--jaune);
+  color: #0d0d0d;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover:not(:disabled) {
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 var(--rouge);
+  }
+
+  &:disabled { opacity: 0.6; cursor: wait; }
+}
+
+.feedback {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  border-radius: 8px;
+
+  &.ok  { background: rgba(0, 166, 81, 0.15); color: var(--vert); }
+  &.err { background: rgba(232, 0, 29, 0.15); color: var(--rouge); }
+}
+
+/* ── mobile ── */
+@media (max-width: 900px) {
+  .contact-page { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+}

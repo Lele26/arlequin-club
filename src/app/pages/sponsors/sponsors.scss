@@ -1,0 +1,342 @@
+:host {
+  --car-blue: #2f58c8;   /* la couleur de la carrosserie */
+  display: block;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem) 5rem;
+}
+
+/* ── en-tête ── */
+.sp-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 0.95;
+  margin: 0.5rem 0 1rem;
+  text-transform: uppercase;
+
+  span { display: block; }
+  .line-rouge { color: var(--rouge); }
+  .line-jaune { color: var(--jaune); }
+  .line-vert  { color: var(--vert); }
+}
+
+.sp-sub {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  opacity: 0.85;
+  max-width: 52ch;
+  margin: 0;
+}
+
+/* ── carrousel ── */
+.carousel {
+  margin: 3rem 0 4rem;
+  outline: none;
+}
+
+.car-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.view-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tab {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+
+  &:hover { border-color: var(--jaune); }
+
+  &.is-on {
+    background: var(--jaune);
+    border-color: var(--jaune);
+    color: #0d0d0d;
+    font-weight: 700;
+  }
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.viewport {
+  overflow: hidden;
+  background: #101010;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-x: auto;   /* sur petit écran, on fait défiler la voiture */
+}
+
+.car-svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+}
+
+.nav {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--jaune);
+  background: transparent;
+  color: var(--jaune);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+
+  &:hover { background: var(--jaune); color: #0d0d0d; transform: scale(1.08); }
+}
+
+@media (max-width: 700px) {
+  .stage { grid-template-columns: 1fr; }
+  .nav { display: none; }   /* sur mobile, on utilise les onglets */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { transition: none; }
+}
+
+/* ── dessin de la voiture ── */
+.ground { fill: rgba(255, 255, 255, 0.07); }
+.underbody, .arch { fill: #070707; }
+
+.body { fill: var(--car-blue); stroke: rgba(0, 0, 30, 0.45); stroke-width: 1.5; stroke-linejoin: round; }
+.body-hi { fill: rgba(255, 255, 255, 0.1); }
+.body-lo { fill: rgba(0, 0, 30, 0.28); }
+.hood { fill: rgba(255, 255, 255, 0.07); }
+.crease { fill: none; stroke: rgba(0, 0, 40, 0.22); stroke-width: 2; }
+.seam { fill: none; stroke: rgba(0, 0, 40, 0.5); stroke-width: 1.5; }
+
+.pillars { fill: #121212; }
+.glass { fill: #2b3843; stroke: #0a0a0a; stroke-width: 3; stroke-linejoin: round; }
+.seat { fill: rgba(0, 0, 0, 0.35); }
+.shine { fill: rgba(255, 255, 255, 0.08); }
+.rearview { fill: #111; }
+.wiper { fill: none; stroke: #0d0d0d; stroke-width: 3; stroke-linecap: round; }
+
+.mirror { fill: #161616; stroke: #000; stroke-width: 1.5; }
+.headlight { fill: #dfe3e6; stroke: #7b8086; stroke-width: 1.5; }
+.lens { fill: rgba(120, 140, 160, 0.45); }
+.taillight { fill: #b3121f; stroke: #5a0a10; stroke-width: 1.5; }
+.amber { fill: #e08a1e; }
+.reverse { fill: #ece8e0; }
+
+.trim { fill: #202226; }
+.diamond { fill: #d4d8dc; stroke: #555; stroke-width: 1; }
+.diamond-in { fill: #8d9298; }
+.bumper { fill: #4a4d52; stroke: #2a2c30; stroke-width: 1.5; stroke-linejoin: round; }
+.slit { fill: #2a2c30; }
+.plate-w { fill: #eef0f2; stroke: #333; }
+.plate-y { fill: #f0c419; stroke: #333; }
+.molding { fill: #3b3e43; stroke: #25272a; }
+.handle { fill: #2a2c30; stroke: #15171a; }
+
+.badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  fill: #cfd3d7;
+}
+.badge-it { font-style: italic; letter-spacing: 0.05em; }
+
+.tire { fill: #141414; stroke: #000; stroke-width: 2; }
+.cap { fill: #c9cdd2; stroke: #8e9399; stroke-width: 1.5; }
+.cap-ring { fill: none; stroke: #9aa0a6; stroke-width: 1.5; }
+.cap-rib { fill: #9aa0a6; }
+.cap-hub { fill: #e3e6e9; stroke: #8e9399; }
+
+/* ── autocollants ── */
+.zone {
+  cursor: pointer;
+  outline: none;
+
+  .sticker {
+    stroke: rgba(0, 0, 0, 0.4);
+    stroke-width: 1;
+    transition: filter 0.3s, stroke 0.3s;
+  }
+
+  text {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  rect:not(.sticker), image { pointer-events: none; }
+
+  &.is-free {
+    .sticker {
+      fill: rgba(8, 16, 48, 0.35);
+      stroke: rgba(255, 255, 255, 0.6);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 4;
+    }
+    text { fill: rgba(255, 255, 255, 0.7); font-weight: 400; }
+
+    &:hover .sticker,
+    &:focus-visible .sticker { stroke: var(--jaune); }
+    &:hover text { fill: var(--jaune); }
+  }
+
+  &:hover .sticker,
+  &.is-active .sticker { filter: brightness(1.12); }
+
+  &.is-active .sticker,
+  &:focus-visible .sticker { stroke: #fff; stroke-width: 2.5; }
+}
+
+/* ── mots des sponsors ── */
+.words-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  margin: 0.3rem 0 2rem;
+  text-transform: uppercase;
+}
+
+.words-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+
+.word-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 6px solid var(--accent);
+  border-radius: 14px;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s;
+
+  &.is-active {
+    transform: translateY(-6px);
+    box-shadow: 8px 8px 0 var(--accent);
+  }
+
+  header {
+    display: grid;
+    gap: 0.3rem;
+    justify-items: start;
+  }
+
+  .level {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+  }
+
+  h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.1rem;
+    line-height: 1;
+    margin: 0.3rem 0 0;
+    text-transform: uppercase;
+  }
+
+  .place {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    opacity: 0.55;
+  }
+
+  blockquote {
+    margin: 0;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  footer {
+    margin-top: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    opacity: 0.65;
+  }
+
+  .see {
+    align-self: flex-start;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    &:hover { opacity: 0.75; }
+  }
+}
+
+/* ── appel final ── */
+.sp-cta {
+  margin-top: 5rem;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+
+    span { color: var(--jaune); }
+  }
+
+  p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 0 0 1.5rem;
+  }
+}

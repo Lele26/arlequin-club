@@ -1,0 +1,89 @@
+<section class="contact-page">
+  <!-- ── colonne gauche ── -->
+  <div class="contact-intro">
+    <p class="section-eyebrow">contact.</p>
+    <h1 class="contact-title">
+      <span class="line-rouge">parlons</span>
+      <span class="line-jaune">de votre</span>
+      <span class="line-vert">projet.</span>
+    </h1>
+
+    <p class="contact-lead">
+      une question, une envie de sponsoriser, ou simplement un petit mot d'encouragement ?
+      écrivez-nous, on répond avec plaisir.
+    </p>
+
+    <ul class="contact-points">
+      <li>
+        <span class="point-label">e-mail.</span>
+        <a href="mailto:contact@zozo-land.fr">contact@zozo-land.fr</a>
+      </li>
+      <li>
+        <span class="point-label">qui sommes-nous.</span>
+        <span>Alex et Léa, un couple et trois vieilles voitures.</span>
+      </li>
+      <li>
+        <span class="point-label">le projet.</span>
+        <span>le raid humanitaire Clio Tour.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ── formulaire ── -->
+  <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <fieldset class="subject-group">
+      <legend>c'est à quel sujet ?</legend>
+      <div class="subject-chips">
+        @for (s of subjects; track s.value) {
+          <label class="chip" [style.--chip]="s.color">
+            <input type="radio" formControlName="sujet" [value]="s.value">
+            <span>{{ s.label }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="nom">votre nom.</label>
+        <input id="nom" type="text" formControlName="nom" autocomplete="name"
+               [class.has-error]="invalid('nom')" [attr.aria-invalid]="invalid('nom')"
+               [attr.aria-describedby]="invalid('nom') ? 'err-nom' : null">
+        @if (invalid('nom')) { <small class="error" id="err-nom">indiquez votre nom.</small> }
+      </div>
+
+      <div class="field">
+        <label for="email">votre e-mail.</label>
+        <input id="email" type="email" formControlName="email" autocomplete="email"
+               [class.has-error]="invalid('email')" [attr.aria-invalid]="invalid('email')"
+               [attr.aria-describedby]="invalid('email') ? 'err-email' : null">
+        @if (invalid('email')) { <small class="error" id="err-email">e-mail invalide.</small> }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="societe">votre société. <em>(facultatif)</em></label>
+      <input id="societe" type="text" formControlName="societe" autocomplete="organization">
+    </div>
+
+    <div class="field">
+      <label for="message">votre message.</label>
+      <textarea id="message" rows="6" formControlName="message"
+                [class.has-error]="invalid('message')" [attr.aria-invalid]="invalid('message')"
+                [attr.aria-describedby]="invalid('message') ? 'err-message' : null"></textarea>
+      @if (invalid('message')) { <small class="error" id="err-message">un message d'au moins 10 caractères, s'il vous plaît.</small> }
+    </div>
+
+    <!-- piège à robots -->
+    <input type="text" formControlName="_gotcha" tabindex="-1" autocomplete="off"
+           class="gotcha" aria-hidden="true">
+
+    <button type="submit" class="send-btn" [disabled]="sending()">
+      {{ sending() ? 'envoi…' : 'envoyer. →' }}
+    </button>
+
+    @if (feedback(); as f) {
+      <p class="feedback" [class.ok]="f.ok" [class.err]="!f.ok" aria-live="polite">{{ f.text }}</p>
+    }
+  </form>
+</section>
