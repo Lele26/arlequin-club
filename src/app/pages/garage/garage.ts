@@ -51,6 +51,7 @@ export class Garage {
     {
       num: '03', name: 'CLK 200 K', model: 'Mercedes · 2001', accent: 'var(--jaune)',
       status: 'au quotidien',
+      photo: 'images/garage/mercedes-clk-200-k.jpg',
       specs: [
         { label: 'année', value: '2001' },
         { label: 'moteur', value: 'M111 956 · W208.244' },
