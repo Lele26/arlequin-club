@@ -28,6 +28,7 @@ export class Garage {
     {
       num: '01', name: 'Clio 1 phase 1', model: 'Renault · 1992', accent: 'var(--rouge)',
       status: 'au quotidien',
+      photo: 'images/garage/clio-1-phase-1.jpg',
       specs: [
         { label: 'année', value: '1992' },
         { label: 'moteur', value: 'C1E Cléon-Fonte 1.1' },
