@@ -13,6 +13,9 @@ interface Panel {
   rot: number;   // rotation du libellé (les pièces étroites sont lues à la verticale)
 }
 
+/** décalage maximal d'une pièce (en unités du SVG) */
+const MAX_PARALLAX = 10;
+
 const make = (
   id: string, label: string, color: ColorName,
   d: string, lx: number, ly: number, rot = 0,
@@ -71,6 +74,7 @@ export class CarPanels {
   }
 
   /* Parallaxe */
+  /** progression du défilement dans le hero, de 0 à 1 */
   scrollY = signal(0);
   private ticking = false;
   private reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -79,13 +83,14 @@ export class CarPanels {
     if (this.reduceMotion || this.ticking) return;
     this.ticking = true;
     requestAnimationFrame(() => {
-      this.scrollY.set(window.scrollY);
+      // progression 0 → 1 pendant le défilement du hero, puis figée
+      this.scrollY.set(Math.min(window.scrollY / window.innerHeight, 1));
       this.ticking = false;
     });
   }
 
   parallax(index: number): string {
     const dir = index % 2 === 0 ? 1 : -1;
-    return `translateY(${dir * this.scrollY() * 0.02}px)`;
+    return `translateY(${dir * this.scrollY() * MAX_PARALLAX}px)`;
   }
 }
