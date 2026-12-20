@@ -1,0 +1,158 @@
+.admin {
+  max-width: 760px;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.admin-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--jaune);
+}
+
+.box {
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--gris);
+  border-radius: 8px;
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+  }
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.15rem;
+
+  small {
+    opacity: 0.6;
+    font-style: italic;
+  }
+}
+
+input,
+textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--gris);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--jaune);
+}
+
+.photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 1.6rem;
+  color: #0d0d0d;
+  background: var(--jaune);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.lien {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  opacity: 0.75;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.danger {
+  color: var(--rouge);
+}
+
+.msg {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.liste-titre {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+.liste {
+  list-style: none;
+  padding: 0;
+  display: grid;
+
+  li {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--gris);
+  }
+
+  .d {
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vide {
+    display: block;
+    opacity: 0.6;
+    font-style: italic;
+  }
+}
+
+.apercu {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px dashed var(--gris);
+  border-radius: 6px;
+
+  small {
+    opacity: 0.6;
+    font-style: italic;
+  }
+}

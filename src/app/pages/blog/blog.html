@@ -1,6 +1,59 @@
-<section class="soon">
-  <p class="section-eyebrow">bientôt.</p>
-  <h1 class="soon-title">le blog.</h1>
-  <p class="soon-text">le journal de bord arrive bientôt : préparatifs, mécanique et coulisses du raid.</p>
-  <a routerLink="/contact" class="hero-cta">nous écrire. →</a>
+<section class="blog-hero">
+  <p class="section-eyebrow">le blog.</p>
+  <h1 class="blog-title">le journal de bord.</h1>
+  <p class="blog-intro">
+    les préparatifs du Clio Tour, la mécanique et les coulisses de l'aventure, racontés au fil des jours.
+  </p>
+</section>
+
+<div class="colonnes">
+<section class="posts">
+  @if (une(); as a) {
+    <article class="post une">
+      <h2 class="section-titre">à la une.</h2>
+      <time class="post-date" [attr.datetime]="a.date">{{ a.date | date: 'd MMMM y' : '' : 'fr' }}</time>
+      <h2 class="post-title">
+        <a [routerLink]="['/blog', a.id]">{{ a.titre }}</a>
+      </h2>
+      @if (a.image) {
+        <img class="post-img" [src]="imageUrl(a.image)" [alt]="a.legende ?? a.titre" />
+      }
+      <div class="prose" [innerHTML]="a.texte | markdown"></div>
+    </article>
+  } @else if (chargement()) {
+    <p class="post-text">chargement…</p>
+  } @else if (erreur()) {
+    <p class="post-text">impossible de charger les articles pour l'instant.</p>
+  } @else {
+    <p class="post-text">aucun article pour l'instant.</p>
+  }
+</section>
+
+@if (une()) {
+  <aside class="anciens">
+    <h2 class="section-titre">les précédents.</h2>
+    <ul class="cartes">
+      @for (a of anciens(); track a.id) {
+        <li class="carte">
+          @if (vignette(a); as src) {
+            <img class="carte-img" [src]="src" alt="" loading="lazy" />
+          }
+          <div class="carte-corps">
+          <time class="post-date" [attr.datetime]="a.date">{{ a.date | date: 'd MMMM y' : '' : 'fr' }}</time>
+          <h3 class="carte-titre">{{ a.titre }}</h3>
+          <p class="carte-extrait">{{ extrait(a.texte) }}</p>
+          <a class="carte-lien" [routerLink]="['/blog', a.id]">lire la suite →</a>
+          </div>
+        </li>
+      }
+    </ul>
+    <a class="btn-tous" routerLink="/blog/tous">voir tous les articles →</a>
+  </aside>
+}
+</div>
+
+<section class="blog-cta">
+  <h2 class="cta-title">envie de nous <span class="line-jaune">aider ?</span></h2>
+  <p>chaque soutien nous rapproche de la ligne de départ.</p>
+  <a routerLink="/contact" class="hero-cta">nous soutenir. →</a>
 </section>

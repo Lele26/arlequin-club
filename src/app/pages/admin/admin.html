@@ -1,0 +1,82 @@
+<section class="admin">
+  <p class="section-eyebrow">administration.</p>
+  <h1 class="admin-title">le blog.</h1>
+
+  @if (!connecte()) {
+    <form class="box" (ngSubmit)="entrer(motDePasse)">
+      <label>
+        mot de passe
+        <input type="password" name="mdp" [(ngModel)]="motDePasse" autocomplete="current-password" required />
+      </label>
+      <button class="btn" type="submit" [disabled]="occupe() || !motDePasse">se connecter</button>
+      @if (message()) { <p class="msg">{{ message() }}</p> }
+    </form>
+  } @else {
+    <form class="box" (ngSubmit)="enregistrer()">
+      <h2>{{ edition() ? "modifier l'article" : 'nouvel article' }}</h2>
+
+      <label>
+        date
+        <input type="date" name="date" [ngModel]="form().date" (ngModelChange)="maj('date', $event)" required />
+      </label>
+      <label>
+        titre
+        <input type="text" name="titre" maxlength="150" [ngModel]="form().titre" (ngModelChange)="maj('titre', $event)" required />
+      </label>
+      <label>
+        texte <small>(Markdown : **gras**, *italique*, ## titre, - liste, [lien](https://…))</small>
+        <textarea name="texte" rows="14" [ngModel]="form().texte" (ngModelChange)="maj('texte', $event)" required></textarea>
+      </label>
+      <label class="inline-img">
+        insérer une photo dans le texte <small>(ajoutée à la fin, à déplacer si besoin)</small>
+        <input type="file" accept="image/jpeg,image/png,image/webp" (change)="insererImage($event)" />
+      </label>
+      @if (form().texte.trim()) {
+        <div class="apercu">
+          <small>aperçu</small>
+          <div class="prose" [innerHTML]="form().texte | markdown"></div>
+        </div>
+      }
+
+      <div class="photo">
+        @if (form().image) {
+          <img [src]="imageUrl(form().image)" alt="aperçu" />
+          <button class="lien" type="button" (click)="maj('image', ''); maj('legende', '')">retirer la photo</button>
+        } @else {
+          <label>
+            photo <small>(facultatif · jpg, png ou webp · 6 Mo max)</small>
+            <input type="file" accept="image/jpeg,image/png,image/webp" (change)="choisirImage($event)" />
+          </label>
+        }
+      </div>
+      @if (form().image) {
+        <label>
+          légende de la photo
+          <input type="text" name="legende" maxlength="200" [ngModel]="form().legende" (ngModelChange)="maj('legende', $event)" />
+        </label>
+      }
+
+      <div class="actions">
+        <button class="btn" type="submit" [disabled]="occupe()">{{ edition() ? 'mettre à jour' : 'publier' }}</button>
+        @if (edition()) { <button class="lien" type="button" (click)="nouveau()">annuler</button> }
+      </div>
+      @if (message()) { <p class="msg">{{ message() }}</p> }
+    </form>
+
+    <h2 class="liste-titre">articles publiés ({{ articles().length }})</h2>
+    <ul class="liste">
+      @for (a of articles(); track a.id) {
+        <li>
+          <span class="d">{{ a.date }}</span>
+          <span class="t">{{ a.titre }}</span>
+          <button class="lien" type="button" (click)="modifier(a)">modifier</button>
+          <button class="lien danger" type="button" (click)="supprimer(a)">supprimer</button>
+        </li>
+      } @empty {
+        <li class="vide">aucun article.</li>
+      }
+    </ul>
+
+    <button class="lien" type="button" (click)="sortir()">se déconnecter</button>
+  }
+</section>

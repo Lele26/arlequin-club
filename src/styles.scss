@@ -272,3 +272,25 @@ router-outlet + * {
   display: block;
   margin-top: calc(var(--header-h) + 6px);
 }
+
+/* Texte Markdown des articles du blog */
+.prose {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  line-height: 1.55;
+
+  > * + * { margin-top: 1rem; }
+  > * { opacity: 0.88; }
+  h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; line-height: 1; opacity: 1; }
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 2rem; margin-top: 1.8rem; }
+  h3 { font-size: 1.5rem; margin-top: 1.4rem; }
+  a { color: var(--jaune); text-decoration: underline; }
+  ul, ol { padding-left: 1.5rem; }
+  blockquote { padding-left: 1rem; border-left: 3px solid var(--jaune); font-style: italic; }
+  img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+  code { font-size: 0.9em; padding: 0.1em 0.35em; background: var(--gris); border-radius: 4px; }
+  pre { overflow-x: auto; padding: 1rem; background: var(--gris); border-radius: 6px; }
+  pre code { padding: 0; background: none; }
+  hr { border: 0; height: 3px; background: var(--gris); border-radius: 2px; }
+}

@@ -1,0 +1,42 @@
+import { DatePipe } from '@angular/common';
+import { Component, computed, inject, input, resource } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ArticlesService, imageUrl } from '../../shared/articles.service';
+import { MarkdownPipe } from '../../shared/markdown.pipe';
+
+@Component({
+  imports: [RouterLink, DatePipe, MarkdownPipe],
+  selector: 'app-blog-post',
+  styleUrl: '../blog/blog.scss',
+  template: `
+    <section class="blog-hero">
+      <a routerLink="/blog" class="carte-lien">← tous les articles</a>
+    </section>
+
+    <section class="posts">
+      @if (article(); as a) {
+        <article class="post">
+          <time class="post-date" [attr.datetime]="a.date">{{ a.date | date: 'd MMMM y' : '' : 'fr' }}</time>
+          <h1 class="post-title">{{ a.titre }}</h1>
+          @if (a.image) {
+            <img class="post-img" [src]="imageUrl(a.image)" [alt]="a.legende ?? a.titre" />
+          }
+          <div class="prose" [innerHTML]="a.texte | markdown"></div>
+        </article>
+      } @else if (data.isLoading()) {
+        <p class="post-text">chargement…</p>
+      } @else {
+        <p class="post-text">article introuvable.</p>
+      }
+    </section>
+  `,
+})
+export class BlogPost {
+  /** Paramètre de route :id */
+  readonly id = input.required<string>();
+
+  private readonly service = inject(ArticlesService);
+  protected readonly imageUrl = imageUrl;
+  protected readonly data = resource({ loader: () => this.service.list() });
+  protected readonly article = computed(() => this.data.value()?.find((a) => a.id === this.id()));
+}

@@ -1,14 +1,9 @@
-.soon {
-  min-height: 60vh;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 1rem;
-  padding: 4rem clamp(1.25rem, 5vw, 4rem);
+.blog-hero {
+  padding-bottom: 0;
+  margin-bottom: 3rem;
 }
 
-.soon-title {
+.blog-title {
   font-family: 'Bebas Neue', sans-serif;
   font-size: clamp(3rem, 9vw, 7rem);
   line-height: 0.95;
@@ -16,10 +11,199 @@
   color: var(--jaune);
 }
 
-.soon-text {
+.blog-intro {
+  margin-top: 1.2rem;
+  max-width: 48ch;
   font-family: 'Instrument Serif', serif;
   font-style: italic;
   font-size: 1.3rem;
-  max-width: 48ch;
   opacity: 0.8;
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 3.5rem;
+  align-items: start;
+  padding: 0 2.5rem;
+  margin-bottom: 4rem;
+}
+
+@media (max-width: 900px) {
+  .colonnes {
+    grid-template-columns: 1fr;
+    padding: 0 1.25rem;
+  }
+}
+
+.posts {
+  padding: 0;
+  max-width: 760px;
+}
+
+.post-title a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--jaune);
+  }
+}
+
+
+.post-date {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.post-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0.3rem 0 1rem;
+}
+
+.post-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.2rem;
+  border-radius: 6px;
+}
+
+.post-text {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin-bottom: 1rem;
+}
+
+.blog-cta {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  margin: 0 2.5rem 4rem;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .line-jaune {
+    color: var(--jaune);
+  }
+
+  p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 0 0 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .blog-cta {
+    margin-inline: 1.25rem;
+  }
+}
+
+.anciens {
+  padding: 0;
+}
+
+@media (min-width: 901px) {
+  .anciens {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+
+.section-titre {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  text-transform: uppercase;
+  color: var(--jaune);
+  margin-bottom: 1.2rem;
+}
+
+.cartes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.carte {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--gris);
+  border-radius: 8px;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.carte-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.carte-corps {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.carte-titre {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.carte-extrait {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.15rem;
+  opacity: 0.8;
+}
+
+.carte-lien {
+  justify-self: start;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--jaune);
+}
+
+.btn-tous {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding: 0.6rem 1.4rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--jaune);
+  border: 2px solid var(--jaune);
+  border-radius: 6px;
+
+  &:hover {
+    color: #0d0d0d;
+    background: var(--jaune);
+  }
+}
+
+.liste-tous {
+  padding: 0 2.5rem;
+  margin-bottom: 4rem;
+
+  .cartes {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
 }
