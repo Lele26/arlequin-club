@@ -26,23 +26,25 @@ interface Task {
 export class Garage {
   cars: Car[] = [
     {
-      num: '01', name: 'Clio 1 n°1', model: 'Renault Clio 1', accent: 'var(--rouge)',
+      num: '01', name: 'Clio 1 n°1', model: 'Renault Clio 1 phase 1', accent: 'var(--rouge)',
       status: 'à compléter',
       specs: [
-        { label: 'année', value: '—' },
-        { label: 'moteur', value: '—' },
+        { label: 'année', value: '1992' },
+        { label: 'moteur', value: 'C1E Cléon-Fonte 1.1' },
+        { label: 'couleur', value: 'rouge' },
         { label: 'kilométrage', value: '—' },
         { label: 'rôle', value: '—' },
       ],
     },
     {
-      num: '02', name: 'Clio 1 n°2', model: 'Renault Clio 1', accent: 'var(--bleu)',
-      status: 'à compléter',
+      num: '02', name: 'Clio 1 n°2', model: 'Renault Clio 1 phase 3', accent: 'var(--vert)',
+      status: 'en préparation',
       specs: [
-        { label: 'année', value: '—' },
-        { label: 'moteur', value: '—' },
+        { label: 'année', value: '1996' },
+        { label: 'moteur', value: 'F3P 1.8' },
+        { label: 'couleur', value: 'verte' },
         { label: 'kilométrage', value: '—' },
-        { label: 'rôle', value: '—' },
+        { label: 'rôle', value: 'préparée pour le Clio Tour' },
       ],
     },
     {
@@ -51,6 +53,7 @@ export class Garage {
       specs: [
         { label: 'année', value: '2001' },
         { label: 'moteur', value: '—' },
+        { label: 'couleur', value: '—' },
         { label: 'kilométrage', value: '—' },
         { label: 'rôle', value: '—' },
       ],
