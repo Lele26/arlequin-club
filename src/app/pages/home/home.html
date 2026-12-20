@@ -61,28 +61,16 @@
         <span class="stat-label">raids accomplis</span>
       </div>
       <div class="stat-block">
+        <span class="stat-num" style="color:var(--vert)">{{ raidsActifs }}</span>
+        <span class="stat-label">raid à faire / en cours</span>
+      </div>
+      <div class="stat-block">
         <span class="stat-num" style="color:var(--jaune)">0</span>
         <span class="stat-label">km parcourus</span>
       </div>
     </div>
   </div>
 
-  <div class="raids-todo">
-    <h3 class="raids-todo-title">raids à faire &amp; en cours.</h3>
-    <ul class="raids-todo-list">
-      @for (raid of raids; track raid.name) {
-        <li class="raid-card" [attr.data-status]="raid.status">
-          <div>
-            <span class="raid-name">{{ raid.name }}</span>
-            <span class="raid-detail">{{ raid.detail }}</span>
-          </div>
-          <span class="raid-status">{{ statusLabel(raid.status) }}</span>
-        </li>
-      } @empty {
-        <li class="raid-empty">les prochains raids arrivent bientôt.</li>
-      }
-    </ul>
-  </div>
 </section>
 
 <section id="contact" class="section-contact">
