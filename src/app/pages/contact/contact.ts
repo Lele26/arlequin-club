@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ContactService } from '../../shared/contact.service';
 
@@ -11,6 +12,7 @@ import { ContactService } from '../../shared/contact.service';
 export class Contact {
   private fb = inject(FormBuilder);
   private contactService = inject(ContactService);
+  private route = inject(ActivatedRoute);
 
   subjects = [
     { value: 'sponsoring', label: 'devenir sponsor.', color: 'var(--rouge)' },
@@ -19,8 +21,13 @@ export class Contact {
     { value: 'autre',      label: 'autre.',           color: 'var(--vert)' },
   ];
 
+  /** Sujet présélectionné par un lien du type /contact?sujet=soutien (sinon « sponsoring »). */
+  private sujetInitial = ((v) => (this.subjects.some((s) => s.value === v) ? v! : 'sponsoring'))(
+    this.route.snapshot.queryParamMap.get('sujet'),
+  );
+
   form = this.fb.nonNullable.group({
-    sujet:   ['sponsoring', Validators.required],
+    sujet:   [this.sujetInitial, Validators.required],
     nom:     ['', [Validators.required, Validators.minLength(2)]],
     email:   ['', [Validators.required, Validators.email]],
     societe: [''],
@@ -60,7 +67,7 @@ export class Contact {
       await this.contactService.send(data);
 
       this.feedback.set({ text: 'message envoyé, merci ! on vous répond vite.', ok: true });
-      this.form.reset({ sujet: 'sponsoring' });
+      this.form.reset({ sujet: this.sujetInitial });
       this.submitted.set(false);
     } catch {
       this.feedback.set({

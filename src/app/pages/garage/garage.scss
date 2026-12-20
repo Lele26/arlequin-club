@@ -8,6 +8,17 @@
   /* annule le padding global des <section> pour rapprocher les fiches du titre */
   padding-bottom: 0;
   margin-bottom: 3rem;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 30rem;
+    max-width: 100%;
+    height: 3px;
+    margin-top: 2.5rem;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+  }
 }
 
 .garage-title {
@@ -153,7 +164,7 @@
   width: 30rem;
   height: 3px;
   margin-bottom: 2rem;
-  background: var(--gris);
+  background: rgba(255, 255, 255, 0.25);
   border-radius: 2px;
 }
 

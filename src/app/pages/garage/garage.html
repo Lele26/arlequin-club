@@ -74,5 +74,5 @@
 <section class="garage-cta">
   <h2 class="cta-title">envie de nous <span class="line-jaune">aider ?</span></h2>
   <p>chaque soutien nous rapproche de la ligne de départ.</p>
-  <a routerLink="/contact" class="hero-cta">nous soutenir. →</a>
+  <a routerLink="/contact" [queryParams]="{ sujet: 'soutien' }" class="hero-cta">nous soutenir. →</a>
 </section>

@@ -1,4 +1,4 @@
-<section class="blog-hero">
+<section class="blog-hero avec-barre">
   <p class="section-eyebrow">le blog.</p>
   <h1 class="blog-title">le journal de bord.</h1>
   <p class="blog-intro">
@@ -55,5 +55,5 @@
 <section class="blog-cta">
   <h2 class="cta-title">envie de nous <span class="line-jaune">aider ?</span></h2>
   <p>chaque soutien nous rapproche de la ligne de départ.</p>
-  <a routerLink="/contact" class="hero-cta">nous soutenir. →</a>
+  <a routerLink="/contact" [queryParams]="{ sujet: 'soutien' }" class="hero-cta">nous soutenir. →</a>
 </section>

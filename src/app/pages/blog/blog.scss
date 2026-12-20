@@ -1,6 +1,19 @@
 .blog-hero {
   padding-bottom: 0;
   margin-bottom: 3rem;
+
+  &.avec-barre {
+    &::after {
+      content: '';
+      display: block;
+      width: 30rem;
+      max-width: 100%;
+      height: 3px;
+      margin-top: 2.5rem;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 2px;
+    }
+  }
 }
 
 .blog-title {
