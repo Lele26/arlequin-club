@@ -13,9 +13,6 @@ interface Panel {
   rot: number;   // rotation du libellé (les pièces étroites sont lues à la verticale)
 }
 
-/** décalage maximal d'une pièce (en unités du SVG) */
-const MAX_PARALLAX = 10;
-
 const make = (
   id: string, label: string, color: ColorName,
   d: string, lx: number, ly: number, rot = 0,
@@ -25,7 +22,6 @@ const make = (
   selector: 'app-car-panels',
   templateUrl: './car-panels.html',
   styleUrl: './car-panels.scss',
-  host: { '(window:scroll)': 'onScroll()' },
 })
 export class CarPanels {
   private document = inject(DOCUMENT);
@@ -71,26 +67,5 @@ export class CarPanels {
     // un groupe de couleur tiré au hasard prend la même couleur (texte + ticker)
     const group = PALETTE[Math.floor(Math.random() * PALETTE.length)].name;
     this.document.documentElement.style.setProperty(`--${group}`, next.hex);
-  }
-
-  /* Parallaxe */
-  /** progression du défilement dans le hero, de 0 à 1 */
-  scrollY = signal(0);
-  private ticking = false;
-  private reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
-  onScroll(): void {
-    if (this.reduceMotion || this.ticking) return;
-    this.ticking = true;
-    requestAnimationFrame(() => {
-      // progression 0 → 1 pendant le défilement du hero, puis figée
-      this.scrollY.set(Math.min(window.scrollY / window.innerHeight, 1));
-      this.ticking = false;
-    });
-  }
-
-  parallax(index: number): string {
-    const dir = index % 2 === 0 ? 1 : -1;
-    return `translateY(${dir * this.scrollY() * MAX_PARALLAX}px)`;
   }
 }

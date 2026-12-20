@@ -8,8 +8,7 @@
 
   <!-- pièces de carrosserie -->
   @for (p of panels(); track p.id; let i = $index) {
-    <g class="panel" [class.is-clicked]="p.clicked"
-       [style.transform]="parallax(i)" (click)="onPanelClick(i)">
+    <g class="panel" [class.is-clicked]="p.clicked" (click)="onPanelClick(i)">
       <path [attr.d]="p.d" [style.fill]="p.hex" />
       <text [attr.x]="p.lx" [attr.y]="p.ly"
             [attr.transform]="'rotate(' + p.rot + ' ' + p.lx + ' ' + p.ly + ')'">{{ p.label }}</text>
