@@ -32,9 +32,9 @@
 <section id="about" class="section-about">
   <div class="about-grid">
     <div class="about-text">
-      <p class="section-eyebrow">le garage.</p>
+      <p class="section-eyebrow"><a routerLink="/garage" class="titre-lien">le garage.</a></p>
       <div class="about-head">
-      <h2 class="section-title">l'association automobile<br>arlequin club.</h2>
+      <h2 class="section-title"><a routerLink="/garage" class="titre-lien">l'association automobile<br>arlequin club.</a></h2>
       <figure class="about-photo">
         <img ngSrc="images/alex-lea.jpg" width="800" height="800" alt="Alex et Léa appuyés sur leur Clio rouge, devant des montagnes enneigées">
       </figure>
@@ -75,7 +75,7 @@
 
 @if (derniers().length) {
   <section id="blog" class="section-blog">
-    <p class="section-eyebrow">le blog.</p>
+    <p class="section-eyebrow"><a routerLink="/blog" class="titre-lien">le blog.</a></p>
     <h2 class="section-title">
       <a routerLink="/blog" class="titre-lien">le journal <span style="color: var(--jaune)">de bord.</span></a>
     </h2>
