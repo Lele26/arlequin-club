@@ -10,10 +10,15 @@ services:
       - contact-api
 
   # Petit service Node qui reçoit le formulaire de contact et envoie l'e-mail (SMTP).
-  # Non exposé à l'extérieur : seul Nginx (service web) l'appelle via /api/contact.
+  # Gère aussi les articles du blog (/api/articles). Non exposé à l'extérieur : seul Nginx l'appelle via /api/.
   contact-api:
     build: ./mail-api
     image: arlequin-contact-api
     container_name: arlequin-contact-api
     restart: unless-stopped
     env_file: .env
+    volumes:
+      - blog-data:/data   # articles + images du blog (conservés entre les mises à jour)
+
+volumes:
+  blog-data:

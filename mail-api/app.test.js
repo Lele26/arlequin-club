@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { handle, transport } from './app.js';
+import os from 'node:os';
+import path from 'node:path';
+import fs from 'node:fs';
+
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'blog-'));
+process.env.ADMIN_PASSWORD = 'secret-test';
+const { handle, transport } = await import('./app.js');
 
 const sent = [];
 transport.sendMail = async mail => { sent.push(mail); return {}; };
@@ -57,4 +63,66 @@ test('mauvaise route / méthode', async () => {
 
 test('corps trop gros : 413', async () => {
   assert.equal((await post({ ...valid, message: 'x'.repeat(20000) }, '7.7.7.7')).status, 413);
+});
+
+// ---------- blog ----------
+const AUTH = { Authorization: 'Bearer secret-test' };
+const json = { 'Content-Type': 'application/json' };
+const art = { titre: 'Premier', texte: 'Un texte.\n\nDeux.', date: '2026-01-02' };
+const api = (method, url, body, headers = {}, ip = '9.9.9.9') =>
+  fetch(`${base}${url}`, { method, headers: { 'X-Forwarded-For': ip, ...headers }, body });
+
+test('blog : liste vide publique', async () => {
+  const res = await api('GET', '/api/articles');
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), []);
+});
+
+test('blog : sans mot de passe = 401, mauvais mot de passe = 401', async () => {
+  assert.equal((await api('POST', '/api/articles', JSON.stringify(art), json)).status, 401);
+  assert.equal((await api('GET', '/api/auth', undefined, { Authorization: 'Bearer nope' })).status, 401);
+  assert.equal((await api('GET', '/api/auth', undefined, AUTH)).status, 200);
+});
+
+test('blog : créer, trier par date, modifier, supprimer', async () => {
+  const a = await (await api('POST', '/api/articles', JSON.stringify(art), { ...json, ...AUTH })).json();
+  await api('POST', '/api/articles', JSON.stringify({ ...art, titre: 'Récent', date: '2026-06-01' }), { ...json, ...AUTH });
+  let list = await (await api('GET', '/api/articles')).json();
+  assert.deepEqual(list.map(x => x.titre), ['Récent', 'Premier']);
+
+  const put = await api('PUT', `/api/articles/${a.id}`, JSON.stringify({ ...art, titre: 'Modifié' }), { ...json, ...AUTH });
+  assert.equal(put.status, 200);
+  list = await (await api('GET', '/api/articles')).json();
+  assert.ok(list.some(x => x.titre === 'Modifié'));
+
+  assert.equal((await api('DELETE', `/api/articles/${a.id}`, undefined, AUTH)).status, 200);
+  assert.equal((await api('DELETE', `/api/articles/${a.id}`, undefined, AUTH)).status, 404);
+});
+
+test('blog : article invalide = 400', async () => {
+  for (const bad of [{ ...art, titre: '' }, { ...art, date: 'hier' }, { ...art, image: '../../etc/passwd' }]) {
+    assert.equal((await api('POST', '/api/articles', JSON.stringify(bad), { ...json, ...AUTH })).status, 400);
+  }
+});
+
+test('blog : upload image puis lecture publique', async () => {
+  const png = Buffer.from('89504e470d0a1a0a', 'hex');
+  const up = await api('POST', '/api/uploads', png, { ...AUTH, 'Content-Type': 'image/png' });
+  assert.equal(up.status, 201);
+  const { image } = await up.json();
+  const got = await api('GET', `/api/uploads/${image}`);
+  assert.equal(got.status, 200);
+  assert.equal(got.headers.get('content-type'), 'image/png');
+  assert.equal((await api('GET', '/api/uploads/..%2Fapp.js')).status, 404);
+});
+
+test('blog : upload refusé si type inconnu ou sans mot de passe', async () => {
+  assert.equal((await api('POST', '/api/uploads', 'x', { ...AUTH, 'Content-Type': 'text/html' })).status, 415);
+  assert.equal((await api('POST', '/api/uploads', 'x', { 'Content-Type': 'image/png' })).status, 401);
+});
+
+test('blog : trop d’essais de mot de passe = 429', async () => {
+  let last;
+  for (let i = 0; i < 12; i++) last = await api('GET', '/api/auth', undefined, { Authorization: 'Bearer x' }, '8.8.8.8');
+  assert.equal(last.status, 429);
 });

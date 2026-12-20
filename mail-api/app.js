@@ -1,5 +1,6 @@
 import http from 'node:http';
 import nodemailer from 'nodemailer';
+import { handleBlog } from './blog.js';
 
 const {
   MAIL_TO,
@@ -35,7 +36,7 @@ const send = (res, status, body) => {
   res.end(JSON.stringify(body));
 };
 
-function readJson(req) {
+function readBuffer(req, max) {
   return new Promise((resolve, reject) => {
     let size = 0;
     let tooLarge = false;
@@ -43,20 +44,28 @@ function readJson(req) {
     req.on('data', c => {
       if (tooLarge) return;   // on ignore la suite sans couper : la réponse 413 doit pouvoir partir
       size += c.length;
-      if (size > MAX_BODY) { tooLarge = true; chunks.length = 0; return; }
+      if (size > max) { tooLarge = true; chunks.length = 0; return; }
       chunks.push(c);
     });
-    req.on('end', () => {
-      if (tooLarge) return reject(new Error('too_large'));
-      try { resolve(JSON.parse(Buffer.concat(chunks).toString() || '{}')); }
-      catch { reject(new Error('bad_json')); }
-    });
+    req.on('end', () => (tooLarge ? reject(new Error('too_large')) : resolve(Buffer.concat(chunks))));
     req.on('error', reject);
   });
 }
 
+async function readJson(req, max = MAX_BODY) {
+  const buf = await readBuffer(req, max);
+  try { return JSON.parse(buf.toString() || '{}'); }
+  catch { throw new Error('bad_json'); }
+}
+
 export async function handle(req, res) {
   if (req.url === '/health') return send(res, 200, { ok: true });
+
+  // derrière Nginx, l'IP du visiteur est dans X-Forwarded-For
+  const ip = clean(req.headers['x-forwarded-for']?.split(',')[0] ?? req.socket.remoteAddress, 64);
+
+  if (req.url.startsWith('/api/') && req.url !== '/api/contact'
+      && await handleBlog(req, res, { send, readJson, readBuffer, ip })) return;
   if (req.url !== '/api/contact') return send(res, 404, { error: 'not_found' });
   if (req.method !== 'POST') return send(res, 405, { error: 'method_not_allowed' });
 
@@ -74,8 +83,6 @@ export async function handle(req, res) {
     return send(res, 400, { error: 'invalid' });
   }
 
-  // derrière Nginx, l'IP du visiteur est dans X-Forwarded-For
-  const ip = clean(req.headers['x-forwarded-for']?.split(',')[0] ?? req.socket.remoteAddress, 64);
   const now = Date.now();
   if (now - (lastSeen.get(ip) ?? 0) < RATE_WINDOW_MS) return send(res, 429, { error: 'too_many' });
   lastSeen.set(ip, now);
