@@ -1,6 +1,8 @@
 /* ─── RESET & VARIABLES ─────────────────────────────────────────── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+$curseur: image-set(url('/images/curseur.png') 1x, url('/images/curseur@2x.png') 2x) 12 16, crosshair;
+
 :root {
   --rouge:   #E8001D;
   --bleu:    #0057A8;
@@ -30,7 +32,7 @@ body {
   background: var(--noir);
   color: var(--blanc);
   font-family: 'Space Mono', monospace;
-  cursor: crosshair;
+  cursor: $curseur;
   overflow-x: hidden;
 }
 
@@ -39,19 +41,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 :focus-visible { outline: 2px solid var(--jaune); outline-offset: 3px; }
 
-/* ─── CURSEUR ──────────────────────────────────────────────────── */
-.cursor-dot {
-  width: 10px; height: 10px;
-  background: var(--jaune);
-  border-radius: 50%;
-  position: fixed; top: 0; left: 0;
-  opacity: 0;               /* visible dès le premier mouvement de souris */
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%,-50%);
-  transition: transform 0.1s, background 0.2s;
-}
-@media (hover: none) { .cursor-dot { display: none; } }
+/* ─── CURSEUR : le losange Arlequin (public/images/curseur*.png, point chaud au centre) ── */
 
 /* ─── COLOR TICKER ─────────────────────────────────────────────── */
 .color-ticker {
@@ -100,7 +90,7 @@ section { padding: 8rem 2.5rem; }
   letter-spacing: 0.1em;
   padding: 1rem 2rem;
   border: none;
-  cursor: crosshair;
+  cursor: $curseur;
   transition: background 0.2s, transform 0.15s;
   width: fit-content;
 }
