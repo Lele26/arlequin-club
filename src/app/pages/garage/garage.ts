@@ -52,7 +52,7 @@ export class Garage {
         { label: 'moteur', value: 'F3P 1.8' },
         { label: 'couleur', value: 'verte' },
         { label: 'kilométrage', value: '—' },
-        { label: 'rôle', value: 'préparée pour le Clio Tour' },
+        { label: 'rôle', value: 'préparée pour les raids humanitaires' },
       ],
     },
     {
@@ -69,10 +69,10 @@ export class Garage {
     },
   ];
 
-  // Un bloc par raid (Clio Tour, …) + « Autres » pour les voitures hors raid.
+  // Un bloc par raid (un raid humanitaire, …) + « Autres » pour les voitures hors raid.
   // À remplir : ajouter des étapes dans `tasks`, ex. { label: 'révision complète', done: false }
   groups = signal<TaskGroup[]>([
-    { title: 'Clio Tour', eyebrow: 'la préparation.', tasks: [] },
+    { title: 'Raids humanitaires', eyebrow: 'la préparation.', tasks: [] },
     { title: 'Autres', tasks: [] },
   ]);
 

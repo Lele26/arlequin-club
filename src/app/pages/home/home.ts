@@ -13,7 +13,7 @@ import { extrait, premiereImage } from '../../shared/extrait';
   styleUrl: './home.scss',
 })
 export class Home {
-  /** Raids à faire ou en cours (Clio Tour). À mettre à jour au fil des raids. */
+  /** Raids à faire ou en cours. À mettre à jour au fil des raids. */
   raidsActifs = 1;
 
   /** Les 3 derniers articles du blog (le plus récent en premier) ; vide si le service est indisponible. */
