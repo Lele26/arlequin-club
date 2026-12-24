@@ -102,7 +102,35 @@ const VIEWS: ViewDef[] = [
 /* ── Sponsors ────────────────────────────────────────────────── */
 // Ajouter ici les vrais sponsors. `zone` = « <vue>-<emplacement> » (ex. 'avant-capot').
 // Sur une voiture bleue, évite le bleu pour les autocollants.
-const SPONSORS: Sponsor[] = [];
+// ⚠ MARQUES D'ESSAI (fictives) pour voir le rendu : à remplacer par les vrais sponsors.
+const SPONSORS: Sponsor[] = [
+  { id: 'garage-martin', name: 'Garage Martin', zone: 'avant-capot', level: 'principal',
+    color: '#f5c518', ink: '#111', quote: 'Une Clio 1 pour des raids humanitaires, on ne pouvait pas passer à côté.', author: 'Paul Martin, gérant' },
+  { id: 'pneus-express', name: 'Pneus Express', zone: 'avant-pare-chocs-gauche', level: 'partenaire',
+    color: '#e63946', ink: '#fff', quote: 'Des pneus solides pour des pistes qui le sont moins.', author: "L'équipe Pneus Express" },
+  { id: 'boulangerie-dupain', name: 'Dupain', zone: 'avant-pare-chocs-droit', level: 'soutien',
+    color: '#fff', ink: '#111', quote: 'Le pain du départ, c’est nous.', author: 'Marie Dupain' },
+  { id: 'auto-ecole-reussite', name: 'Auto-école Réussite', zone: 'avant-bandeau', level: 'soutien',
+    color: '#2a9d5c', ink: '#fff', quote: 'Bonne route à toute l’équipe !', author: 'Karim, moniteur' },
+  { id: 'brasserie-du-port', name: 'Brasserie du Port', zone: 'arriere-hayon', level: 'partenaire',
+    color: '#f28c28', ink: '#111', quote: 'On trinquera à votre retour.', author: 'Léa, patronne' },
+  { id: 'imprimerie-nova', name: 'Imprimerie Nova', zone: 'arriere-bandeau', level: 'soutien',
+    color: '#fff', ink: '#111', quote: 'Les autocollants, c’est notre rayon.', author: 'Thomas Nova' },
+  { id: 'assurances-leroy', name: 'Leroy Assur', zone: 'arriere-pare-chocs-gauche', level: 'soutien',
+    color: '#f5c518', ink: '#111', quote: 'Roulez sereins.', author: 'Agence Leroy' },
+  { id: 'carrosserie-bello', name: 'Carrosserie Bello', zone: 'gauche-porte-av', level: 'principal',
+    color: '#e63946', ink: '#fff', logo: 'images/sponsors/garage-test.webp', quote: 'On a remis les Clio en beauté, on les accompagne jusqu’au bout.', author: 'Sandro Bello' },
+  { id: 'fleuriste-iris', name: 'Fleurs Iris', zone: 'gauche-porte-ar', level: 'soutien',
+    color: '#2a9d5c', ink: '#fff', quote: 'Un peu de couleur pour la route.', author: 'Iris' },
+  { id: 'cafe-central', name: 'Café Central', zone: 'gauche-aile-av', level: 'soutien',
+    color: '#fff', ink: '#111', quote: 'Le premier café du raid est pour nous.', author: 'Jo, barman' },
+  { id: 'electricite-volt', name: 'Volt Électricité', zone: 'droite-porte-av', level: 'partenaire',
+    color: '#f5c518', ink: '#111', quote: 'Ça va bouger, ça va chauffer.', author: 'Volt & fils' },
+  { id: 'immo-horizon', name: 'Horizon Immo', zone: 'droite-porte-ar', level: 'soutien',
+    color: '#f28c28', ink: '#111', quote: 'Cap sur de nouveaux horizons.', author: 'Agence Horizon' },
+  { id: 'pharmacie-soleil', name: 'Pharmacie du Soleil', zone: 'droite-bas-de-caisse', level: 'soutien',
+    color: '#2a9d5c', ink: '#fff', quote: 'Prenez soin de vous et des autres.', author: 'Dr Soleil' },
+];
 
 @Component({
   selector: 'app-sponsors',
