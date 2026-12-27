@@ -1,6 +1,12 @@
-<section class="soon">
-  <p class="section-eyebrow">bientôt.</p>
-  <h1 class="soon-title">les raids.</h1>
-  <p class="soon-text">les étapes et le parcours de nos raids humanitaires seront publiés ici très bientôt.</p>
-  <a routerLink="/contact" class="hero-cta">nous écrire. →</a>
+<section class="page-hero avec-barre">
+  <p class="section-eyebrow">aventure.</p>
+  <h1 class="page-title"><span class="line-rouge">les raids</span>
+    <span class="line-vert">humanitaires.</span></h1>
+  <p class="page-sub">à venir.</p>
+</section>
+
+<section class="page-cta">
+  <h2 class="cta-title">envie de nous <span class="line-jaune">aider ?</span></h2>
+  <p>chaque soutien nous rapproche de la ligne de départ.</p>
+  <a routerLink="/contact" [queryParams]="{ sujet: 'sponsoring' }" class="hero-cta">devenir sponsor. →</a>
 </section>

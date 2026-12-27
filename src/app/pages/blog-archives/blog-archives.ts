@@ -10,9 +10,10 @@ import { extrait, premiereImage } from '../../shared/extrait';
   selector: 'app-blog-archives',
   styleUrl: '../blog/blog.scss',
   template: `
-    <section class="blog-hero">
+    <section class="blog-hero page-hero">
       <a [routerLink]="retour().url" class="carte-lien" (click)="retourne()">{{ retour().label }}</a>
-      <h1 class="blog-title">tous les articles.</h1>
+      <h1 class="page-title"><span class="line-rouge">tous les</span>
+        <span class="line-jaune">articles.</span></h1>
     </section>
 
     <section class="liste-tous">

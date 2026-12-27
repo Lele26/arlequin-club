@@ -1,123 +1,15 @@
-<section class="sp-hero">
+<section class="page-hero avec-barre">
   <p class="section-eyebrow">ils nous soutiennent.</p>
-  <h1 class="sp-title">
+  <h1 class="page-title">
     <span class="line-rouge">leur nom,</span>
     <span class="line-jaune">sur notre</span>
     <span class="line-vert">carrosserie.</span>
   </h1>
-  <p class="sp-sub">
-    fais le tour de la voiture et clique sur un autocollant pour lire le mot du sponsor.
-    {{ freeCount }} emplacements attendent encore leur marque.
-  </p>
+  <p class="page-sub">à venir.</p>
 </section>
 
-<section id="car-carousel" class="carousel" aria-roledescription="carousel" aria-label="Les vues de la voiture"
-         tabindex="0" (keydown.arrowleft)="prev()" (keydown.arrowright)="next()">
-
-  <div class="car-head">
-    <h2 class="view-title">{{ current().title }}</h2>
-    <div class="tabs">
-      @for (v of views; track v.id; let i = $index) {
-        <button type="button" class="tab" [class.is-on]="i === index()"
-                [attr.aria-pressed]="i === index()" (click)="go(i)">{{ v.title }}</button>
-      }
-    </div>
-  </div>
-
-  <div class="stage">
-    <button type="button" class="nav" aria-label="Vue précédente" (click)="prev()">←</button>
-
-    <div class="viewport">
-      <div class="track" [style.transform]="'translateX(' + (-index() * 100) + '%)'">
-        @for (v of views; track v.id; let i = $index) {
-          <div class="slide" role="group" [attr.aria-label]="v.title"
-               [attr.aria-hidden]="i !== index()" [attr.inert]="i !== index() ? '' : null">
-
-            <svg class="car-svg" viewBox="0 0 800 340" role="group" [attr.aria-label]="'Voiture, vue ' + v.title">
-              @switch (v.id) {
-                @case ('avant') {
-                  <image href="images/sponsors/avant.webp" x="220" y="10" width="361" height="322" aria-hidden="true" />
-                }
-                @case ('arriere') {
-                  <image href="images/sponsors/arriere.webp" x="225" y="10" width="351" height="322" aria-hidden="true" />
-                }
-                @case ('droite') {
-                  <image href="images/sponsors/cote-droit.webp" x="30" y="10" width="740" height="322" aria-hidden="true" />
-                }
-                @default {
-                  <image href="images/sponsors/cote-gauche.webp" x="30" y="10" width="740" height="322" aria-hidden="true" />
-                }
-              }
-
-              <!-- autocollants des sponsors -->
-              @for (s of v.slots; track s.id) {
-                <g class="zone"
-                   [class.is-free]="!s.sponsor"
-                   [class.is-active]="s.sponsor && isActive(s.sponsor.id)"
-                   role="button" tabindex="0"
-                   [attr.aria-label]="s.sponsor ? s.sponsor.name + ', ' + s.place : 'Emplacement libre ' + s.place"
-                   (click)="onZone(s)"
-                   (keydown.enter)="onZone(s)"
-                   (keydown.space)="$event.preventDefault(); onZone(s)"
-                   (mouseenter)="hovered.set(s.sponsor?.id ?? null)"
-                   (mouseleave)="hovered.set(null)">
-                  <rect class="sticker" rx="5"
-                        [attr.x]="s.sx" [attr.y]="s.y" [attr.width]="s.w" [attr.height]="s.h"
-                        [style.fill]="s.sponsor?.color ?? null" />
-
-                  <g [attr.transform]="'translate(' + s.cx + ' ' + s.cy + ') rotate(' + (s.rot ?? 0) + ')'">
-                    @if (s.sponsor?.logo; as logo) {
-                      <rect [attr.x]="-s.lw / 2 - 2" [attr.y]="-s.lh / 2 - 2"
-                            [attr.width]="s.lw + 4" [attr.height]="s.lh + 4" rx="3" fill="#fff" />
-                      <image [attr.href]="logo" [attr.x]="-s.lw / 2" [attr.y]="-s.lh / 2"
-                             [attr.width]="s.lw" [attr.height]="s.lh" preserveAspectRatio="xMidYMid meet" />
-                    } @else {
-                      <text [style.fill]="s.sponsor?.ink ?? null" [style.font-size.px]="s.fontSize">{{ s.label }}</text>
-                    }
-                  </g>
-                </g>
-              }
-            </svg>
-          </div>
-        }
-      </div>
-    </div>
-
-    <button type="button" class="nav" aria-label="Vue suivante" (click)="next()">→</button>
-  </div>
-</section>
-
-@if (sponsors.length) {
-<section class="words">
-  <p class="section-eyebrow">un mot de chacun.</p>
-  <h2 class="words-title">ce qu'ils nous disent.</h2>
-
-  <div class="words-grid">
-    @for (s of sponsors; track s.id) {
-      <article class="word-card"
-               [id]="'sponsor-' + s.id"
-               [class.is-active]="isActive(s.id)"
-               [style.--accent]="s.color"
-               (mouseenter)="hovered.set(s.id)"
-               (mouseleave)="hovered.set(null)">
-        <header>
-          <span class="level">{{ s.level }}</span>
-          <h3>{{ s.name }}.</h3>
-          <span class="place">{{ placeOf(s) }}</span>
-        </header>
-
-        <blockquote>« {{ s.quote }} »</blockquote>
-        <footer>— {{ s.author }}</footer>
-
-        <button type="button" class="see" (click)="showOnCar(s)">voir sur la voiture →</button>
-      </article>
-    }
-  </div>
-</section>
-}
-
-<section class="sp-cta">
-  <h2>ta marque <span>ici ?</span></h2>
-  <p>il reste {{ freeCount }} emplacements sur la carrosserie.</p>
-  <a routerLink="/contact" class="hero-cta">devenir sponsor. →</a>
+<section class="page-cta">
+  <h2 class="cta-title">envie de nous <span class="line-jaune">aider ?</span></h2>
+  <p>chaque soutien nous rapproche de la ligne de départ.</p>
+  <a routerLink="/contact" [queryParams]="{ sujet: 'sponsoring' }" class="hero-cta">devenir sponsor. →</a>
 </section>

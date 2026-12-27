@@ -36,9 +36,9 @@ export class CarPanels {
 
     make('porte-avg', 'PORTE AVG', 'vert',
       'M76 171 L38 171 Q28 171 28 181 L28 312 L76 312 Z', 52, 242, -90),
-    make('toit', 'TOIT', 'orange',
+    make('toit', 'TOIT', 'jaune',
       'M84 171 L216 171 L218 422 L82 422 Z', 150, 296),
-    make('porte-avd', 'PORTE AVD', 'violet',
+    make('porte-avd', 'PORTE AVD', 'bleu',
       'M224 171 L262 171 Q272 171 272 181 L272 312 L224 312 Z', 248, 242, 90),
 
     make('porte-arg', 'PORTE ARG', 'bleu',
@@ -48,7 +48,7 @@ export class CarPanels {
 
     make('aile-arg', 'AILE ARG', 'jaune',
       'M28 428 L76 428 L80 522 Q45 518 34 480 Q28 455 28 428 Z', 52, 468, -90),
-    make('hayon', 'HAYON', 'violet',
+    make('hayon', 'HAYON', 'bleu',
       'M84 428 L216 428 L212 522 Q150 534 88 522 Z', 150, 472),
     make('aile-ard', 'AILE ARD', 'vert',
       'M272 428 L224 428 L220 522 Q255 518 266 480 Q272 455 272 428 Z', 248, 468, 90),

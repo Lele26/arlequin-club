@@ -1,4 +1,4 @@
-export type ColorName = 'rouge' | 'bleu' | 'jaune' | 'vert' | 'orange' | 'violet';
+export type ColorName = 'rouge' | 'bleu' | 'jaune' | 'vert';
 
 export interface PaletteColor {
   name: ColorName;
@@ -6,12 +6,10 @@ export interface PaletteColor {
 }
 
 export const PALETTE: readonly PaletteColor[] = [
-  { name: 'rouge',  hex: '#E8001D' },
-  { name: 'bleu',   hex: '#0057A8' },
-  { name: 'jaune',  hex: '#FFD600' },
-  { name: 'vert',   hex: '#00A651' },
-  { name: 'orange', hex: '#F47920' },
-  { name: 'violet', hex: '#6A0DAD' },
+  { name: 'rouge',  hex: '#ED1C24' },
+  { name: 'bleu',   hex: '#0055A4' },
+  { name: 'jaune',  hex: '#FFD300' },
+  { name: 'vert',   hex: '#009E49' },
 ];
 
 export function hexOf(name: ColorName): string {

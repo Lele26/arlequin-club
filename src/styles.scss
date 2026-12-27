@@ -1,15 +1,11 @@
 /* ─── RESET & VARIABLES ─────────────────────────────────────────── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-$curseur: image-set(url('/images/curseur.png') 1x, url('/images/curseur@2x.png') 2x) 12 16, crosshair;
-
 :root {
-  --rouge:   #E8001D;
-  --bleu:    #0057A8;
-  --jaune:   #FFD600;
-  --vert:    #00A651;
-  --orange:  #F47920;
-  --violet:  #6A0DAD;
+  --rouge:   #ED1C24;   /* les 4 couleurs du losange du logo */
+  --bleu:    #0055A4;
+  --jaune:   #FFD300;
+  --vert:    #009E49;
   --blanc:   #F5F2ED;
   --noir:    #0D0D0D;
   --gris:    #1A1A1A;
@@ -32,7 +28,7 @@ body {
   background: var(--noir);
   color: var(--blanc);
   font-family: 'Space Mono', monospace;
-  cursor: $curseur;
+  cursor: none;   /* le point jaune (.cursor-dot) fait office de curseur */
   overflow-x: hidden;
 }
 
@@ -41,7 +37,19 @@ img { max-width: 100%; height: auto; display: block; }
 
 :focus-visible { outline: 2px solid var(--jaune); outline-offset: 3px; }
 
-/* ─── CURSEUR : le losange Arlequin (public/images/curseur*.png, point chaud au centre) ── */
+/* ─── CURSEUR ──────────────────────────────────────────────────── */
+.cursor-dot {
+  width: 10px; height: 10px;
+  background: var(--jaune);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  opacity: 0;               /* visible dès le premier mouvement de souris */
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, background 0.2s;
+}
+@media (hover: none) { .cursor-dot { display: none; } }
 
 /* ─── COLOR TICKER ─────────────────────────────────────────────── */
 .color-ticker {
@@ -56,8 +64,6 @@ img { max-width: 100%; height: auto; display: block; }
 .color-ticker div:nth-child(2) { background: var(--bleu); }
 .color-ticker div:nth-child(3) { background: var(--jaune); }
 .color-ticker div:nth-child(4) { background: var(--vert); }
-.color-ticker div:nth-child(5) { background: var(--orange); }
-.color-ticker div:nth-child(6) { background: var(--violet); }
 
 /* ─── SECTIONS GÉNÉRALES ───────────────────────────────────────── */
 section { padding: 8rem 2.5rem; }
@@ -68,6 +74,46 @@ section { padding: 8rem 2.5rem; }
   color: var(--jaune);
   margin-bottom: 1rem;
   text-transform: uppercase;
+}
+
+/* ─── EN-TÊTE COMMUN À TOUTES LES PAGES (référence : le garage) ─── */
+.page-hero {
+  padding-bottom: 0;
+  margin-bottom: 3rem;
+
+  &.avec-barre::after {
+    content: '';
+    display: block;
+    width: 30rem;
+    max-width: 100%;
+    height: 3px;
+    margin-top: 2.5rem;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+  }
+}
+
+.page-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  line-height: 0.95;
+  margin: 0.5rem 0 1rem;
+  text-transform: uppercase;
+
+  span { display: block; }
+  .line-rouge { color: var(--rouge); }
+  .line-bleu  { color: var(--bleu); }
+  .line-jaune { color: var(--jaune); }
+  .line-vert  { color: var(--vert); }
+}
+
+.page-sub {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  max-width: 52ch;
+  opacity: 0.8;
+  margin: 0;
 }
 
 .section-title {
@@ -90,7 +136,7 @@ section { padding: 8rem 2.5rem; }
   letter-spacing: 0.1em;
   padding: 1rem 2rem;
   border: none;
-  cursor: $curseur;
+  cursor: none;   /* le point jaune (.cursor-dot) fait office de curseur */
   transition: background 0.2s, transform 0.15s;
   width: fit-content;
 }
@@ -278,9 +324,46 @@ router-outlet + * {
   a { color: var(--jaune); text-decoration: underline; }
   ul, ol { padding-left: 1.5rem; }
   blockquote { padding-left: 1rem; border-left: 3px solid var(--jaune); font-style: italic; }
-  img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+  img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin-inline: auto; }
+  /* taille et alignement des photos (voir markdown.pipe.ts) */
+  .img-petite { width: 25%; min-width: 9rem; }
+  .img-moyenne { width: 50%; }
+  .img-grande { width: 75%; }
+  .img-pleine { width: 100%; }
+  .img-gauche { margin-inline: 0 auto; }
+  .img-droite { margin-inline: auto 0; }
+  @media (min-width: 701px) {
+    .img-petite.img-gauche, .img-moyenne.img-gauche { float: left; margin: 0.3rem 1.5rem 0.8rem 0; }
+    .img-petite.img-droite, .img-moyenne.img-droite { float: right; margin: 0.3rem 0 0.8rem 1.5rem; }
+  }
+  @media (max-width: 700px) {
+    .img-petite, .img-moyenne, .img-grande { width: 100%; }
+  }
+  &::after { content: ''; display: block; clear: both; }
   code { font-size: 0.9em; padding: 0.1em 0.35em; background: var(--gris); border-radius: 4px; }
   pre { overflow-x: auto; padding: 1rem; background: var(--gris); border-radius: 6px; }
   pre code { padding: 0; background: none; }
   hr { border: 0; height: 3px; background: var(--gris); border-radius: 2px; }
+}
+
+/* ─── ENCART « ENVIE DE NOUS AIDER ? » (bas des pages garage, blog, raids, sponsors) ─── */
+.page-cta {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+  }
+  .line-jaune { color: var(--jaune); }
+  p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 0 0 1.5rem;
+  }
 }

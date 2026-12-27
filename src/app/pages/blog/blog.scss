@@ -1,36 +1,6 @@
-.blog-hero {
-  padding-bottom: 0;
-  margin-bottom: 3rem;
-
-  &.avec-barre {
-    &::after {
-      content: '';
-      display: block;
-      width: 30rem;
-      max-width: 100%;
-      height: 3px;
-      margin-top: 2.5rem;
-      background: rgba(255, 255, 255, 0.25);
-      border-radius: 2px;
-    }
-  }
-}
-
-.blog-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(3rem, 9vw, 7rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  color: var(--jaune);
-}
-
-.blog-intro {
-  margin-top: 1.2rem;
-  max-width: 48ch;
-  font-family: 'Instrument Serif', serif;
-  font-style: italic;
-  font-size: 1.3rem;
-  opacity: 0.8;
+:host {
+  display: block;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem) 5rem;
 }
 
 .colonnes {
@@ -94,37 +64,6 @@
   margin-bottom: 1rem;
 }
 
-.blog-cta {
-  text-align: center;
-  padding: 3.5rem 1.5rem;
-  margin: 0 2.5rem 4rem;
-  border: 2px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 18px;
-
-  .cta-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2.2rem, 6vw, 4.5rem);
-    margin: 0 0 0.5rem;
-    text-transform: uppercase;
-  }
-
-  .line-jaune {
-    color: var(--jaune);
-  }
-
-  p {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-size: 1.2rem;
-    margin: 0 0 1.5rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .blog-cta {
-    margin-inline: 1.25rem;
-  }
-}
 
 .anciens {
   padding: 0;

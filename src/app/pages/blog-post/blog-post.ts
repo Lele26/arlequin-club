@@ -10,7 +10,7 @@ import { MarkdownPipe } from '../../shared/markdown.pipe';
   selector: 'app-blog-post',
   styleUrl: '../blog/blog.scss',
   template: `
-    <section class="blog-hero">
+    <section class="blog-hero page-hero">
       <a [routerLink]="retour().url" class="carte-lien" (click)="retourne()">{{ retour().label }}</a>
     </section>
 
