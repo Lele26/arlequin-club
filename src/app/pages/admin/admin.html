@@ -27,6 +27,19 @@
         texte <small>(Markdown : **gras**, *italique*, ## titre, - liste, [lien](https://…))</small>
         <textarea name="texte" rows="14" [ngModel]="form().texte" (ngModelChange)="maj('texte', $event)" required></textarea>
       </label>
+      <div class="reglage-img">
+        <label>taille de la photo
+          <select name="tailleImage" [ngModel]="tailleImage()" (ngModelChange)="tailleImage.set($event)">
+            @for (t of tailles; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+        </label>
+        <label>position
+          <select name="alignImage" [ngModel]="alignImage()" (ngModelChange)="alignImage.set($event)">
+            @for (a of alignements; track a) { <option [value]="a">{{ a }}</option> }
+          </select>
+        </label>
+      </div>
+      <small class="aide-img">« gauche » et « droite » font passer le texte à côté de la photo (petite ou moyenne). Pour changer plus tard : modifiez la fin de l'adresse, ex. <code>#petite-gauche</code>.</small>
       <label class="inline-img">
         insérer une photo dans le texte <small>(ajoutée à la fin, à déplacer si besoin)</small>
         <input type="file" accept="image/jpeg,image/png,image/webp" (change)="insererImage($event)" />

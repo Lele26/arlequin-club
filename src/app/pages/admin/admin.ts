@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MarkdownPipe } from '../../shared/markdown.pipe';
+import { ALIGNEMENTS, MarkdownPipe, TAILLES } from '../../shared/markdown.pipe';
 import { Article, ArticlesService, imageUrl } from '../../shared/articles.service';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -98,6 +98,11 @@ export class Admin {
     }
   }
 
+  protected tailleImage = signal<(typeof TAILLES)[number]>('moyenne');
+  protected alignImage = signal<(typeof ALIGNEMENTS)[number]>('centre');
+  protected readonly tailles = TAILLES;
+  protected readonly alignements = ALIGNEMENTS;
+
   /** Envoie une photo et l'insère à la fin du texte au format Markdown. */
   protected async insererImage(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -108,7 +113,7 @@ export class Admin {
     try {
       const nom = await this.service.upload(file);
       const texte = this.form().texte.replace(/\s+$/, '');
-      this.maj('texte', `${texte}${texte ? '\n\n' : ''}![description](${imageUrl(nom)})\n`);
+      this.maj('texte', `${texte}${texte ? '\n\n' : ''}![description](${imageUrl(nom)}#${this.tailleImage()}-${this.alignImage()})\n`);
     } catch {
       this.message.set("Envoi de l'image impossible (jpg, png ou webp, 6 Mo max).");
     } finally {

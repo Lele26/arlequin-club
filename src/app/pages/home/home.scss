@@ -91,6 +91,15 @@ app-car-panels {
 
   &.premier {
     border-color: var(--jaune);
+
+    /* le dernier article : l'image entière, sans recadrage */
+    .blog-carte-img {
+      aspect-ratio: auto;
+      height: auto;
+      max-height: 30rem;
+      object-fit: contain;
+      object-position: left top;
+    }
   }
 }
 
