@@ -12,12 +12,7 @@
 
 /* ── colonne gauche ── */
 .contact-lead {
-  font-family: 'Instrument Serif', serif;
-  font-style: italic;
-  font-size: 1.35rem;
-  line-height: 1.5;
-  opacity: 0.85;
-  margin: 0 0 2rem;
+  margin-bottom: 2rem;
   max-width: 34ch;
 }
 
@@ -52,7 +47,7 @@
   background: #141414;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-top: 5px solid var(--bleu);
-  border-radius: 16px;
+  border-radius: var(--rayon-carte);
   padding: clamp(1.25rem, 3vw, 2.25rem);
   display: grid;
   gap: 1.4rem;
@@ -188,8 +183,8 @@
   font-size: 0.85rem;
   border-radius: 8px;
 
-  &.ok  { background: rgba(0, 166, 81, 0.15); color: var(--vert); }
-  &.err { background: rgba(232, 0, 29, 0.15); color: var(--rouge); }
+  &.ok  { background: rgba(0, 158, 73, 0.15); color: var(--vert); }
+  &.err { background: rgba(237, 28, 36, 0.15); color: var(--rouge); }
 }
 
 /* ── mobile ── */

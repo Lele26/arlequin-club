@@ -1,15 +1,12 @@
+:host {
+  display: block;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem) 5rem;
+}
+
 .admin {
   max-width: 760px;
   display: grid;
   gap: 1.5rem;
-}
-
-.admin-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(3rem, 9vw, 6rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  color: var(--jaune);
 }
 
 .box {

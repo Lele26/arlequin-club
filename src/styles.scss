@@ -6,6 +6,7 @@
   --bleu:    #0055A4;
   --jaune:   #FFD300;
   --vert:    #009E49;
+  --rayon-carte: 12px;     /* même arrondi pour toutes les cartes */
   --blanc:   #F5F2ED;
   --noir:    #0D0D0D;
   --gris:    #1A1A1A;
@@ -351,7 +352,7 @@ router-outlet + * {
   text-align: center;
   padding: 3.5rem 1.5rem;
   border: 2px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 18px;
+  border-radius: var(--rayon-carte);
 
   .cta-title {
     font-family: 'Bebas Neue', sans-serif;
@@ -367,3 +368,7 @@ router-outlet + * {
     margin: 0 0 1.5rem;
   }
 }
+
+/* petit titre posé hors d'une <section> : même retrait que le contenu des sections */
+.eyebrow-page { padding-inline: 2.5rem; }
+@media (max-width: 640px) { .eyebrow-page { padding-inline: 1.5rem; } }

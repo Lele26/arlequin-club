@@ -136,18 +136,19 @@
 .btn-tous {
   display: inline-block;
   margin-top: 1.4rem;
-  padding: 0.6rem 1.4rem;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  padding: calc(1rem - 2px) calc(2rem - 2px);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   color: var(--jaune);
   border: 2px solid var(--jaune);
-  border-radius: 6px;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
 
   &:hover {
-    color: #0d0d0d;
+    color: var(--noir);
     background: var(--jaune);
+    transform: translate(3px, -3px);
   }
 }
 

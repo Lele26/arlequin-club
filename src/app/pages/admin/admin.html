@@ -1,6 +1,8 @@
 <section class="admin">
-  <p class="section-eyebrow">administration.</p>
-  <h1 class="admin-title">le blog.</h1>
+  <div class="page-hero avec-barre">
+    <p class="section-eyebrow">administration.</p>
+    <h1 class="page-title"><span class="line-jaune">le blog.</span></h1>
+  </div>
 
   @if (!connecte()) {
     <form class="box" (ngSubmit)="entrer(motDePasse)">

@@ -21,7 +21,7 @@
   background: #141414;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-top: 5px solid var(--accent);
-  border-radius: 14px;
+  border-radius: var(--rayon-carte);
   transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s;
 
   &:hover {
@@ -181,7 +181,7 @@
   padding: 0.9rem 1.1rem;
   background: #141414;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+  border-radius: var(--rayon-carte);
   color: inherit;
   font-family: 'Space Mono', monospace;
   font-size: 0.9rem;
