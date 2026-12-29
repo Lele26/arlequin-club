@@ -2,6 +2,8 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
+Les règles de contribution (branches, pull requests, code) sont dans [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Development server
 
 To start a local development server, run:
