@@ -1,0 +1,132 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Panel } from './clio-colors';
+import { ClioModel, loadClio } from './clio-model';
+import { installStudio } from './studio';
+
+/** Space the car needs whatever its angle, roof rack and antenna included, in metres. */
+const FRAME = { width: 4.3, height: 2.3, nearSide: 1.3 };
+/** Pointer travel, in pixels, above which a press is a drag and not a click. */
+const CLICK_TOLERANCE = 6;
+
+/** Creates the scene in `canvas`. Rejects when WebGL or the model is unavailable. */
+export async function createClioScene(canvas: HTMLCanvasElement): Promise<ClioScene> {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  try {
+    return new ClioScene(renderer, await loadClio());
+  } catch (error) {
+    renderer.dispose();
+    throw error;
+  }
+}
+
+/** Renderer, camera and controls around the car. Loaded on demand so three.js stays out of the main bundle. */
+export class ClioScene {
+  onPanelClick?: (panel: Panel) => void;
+
+  private readonly canvas: HTMLCanvasElement;
+  private readonly scene = new THREE.Scene();
+  private readonly camera = new THREE.PerspectiveCamera(27, 1, 0.1, 60);
+  private readonly controls: OrbitControls;
+  private readonly removeStudio: () => void;
+  private readonly resizeObserver: ResizeObserver;
+  private readonly listeners = new AbortController();
+  private lastFrame = 0;
+  private press?: { x: number; y: number };
+
+  constructor(
+    private readonly renderer: THREE.WebGLRenderer,
+    readonly car: ClioModel,
+  ) {
+    this.canvas = renderer.domElement;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.removeStudio = installStudio(renderer, this.scene);
+    this.scene.add(car.object);
+
+    this.camera.position.set(4.5, 1.9, 5.6);
+    this.controls = new OrbitControls(this.camera, this.canvas);
+    this.controls.enablePan = false;
+    this.controls.enableZoom = false;
+    this.controls.enableDamping = true;
+    this.controls.minPolarAngle = 0.6;
+    this.controls.maxPolarAngle = 1.52;
+    this.controls.autoRotateSpeed = 1;
+    this.controls.target.set(0, 0.75, 0);
+    // OrbitControls would otherwise block page scrolling on touch screens
+    this.canvas.style.touchAction = 'pan-y';
+
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(this.canvas);
+    this.resize();
+
+    const { signal } = this.listeners;
+    this.canvas.addEventListener(
+      'pointerdown',
+      (event) => (this.press = { x: event.clientX, y: event.clientY }),
+      { signal },
+    );
+    this.canvas.addEventListener('click', (event) => void this.pick(event), { signal });
+  }
+
+  set autoRotate(value: boolean) {
+    this.controls.autoRotate = value;
+  }
+
+  start(): void {
+    this.lastFrame = performance.now();
+    this.renderer.setAnimationLoop((time) => {
+      const seconds = Math.min(0.05, Math.max(0, time - this.lastFrame) / 1000);
+      this.lastFrame = time;
+      this.car.update(seconds);
+      this.controls.update(seconds);
+      this.renderer.render(this.scene, this.camera);
+    });
+  }
+
+  stop(): void {
+    this.renderer.setAnimationLoop(null);
+  }
+
+  dispose(): void {
+    this.stop();
+    this.listeners.abort();
+    this.resizeObserver.disconnect();
+    this.controls.dispose();
+    this.car.dispose();
+    this.removeStudio();
+    this.renderer.dispose();
+  }
+
+  private resize(): void {
+    const { clientWidth: width, clientHeight: height } = this.canvas;
+    if (!width || !height) return;
+    this.renderer.setSize(width, height, false);
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    const halfHeight = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const distance =
+      FRAME.nearSide +
+      Math.max(FRAME.height / 2 / halfHeight, FRAME.width / 2 / (halfHeight * this.camera.aspect));
+    this.camera.position.sub(this.controls.target).setLength(distance).add(this.controls.target);
+    // Resizing clears the canvas: redraw at once to avoid a flash.
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  private async pick(event: MouseEvent): Promise<void> {
+    if (!this.onPanelClick) return;
+    const { press } = this;
+    if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > CLICK_TOLERANCE)
+      return;
+    const box = this.canvas.getBoundingClientRect();
+    const raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(
+      new THREE.Vector2(
+        ((event.clientX - box.left) / box.width) * 2 - 1,
+        1 - ((event.clientY - box.top) / box.height) * 2,
+      ),
+      this.camera,
+    );
+    const panel = await this.car.panelAt(raycaster).catch(() => null);
+    if (panel) this.onPanelClick?.(panel);
+  }
+}
