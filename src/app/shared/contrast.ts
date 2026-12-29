@@ -2,8 +2,8 @@ type Rgb = [number, number, number];
 
 /** Lightest of the dark backgrounds of the site (`--gris2`). */
 const PAGE_BACKGROUND = '#1F1F1F';
-/** WCAG AA minimum for normal text. */
-export const MIN_CONTRAST = 4.5;
+/** WCAG AA asks for 4.5; the margin covers text shown slightly transparent (`.prose`). */
+export const MIN_CONTRAST = 5.5;
 
 const parse = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 const format = (rgb: Rgb): string =>

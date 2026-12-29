@@ -1,12 +1,13 @@
 import { Component, computed, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ColorName } from '../../shared/palette';
 
 interface Car {
   num: string;
   name: string;
   model: string;
-  accent: string;          // couleur d'accent (variable CSS du site)
+  accent: ColorName;       // site colour used as accent
   status: string;
   photo?: string;          // ex. 'images/clio-1.jpg'
   specs: { label: string; value: string }[];
@@ -32,7 +33,7 @@ interface TaskGroup {
 export class Garage {
   cars: Car[] = [
     {
-      num: '01', name: 'Clio 1 phase 1', model: 'Renault · 1992', accent: 'var(--rouge)',
+      num: '01', name: 'Clio 1 phase 1', model: 'Renault · 1992', accent: 'rouge',
       status: 'au quotidien',
       photo: 'images/garage/clio-1-phase-1.jpg',
       specs: [
@@ -44,7 +45,7 @@ export class Garage {
       ],
     },
     {
-      num: '02', name: 'Clio 1 phase 3', model: 'Renault · 1996', accent: 'var(--vert)',
+      num: '02', name: 'Clio 1 phase 3', model: 'Renault · 1996', accent: 'vert',
       status: 'en préparation',
       photo: 'images/garage/clio-1-phase-3.jpg',
       specs: [
@@ -56,7 +57,7 @@ export class Garage {
       ],
     },
     {
-      num: '03', name: 'CLK 200 K', model: 'Mercedes · 2001', accent: 'var(--jaune)',
+      num: '03', name: 'CLK 200 K', model: 'Mercedes · 2001', accent: 'jaune',
       status: 'au quotidien',
       photo: 'images/garage/mercedes-clk-200-k.jpg',
       specs: [

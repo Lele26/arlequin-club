@@ -9,6 +9,8 @@ const TEXTURE_HEIGHT = 960;
 const SHADING_GREY = 188;
 /** Grey step between two panel indexes in `paint-panels.png`. */
 const PANEL_STEP = 30;
+/** Share of the reflections kept on the paint. */
+const PAINT_REFLECTIONS = 0.2;
 
 const TO_LINEAR = Float32Array.from({ length: 256 }, (_, i) => {
   const x = i / 255;
@@ -79,15 +81,9 @@ export class ClioModel {
     find(object, 'elargisseurs').visible = false;
     find(object, 'galerie').visible = false;
     this.meshes = meshesOf(object);
-    this.painted = new Set(
-      this.meshes.map((mesh) => mesh.material).filter((material) => material.map),
-    );
+    this.painted = softenReflections(this.meshes);
     for (const mesh of this.meshes) mesh.castShadow = mesh.receiveShadow = true;
-    for (const material of this.painted) {
-      if (material.map) sharpen(material.map);
-      // Seen from the side, full reflections would turn the green roof pale grey.
-      if (material instanceof THREE.MeshPhysicalMaterial) material.specularIntensity *= 0.25;
-    }
+    for (const { map } of this.painted) if (map) sharpen(map);
   }
 
   get materials(): Set<THREE.Material> {
@@ -171,6 +167,33 @@ export class ClioModel {
       });
     return this.layers;
   }
+}
+
+/**
+ * Gives the textured meshes a material with weak reflections, and returns these materials.
+ * With the standard one, the roof seen from the side mirrors the studio and turns from green to grey.
+ */
+function softenReflections(meshes: THREE.Mesh[]): Set<THREE.MeshStandardMaterial> {
+  const softened = new Map<THREE.Material, THREE.MeshPhysicalMaterial>();
+  for (const mesh of meshes) {
+    const source = mesh.material;
+    if (!(source instanceof THREE.MeshStandardMaterial) || !source.map) continue;
+    let material = softened.get(source);
+    if (!material) {
+      material = new THREE.MeshPhysicalMaterial();
+      if (source instanceof THREE.MeshPhysicalMaterial) material.copy(source);
+      else {
+        const { defines } = material;
+        THREE.MeshStandardMaterial.prototype.copy.call(material, source);
+        material.defines = defines; // the copy resets the ones of the physical shader
+        material.specularIntensity = PAINT_REFLECTIONS;
+      }
+      softened.set(source, material);
+      source.dispose();
+    }
+    mesh.material = material;
+  }
+  return new Set(softened.values());
 }
 
 /** Raw texels, without the smoothing that the PS1 did not have. */

@@ -89,7 +89,7 @@ import type { ClioScene } from './clio-scene';
       color: var(--blanc);
       cursor: none; /* the site draws its own cursor */
     }
-    @media (max-width: 900px) {
+    @media (max-width: 900px) and (orientation: portrait) {
       button {
         top: auto;
         bottom: 0;
