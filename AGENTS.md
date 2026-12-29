@@ -1,5 +1,7 @@
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
+Read `CONTRIBUTING.md` before changing anything: it holds the branch, pull request, commit, language and testing rules of this repository, and it applies to agents too.
+
 ## TypeScript Best Practices
 
 - Use strict type checking
