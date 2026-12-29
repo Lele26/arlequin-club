@@ -46,7 +46,7 @@ La pull request s'intitule `Release : résumé` et liste ce qui part en producti
 
 ## Code
 
-- **Langue :** noms, commentaires et textes en français. Les termes d'Angular et du web restent en anglais (`service`, `signal`, `input`). Le code existant en anglais est renommé quand on le modifie, pas avant.
+- **Langue :** code et commentaires en anglais. Les textes affichés sur le site, les commits et les pull requests restent en français. Le code existant en français est traduit quand on le modifie, pas avant.
 - **Organisation :** une page par dossier dans `src/app/pages/`, le code partagé dans `src/app/shared/`.
 - **Membres de composant :** `protected readonly` pour ce que lit le template, `private readonly` pour le reste.
 - **Couleurs :** utiliser les variables CSS de `src/styles.scss`, pas de valeur en dur dans un composant.
