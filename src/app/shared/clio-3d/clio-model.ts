@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { COLOR_SETS, FIXED_PAINT, PAINTS, Panel, PanelColors, PANELS } from './clio-colors';
+import { FIXED_COLOR, Panel, PanelColors, PANELS } from './clio-colors';
 
 const BASE = 'clio3d/';
 const TEXTURE_WIDTH = 1024;
@@ -89,7 +89,7 @@ export class ClioModel {
   private lift = 0;
   private track = 0;
 
-  private colors: PanelColors = COLOR_SETS.club.colors;
+  private colors?: PanelColors;
   private layers?: Promise<PaintLayers>;
   private texture?: THREE.CanvasTexture;
   private paintRequest = 0;
@@ -129,17 +129,14 @@ export class ClioModel {
   }
 
   async paint(colors: PanelColors): Promise<void> {
-    // The club colours are already baked into the GLB: nothing to download for them.
     if (colors === this.colors) return;
-    this.colors = colors;
     const request = ++this.paintRequest;
     const { base, shading, panels } = await this.loadLayers();
     if (request !== this.paintRequest || this.disposed) return;
+    this.colors = colors;
 
-    const tints = [FIXED_PAINT, ...PANELS.map((panel) => colors[panel])].map((code) =>
-      [1, 3, 5].map(
-        (i) => TO_LINEAR[parseInt(PAINTS[code].hex.slice(i, i + 2), 16)] / TO_LINEAR[SHADING_GREY],
-      ),
+    const tints = [FIXED_COLOR, ...PANELS.map((panel) => colors[panel])].map((hex) =>
+      [1, 3, 5].map((i) => TO_LINEAR[parseInt(hex.slice(i, i + 2), 16)] / TO_LINEAR[SHADING_GREY]),
     );
     const canvas: HTMLCanvasElement = this.texture?.image ?? document.createElement('canvas');
     const context = context2d(canvas);

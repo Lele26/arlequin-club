@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Clio3d } from './clio-3d';
-import { COLOR_SETS, FIXED_PAINT, PAINTS, PANELS } from './clio-colors';
+import { panelColors } from './clio-colors';
 
 describe('Clio3d', () => {
   let fixture: ComponentFixture<Clio3d>;
@@ -18,15 +18,17 @@ describe('Clio3d', () => {
   });
 });
 
-describe('Clio colours', () => {
-  it('paints every panel of every set with a known paint', () => {
-    for (const set of Object.values(COLOR_SETS)) {
-      expect(Object.keys(set.colors).sort()).toEqual([...PANELS].sort());
-      for (const code of Object.values(set.colors)) expect(PAINTS[code]).toBeDefined();
-    }
-  });
-
-  it('keeps the roof and rear wings in Vert Anglais', () => {
-    expect(PAINTS[FIXED_PAINT].name).toBe('Vert Anglais');
+describe('panelColors', () => {
+  it('gives each panel its site colour', () => {
+    const site = { rouge: '#000001', bleu: '#000002', jaune: '#000003', vert: '#000004' };
+    expect(panelColors(site)).toEqual({
+      bonnet: site.jaune,
+      frontWings: site.bleu,
+      frontDoors: site.rouge,
+      rearDoors: site.jaune,
+      tailgate: site.bleu,
+      frontBumper: site.rouge,
+      rearBumper: site.rouge,
+    });
   });
 });

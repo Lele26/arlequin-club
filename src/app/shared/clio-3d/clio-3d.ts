@@ -1,21 +1,23 @@
 import {
   afterNextRender,
   Component,
+  computed,
   DestroyRef,
   effect,
   ElementRef,
   inject,
   input,
-  output,
   signal,
   viewChild,
 } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { COLOR_SETS, Panel, PanelColors } from './clio-colors';
+import { SiteColors } from '../site-colors.service';
+import { PANEL_SITE_COLOR, panelColors } from './clio-colors';
 import type { ClioScene } from './clio-scene';
 
 /**
- * Interactive 3D Clio. A still picture shows until the model is ready, and stays if WebGL is unavailable.
+ * Interactive 3D Clio, painted with the live site colours: clicking a panel changes the car and the site together.
+ * A still picture shows until the model is ready, and stays if WebGL is unavailable.
  * The parent sets the size: the car always fits inside the host element.
  */
 @Component({
@@ -33,7 +35,7 @@ import type { ClioScene } from './clio-scene';
     <canvas
       #canvas
       role="img"
-      aria-label="Clio 1 arlequin en 3D : capot jaune, ailes avant bleues, portes rouges et jaunes, toit vert"
+      aria-label="Clio 1 arlequin multicolore en 3D"
       [class.ready]="ready()"
       [attr.aria-hidden]="ready() ? null : true"
     ></canvas>
@@ -60,13 +62,12 @@ import type { ClioScene } from './clio-scene';
   `,
 })
 export class Clio3d {
-  readonly colors = input<PanelColors>(COLOR_SETS.club.colors);
   /** Lifted body, wider track, arch extensions and roof rack. */
   readonly raidReady = input(false);
   readonly autoRotate = input(false);
-  /** A paintable panel was clicked. */
-  readonly panelClick = output<Panel>();
 
+  private readonly siteColors = inject(SiteColors);
+  private readonly colors = computed(() => panelColors(this.siteColors.current()));
   protected readonly ready = signal(false);
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
@@ -132,7 +133,13 @@ export class Clio3d {
         scene.dispose();
         return;
       }
-      scene.onPanelClick = (panel) => this.panelClick.emit(panel);
+      scene.onPanelClick = (panel) => this.siteColors.shuffle(PANEL_SITE_COLOR[panel]);
+      // Paint before showing the car, to avoid a flash of the colours baked in the model.
+      await scene.car.paint(this.colors()).catch(() => undefined);
+      if (this.destroyed) {
+        scene.dispose();
+        return;
+      }
       this.setups.set(setups);
       this.scene.set(scene);
       if (this.visible) scene.start();

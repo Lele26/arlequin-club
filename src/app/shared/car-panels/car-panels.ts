@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
 import { ColorName, PALETTE, hexOf, pickOtherColor } from '../palette';
+import { SiteColors } from '../site-colors.service';
 
 interface Panel {
   id: string;
@@ -24,7 +24,7 @@ const make = (
   styleUrl: './car-panels.scss',
 })
 export class CarPanels {
-  private document = inject(DOCUMENT);
+  private readonly siteColors = inject(SiteColors);
 
   panels = signal<Panel[]>([
     make('aile-avg', 'AILE AVG', 'rouge',
@@ -66,6 +66,6 @@ export class CarPanels {
 
     // un groupe de couleur tiré au hasard prend la même couleur (texte + ticker)
     const group = PALETTE[Math.floor(Math.random() * PALETTE.length)].name;
-    this.document.documentElement.style.setProperty(`--${group}`, next.hex);
+    this.siteColors.set(group, next.hex);
   }
 }
