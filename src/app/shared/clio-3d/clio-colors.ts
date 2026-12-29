@@ -1,5 +1,4 @@
-import { ColorName } from '../palette';
-import type { SiteColorValues } from '../site-colors.service';
+import type { SiteColorValues, SwappableColor } from '../site-colors.service';
 
 /** Paintable panels, in the order encoded in `paint-panels.png` (index 0 is the fixed green area). */
 export const PANELS = [
@@ -20,7 +19,7 @@ export type PanelColors = Readonly<Record<Panel, string>>;
 export const FIXED_COLOR = '#0c3c2b';
 
 /** Site colour followed by each panel, laid out as on the real car. */
-export const PANEL_SITE_COLOR: Readonly<Record<Panel, ColorName>> = {
+export const PANEL_SITE_COLOR: Readonly<Record<Panel, SwappableColor>> = {
   bonnet: 'jaune',
   frontWings: 'bleu',
   frontDoors: 'rouge',

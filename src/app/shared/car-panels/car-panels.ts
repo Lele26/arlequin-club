@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { ColorName, PALETTE, hexOf, pickOtherColor } from '../palette';
-import { SiteColors } from '../site-colors.service';
+import { ColorName, hexOf, pickOtherColor } from '../palette';
+import { SiteColors, SWAPPABLE } from '../site-colors.service';
 
 interface Panel {
   id: string;
@@ -65,7 +65,9 @@ export class CarPanels {
     }, 350);
 
     // un groupe de couleur tiré au hasard prend la même couleur (texte + ticker)
-    const group = PALETTE[Math.floor(Math.random() * PALETTE.length)].name;
+    // (never green, which the panels of the 3D Clio must not take)
+    if (next.name === 'vert') return;
+    const group = SWAPPABLE[Math.floor(Math.random() * SWAPPABLE.length)];
     this.siteColors.set(group, next.hex);
   }
 }

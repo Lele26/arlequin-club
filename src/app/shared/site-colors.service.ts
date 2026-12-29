@@ -1,8 +1,12 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Service, signal } from '@angular/core';
-import { ColorName, PALETTE, hexOf } from './palette';
+import { ColorName, hexOf } from './palette';
 
 export type SiteColorValues = Readonly<Record<ColorName, string>>;
+
+/** Colours that can be swapped. Green stays out: on the car it belongs to the roof and rear wings only. */
+export const SWAPPABLE = ['rouge', 'bleu', 'jaune'] as const satisfies readonly ColorName[];
+export type SwappableColor = (typeof SWAPPABLE)[number];
 
 /** The four live colours of the site. Everything using `var(--rouge)` and friends follows them, and so does the 3D Clio. */
 @Service()
@@ -21,12 +25,12 @@ export class SiteColors {
     this.root.style.setProperty(`--${name}`, hex);
   }
 
-  /** Swaps this colour with another one at random. */
-  shuffle(name: ColorName): void {
+  /** Swaps this colour with another swappable one at random. */
+  shuffle(name: SwappableColor): void {
     const values = this.values();
-    const others = PALETTE.filter((color) => values[color.name] !== values[name]);
+    const others = SWAPPABLE.filter((color) => values[color] !== values[name]);
     if (!others.length) return;
-    const other = others[Math.floor(Math.random() * others.length)].name;
+    const other = others[Math.floor(Math.random() * others.length)];
     this.set(name, values[other]);
     this.set(other, values[name]);
   }

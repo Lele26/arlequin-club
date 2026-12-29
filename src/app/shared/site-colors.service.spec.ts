@@ -12,6 +12,17 @@ describe('SiteColors', () => {
     expect(cssValue('rouge')).toBe('#123456');
   });
 
+  it('never gives green to the panels', () => {
+    const colors = TestBed.inject(SiteColors);
+    const green = colors.current().vert;
+    for (let i = 0; i < 100; i++) {
+      colors.shuffle((['rouge', 'bleu', 'jaune'] as const)[i % 3]);
+      const { rouge, bleu, jaune, vert } = colors.current();
+      expect(vert).toBe(green);
+      expect([rouge, bleu, jaune]).not.toContain(green);
+    }
+  });
+
   it('swaps a colour with another one and keeps the four colours', () => {
     const colors = TestBed.inject(SiteColors);
     const before = colors.current();
