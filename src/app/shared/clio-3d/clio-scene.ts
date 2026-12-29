@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Panel } from './clio-colors';
 import { ClioModel, loadClio } from './clio-model';
+import { RetroPass, snapVertices } from './retro-pass';
 import { installStudio } from './studio';
 
 /** Space the car needs whatever its angle, roof rack and antenna included, in metres. */
@@ -11,7 +12,7 @@ const CLICK_TOLERANCE = 6;
 
 /** Creates the scene in `canvas`. Rejects when WebGL or the model is unavailable. */
 export async function createClioScene(canvas: HTMLCanvasElement): Promise<ClioScene> {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
   try {
     return new ClioScene(renderer, await loadClio());
   } catch (error) {
@@ -20,13 +21,15 @@ export async function createClioScene(canvas: HTMLCanvasElement): Promise<ClioSc
   }
 }
 
-/** Renderer, camera and controls around the car. Loaded on demand so three.js stays out of the main bundle. */
+/** PS1-style renderer, camera and controls around the car. Loaded on demand so three.js stays out of the main bundle. */
 export class ClioScene {
   onPanelClick?: (panel: Panel) => void;
 
   private readonly canvas: HTMLCanvasElement;
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(27, 1, 0.1, 60);
+  private readonly retro: RetroPass;
+  private readonly resolution = { value: new THREE.Vector2(1, 1) };
   private readonly controls: OrbitControls;
   private readonly removeStudio: () => void;
   private readonly resizeObserver: ResizeObserver;
@@ -39,7 +42,8 @@ export class ClioScene {
     readonly car: ClioModel,
   ) {
     this.canvas = renderer.domElement;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.retro = new RetroPass(renderer);
+    for (const material of car.materials) snapVertices(material, this.resolution);
     this.removeStudio = installStudio(renderer, this.scene);
     this.scene.add(car.object);
 
@@ -79,7 +83,7 @@ export class ClioScene {
       this.lastFrame = time;
       this.car.update(seconds);
       this.controls.update(seconds);
-      this.renderer.render(this.scene, this.camera);
+      this.retro.render(this.scene, this.camera);
     });
   }
 
@@ -94,13 +98,14 @@ export class ClioScene {
     this.controls.dispose();
     this.car.dispose();
     this.removeStudio();
+    this.retro.dispose();
     this.renderer.dispose();
   }
 
   private resize(): void {
     const { clientWidth: width, clientHeight: height } = this.canvas;
     if (!width || !height) return;
-    this.renderer.setSize(width, height, false);
+    this.resolution.value = this.retro.setSize(width, height);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     const halfHeight = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
@@ -109,7 +114,7 @@ export class ClioScene {
       Math.max(FRAME.height / 2 / halfHeight, FRAME.width / 2 / (halfHeight * this.camera.aspect));
     this.camera.position.sub(this.controls.target).setLength(distance).add(this.controls.target);
     // Resizing clears the canvas: redraw at once to avoid a flash.
-    this.renderer.render(this.scene, this.camera);
+    this.retro.render(this.scene, this.camera);
   }
 
   private async pick(event: MouseEvent): Promise<void> {

@@ -108,8 +108,12 @@ export class ClioModel {
       this.meshes.map((mesh) => mesh.material).filter((material) => material.map),
     );
     for (const mesh of this.meshes) mesh.castShadow = mesh.receiveShadow = true;
-    for (const material of this.painted) material.map!.anisotropy = 8;
+    for (const { map } of this.painted) if (map) sharpen(map);
     this.applySetup(STOCK_SETUP);
+  }
+
+  get materials(): Set<THREE.Material> {
+    return new Set(this.meshes.map((mesh) => mesh.material));
   }
 
   applySetup(setup: ClioSetup): void {
@@ -158,7 +162,7 @@ export class ClioModel {
       this.texture = new THREE.CanvasTexture(canvas);
       this.texture.flipY = false;
       this.texture.colorSpace = THREE.SRGBColorSpace;
-      this.texture.anisotropy = 8;
+      sharpen(this.texture);
       for (const material of this.painted) {
         material.map?.dispose();
         material.map = this.texture;
@@ -205,6 +209,15 @@ export class ClioModel {
       });
     return this.layers;
   }
+}
+
+/** Raw texels, without the smoothing that the PS1 did not have. */
+function sharpen(texture: THREE.Texture): void {
+  texture.magFilter = THREE.NearestFilter;
+  // No mipmaps either: they would bleed across the seams of the texture atlas.
+  texture.minFilter = THREE.NearestFilter;
+  texture.generateMipmaps = false;
+  texture.needsUpdate = true;
 }
 
 /** Raycasting ignores visibility, so hidden options have to be skipped by hand. */

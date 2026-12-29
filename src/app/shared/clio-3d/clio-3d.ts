@@ -16,7 +16,7 @@ import { PANEL_SITE_COLOR, panelColors } from './clio-colors';
 import type { ClioScene } from './clio-scene';
 
 /**
- * Interactive 3D Clio, painted with the live site colours: clicking a panel changes the car and the site together.
+ * Interactive 3D Clio in PS1 style, painted with the live site colours: clicking a panel changes the car and the site together.
  * A still picture shows until the model is ready, and stays if WebGL is unavailable.
  * The parent sets the size: the car always fits inside the host element.
  */
@@ -47,6 +47,7 @@ import type { ClioScene } from './clio-scene';
     }
     img {
       object-fit: contain;
+      image-rendering: pixelated;
     }
     canvas {
       position: absolute;
@@ -54,6 +55,7 @@ import type { ClioScene } from './clio-scene';
       display: block;
       width: 100%;
       height: 100%;
+      image-rendering: pixelated;
       opacity: 0;
     }
     canvas.ready {
