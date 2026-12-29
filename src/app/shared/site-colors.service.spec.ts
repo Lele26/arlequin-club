@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { contrast, MIN_CONTRAST } from './contrast';
+import { PALETTE } from './palette';
 import { SiteColors } from './site-colors.service';
 
 describe('SiteColors', () => {
@@ -12,12 +14,13 @@ describe('SiteColors', () => {
     expect(cssValue('rouge')).toBe('#123456');
   });
 
-  it('keeps the text on a colour readable', () => {
+  it('keeps the text readable whatever the colour', () => {
     const colors = TestBed.inject(SiteColors);
-    colors.set('jaune', '#0055A4');
-    expect(cssValue('on-jaune')).toBe('var(--blanc)');
-    colors.set('jaune', '#FFD300');
-    expect(cssValue('on-jaune')).toBe('var(--noir)');
+    for (const { hex } of PALETTE) {
+      colors.set('jaune', hex);
+      expect(contrast(cssValue('on-jaune'), hex)).toBeGreaterThanOrEqual(MIN_CONTRAST);
+      expect(contrast(cssValue('text-jaune'), '#1F1F1F')).toBeGreaterThanOrEqual(MIN_CONTRAST);
+    }
   });
 
   it('never gives green to the panels', () => {

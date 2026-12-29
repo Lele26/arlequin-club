@@ -83,7 +83,11 @@ export class ClioModel {
       this.meshes.map((mesh) => mesh.material).filter((material) => material.map),
     );
     for (const mesh of this.meshes) mesh.castShadow = mesh.receiveShadow = true;
-    for (const { map } of this.painted) if (map) sharpen(map);
+    for (const material of this.painted) {
+      if (material.map) sharpen(material.map);
+      // Seen from the side, full reflections would turn the green roof pale grey.
+      if (material instanceof THREE.MeshPhysicalMaterial) material.specularIntensity *= 0.25;
+    }
   }
 
   get materials(): Set<THREE.Material> {

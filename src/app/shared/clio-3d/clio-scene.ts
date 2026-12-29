@@ -21,6 +21,7 @@ export async function createClioScene(canvas: HTMLCanvasElement): Promise<ClioSc
     return new ClioScene(renderer, await loadClio());
   } catch (error) {
     renderer.dispose();
+    renderer.forceContextLoss();
     throw error;
   }
 }
@@ -35,7 +36,7 @@ export class ClioScene {
   private readonly retro: RetroPass;
   private readonly resolution = { value: new THREE.Vector2(1, 1) };
   private readonly controls: OrbitControls;
-  private readonly removeStudio: () => void;
+  private removeStudio: () => void;
   private readonly resizeObserver: ResizeObserver;
   private readonly listeners = new AbortController();
   private lastFrame = 0;
@@ -55,6 +56,9 @@ export class ClioScene {
     this.scene.add(car.object);
 
     this.camera.position.set(4.5, 1.9, 5.6);
+    // OrbitControls listens to keydown on the root node and looks the root up again to stop listening.
+    // Angular has detached the view by then, so the listener would stay on the document and keep the scene alive.
+    this.canvas.getRootNode = () => this.canvas.ownerDocument;
     this.controls = new OrbitControls(this.camera, this.canvas);
     this.controls.enablePan = false;
     this.controls.enableZoom = false;
@@ -74,6 +78,15 @@ export class ClioScene {
     this.canvas.addEventListener(
       'pointerdown',
       (event) => (this.press = { x: event.clientX, y: event.clientY }),
+      { signal },
+    );
+    // The reflections live on the GPU only: bake them again when the browser gives the context back.
+    this.canvas.addEventListener(
+      'webglcontextrestored',
+      () => {
+        this.removeStudio();
+        this.removeStudio = installStudio(this.renderer, this.scene);
+      },
       { signal },
     );
     this.canvas.addEventListener('click', (event) => void this.pick(event), { signal });
@@ -117,6 +130,8 @@ export class ClioScene {
     this.removeStudio();
     this.retro.dispose();
     this.renderer.dispose();
+    // Frees the GPU slot at once: browsers only allow a few contexts per page.
+    this.renderer.forceContextLoss();
   }
 
   private resize(): void {

@@ -47,10 +47,15 @@
   .hero-sub { color: var(--blanc); }
 }
 
+@media (max-width: 1100px) and (min-width: 901px) {
+  .showroom-foot .hero-sub { max-width: 11rem; } /* beside the car, not over it */
+}
+
 @media (max-width: 900px) {
   .showroom { min-height: 0; }
-  .showroom-title { font-size: 23vw; }
-  .showroom-car { height: 78vw; margin: 31vw -2.5rem 0; }
+  /* the dvh limits keep the car on the first screen of a phone in landscape */
+  .showroom-title { font-size: min(23vw, 22dvh); }
+  .showroom-car { height: min(78vw, 50dvh); margin: min(31vw, 26dvh) -2.5rem 0; }
 }
 
 @media (max-width: 640px) {
@@ -154,7 +159,7 @@
   font-family: 'Instrument Serif', serif;
   font-style: italic;
   font-size: 1.15rem;
-  color: var(--jaune);
+  color: var(--text-jaune);
 }
 
 .titre-lien {

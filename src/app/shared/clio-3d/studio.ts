@@ -87,7 +87,7 @@ function bakeReflections(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget
   );
   floor.position.y = -1.4;
   room.add(floor);
-  softBox(7, 3.4, 0, 8, 0, 7);
+  softBox(7, 3.4, 0, 8, 0, 2); // kept soft: a strong one turns the green roof pale
   for (const side of [1, -1]) {
     softBox(14, 1.5, 11 * side, 3.4, 0, 5);
     softBox(9, 1, 0, 3.6, 12 * side, 2.4);

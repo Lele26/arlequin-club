@@ -6,6 +6,13 @@
   --bleu:    #0055A4;
   --jaune:   #FFD300;
   --vert:    #009E49;
+  /* readable variants, updated with the colours by SiteColors */
+  --on-rouge:   #000;               /* text placed on the colour */
+  --on-jaune:   #000;
+  --text-rouge: #f14950;            /* small text written with the colour, see textFrom() */
+  --text-bleu:  #5991c4;
+  --text-jaune: var(--jaune);
+  --text-vert:  var(--vert);
   --rayon-carte: 12px;     /* même arrondi pour toutes les cartes */
   --blanc:   #F5F2ED;
   --noir:    #0D0D0D;
@@ -72,7 +79,7 @@ section { padding: 8rem 2.5rem; }
 .section-eyebrow {
   font-size: 0.65rem;
   letter-spacing: 0.25em;
-  color: var(--jaune);
+  color: var(--text-jaune);
   margin-bottom: 1rem;
   text-transform: uppercase;
 }
@@ -130,7 +137,7 @@ section { padding: 8rem 2.5rem; }
   align-items: center;
   gap: 0.8rem;
   background: var(--jaune);
-  color: var(--on-jaune, var(--noir));   /* stays readable when the site colour changes */
+  color: var(--on-jaune);   /* stays readable when the site colour changes */
   font-family: 'Space Mono', monospace;
   font-size: 0.75rem;
   font-weight: 700;
@@ -141,7 +148,7 @@ section { padding: 8rem 2.5rem; }
   transition: background 0.2s, transform 0.15s;
   width: fit-content;
 }
-.hero-cta:hover { background: var(--rouge); color: var(--on-rouge, var(--blanc)); transform: translate(3px,-3px); }
+.hero-cta:hover { background: var(--rouge); color: var(--on-rouge); transform: translate(3px,-3px); }
 
 /* ─── HOME SUBTITLE ────────────────────────────────────────────── */
 .hero-sub {
@@ -222,17 +229,7 @@ section { padding: 8rem 2.5rem; }
   letter-spacing: 0.1em;
 }
 .sponsor-contact a { color: rgba(255,255,255,0.7); border-bottom: 1px solid transparent; }
-.sponsor-contact a:hover { color: var(--jaune); border-color: var(--jaune); }
-
-/* ─── ANIMATIONS ───────────────────────────────────────────────── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.fade-up { animation: fadeUp 0.7s ease both; }
-.delay-1 { animation-delay: 0.15s; }
-.delay-2 { animation-delay: 0.3s; }
-.delay-3 { animation-delay: 0.45s; }
+.sponsor-contact a:hover { color: var(--text-jaune); border-color: var(--jaune); }
 
 /* ─── RESPONSIVE ───────────────────────────────────────────────── */
 @media (max-width: 900px) {
@@ -264,7 +261,7 @@ router-outlet + * {
   h1 { font-size: 2.4rem; }
   h2 { font-size: 2rem; margin-top: 1.8rem; }
   h3 { font-size: 1.5rem; margin-top: 1.4rem; }
-  a { color: var(--jaune); text-decoration: underline; }
+  a { color: var(--text-jaune); text-decoration: underline; }
   ul, ol { padding-left: 1.5rem; }
   blockquote { padding-left: 1rem; border-left: 3px solid var(--jaune); font-style: italic; }
   img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin-inline: auto; }
