@@ -2,8 +2,10 @@ type Rgb = [number, number, number];
 
 /** Lightest of the dark backgrounds of the site (`--gris2`). */
 const PAGE_BACKGROUND = '#1F1F1F';
-/** WCAG AA asks for 4.5; the margin covers text shown slightly transparent (`.prose`). */
-export const MIN_CONTRAST = 5.5;
+/** WCAG AA minimum for normal text. */
+export const MIN_CONTRAST = 4.5;
+/** Margin above the minimum, for coloured text shown slightly transparent (`.prose`). */
+const TEXT_CONTRAST = 5.5;
 
 const parse = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 const format = (rgb: Rgb): string =>
@@ -31,7 +33,7 @@ export function textOn(background: string): string {
 /** This colour, lightened just enough to be readable as small text on the dark pages. */
 export function textFrom(hex: string): string {
   let result = hex;
-  for (let mix = 0.05; contrast(result, PAGE_BACKGROUND) < MIN_CONTRAST; mix += 0.05) {
+  for (let mix = 0.05; contrast(result, PAGE_BACKGROUND) < TEXT_CONTRAST; mix += 0.05) {
     result = format(parse(hex).map((x) => x + (255 - x) * mix) as Rgb);
   }
   return result;
