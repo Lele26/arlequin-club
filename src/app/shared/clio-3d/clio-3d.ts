@@ -6,29 +6,27 @@ import {
   effect,
   ElementRef,
   inject,
-  input,
   signal,
   viewChild,
 } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { SiteColors } from '../site-colors.service';
+import { SiteColors, SWAPPABLE } from '../site-colors.service';
 import { PANEL_SITE_COLOR, panelColors } from './clio-colors';
 import type { ClioScene } from './clio-scene';
 
 /**
  * Interactive 3D Clio in PS1 style, painted with the live site colours: clicking a panel changes the car and the site together.
- * A still picture shows until the model is ready, and stays if WebGL is unavailable.
+ * The camera rushes in on arrival. A still picture replaces the car if WebGL is unavailable.
  * The parent sets the size: the car always fits inside the host element.
  */
 @Component({
   selector: 'app-clio-3d',
   imports: [NgOptimizedImage],
   template: `
-    @if (!ready()) {
+    @if (failed() || (!ready() && reducedMotion)) {
       <img
         ngSrc="clio3d/poster.webp"
         fill
-        priority
         alt="Clio 1 arlequin : capot jaune, ailes avant bleues, portes rouges et jaunes, toit vert"
       />
     }
@@ -53,6 +51,8 @@ import type { ClioScene } from './clio-scene';
           />
         </svg>
       </button>
+      <!-- Keyboard counterpart of clicking a panel: shows up on focus only -->
+      <button type="button" class="shuffle" (click)="shuffleColors()">changer les couleurs</button>
     }
   `,
   styles: `
@@ -78,7 +78,7 @@ import type { ClioScene } from './clio-scene';
     }
     button {
       position: absolute;
-      top: 50%;
+      top: 30%;
       right: 1rem;
       display: grid;
       place-items: center;
@@ -88,6 +88,25 @@ import type { ClioScene } from './clio-scene';
       background: var(--noir);
       color: var(--blanc);
       cursor: none; /* the site draws its own cursor */
+    }
+    @media (max-width: 900px) {
+      button {
+        top: auto;
+        bottom: 0;
+      }
+    }
+    button.shuffle {
+      margin-top: 56px;
+      margin-bottom: -56px;
+      width: auto;
+      padding-inline: 1rem;
+      font:
+        700 0.75rem 'Space Mono',
+        monospace;
+    }
+    button.shuffle:not(:focus-visible) {
+      opacity: 0;
+      pointer-events: none;
     }
     button:hover {
       background: var(--blanc);
@@ -101,18 +120,16 @@ import type { ClioScene } from './clio-scene';
   `,
 })
 export class Clio3d {
-  /** Lifted body, wider track, arch extensions and roof rack. */
-  readonly raidReady = input(false);
-
   private readonly siteColors = inject(SiteColors);
   private readonly colors = computed(() => panelColors(this.siteColors.current()));
+  protected readonly reducedMotion = prefersReducedMotion();
   protected readonly ready = signal(false);
+  protected readonly failed = signal(false);
   /** The car turns by itself, unless the visitor asked their system for less motion. */
-  protected readonly spinning = signal(!prefersReducedMotion());
+  protected readonly spinning = signal(!this.reducedMotion);
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly scene = signal<ClioScene | null>(null);
-  private readonly setups = signal<typeof import('./clio-model') | null>(null);
   private destroyed = false;
   private visible = false;
   private loading = false;
@@ -125,11 +142,6 @@ export class Clio3d {
       if (scene) scene.autoRotate = this.spinning();
     });
     effect(() => {
-      const setups = this.setups();
-      if (setups)
-        this.scene()?.car.applySetup(this.raidReady() ? setups.RAID_SETUP : setups.STOCK_SETUP);
-    });
-    effect(() => {
       // If a paint layer fails to download, the car simply keeps its current colours.
       this.scene()
         ?.car.paint(this.colors())
@@ -138,7 +150,10 @@ export class Clio3d {
 
     afterNextRender(() => {
       const canvas = this.canvas().nativeElement;
-      if (typeof IntersectionObserver === 'undefined') return;
+      if (typeof IntersectionObserver === 'undefined') {
+        this.failed.set(true);
+        return;
+      }
       // Load when the car gets close to the screen, and stop drawing when it leaves it.
       const observer = new IntersectionObserver(
         (entries) => {
@@ -159,14 +174,15 @@ export class Clio3d {
     });
   }
 
+  protected shuffleColors(): void {
+    this.siteColors.shuffle(SWAPPABLE[Math.floor(Math.random() * SWAPPABLE.length)]);
+  }
+
   private async load(canvas: HTMLCanvasElement): Promise<void> {
     if (this.loading) return;
     this.loading = true;
     try {
-      const [{ createClioScene }, setups] = await Promise.all([
-        import('./clio-scene'),
-        import('./clio-model'),
-      ]);
+      const { createClioScene } = await import('./clio-scene');
       if (this.destroyed) return;
       const scene = await createClioScene(canvas);
       if (this.destroyed) {
@@ -180,12 +196,13 @@ export class Clio3d {
         scene.dispose();
         return;
       }
-      this.setups.set(setups);
       this.scene.set(scene);
+      if (!this.reducedMotion) scene.playArrival();
       if (this.visible) scene.start();
       this.ready.set(true);
     } catch {
-      // No WebGL or no model: the still picture stays in place.
+      // No WebGL or no model
+      this.failed.set(true);
     }
   }
 }

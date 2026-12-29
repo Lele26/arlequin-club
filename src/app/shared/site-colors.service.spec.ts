@@ -12,6 +12,14 @@ describe('SiteColors', () => {
     expect(cssValue('rouge')).toBe('#123456');
   });
 
+  it('keeps the text on a colour readable', () => {
+    const colors = TestBed.inject(SiteColors);
+    colors.set('jaune', '#0055A4');
+    expect(cssValue('on-jaune')).toBe('var(--blanc)');
+    colors.set('jaune', '#FFD300');
+    expect(cssValue('on-jaune')).toBe('var(--noir)');
+  });
+
   it('never gives green to the panels', () => {
     const colors = TestBed.inject(SiteColors);
     const green = colors.current().vert;

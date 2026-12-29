@@ -17,9 +17,3 @@ export function hexOf(name: ColorName): string {
   if (!color) throw new Error(`Couleur inconnue : ${name}`);
   return color.hex;
 }
-
-/** Couleur aléatoire différente de la couleur actuelle */
-export function pickOtherColor(currentHex: string): PaletteColor {
-  const others = PALETTE.filter(c => c.hex.toLowerCase() !== currentHex.toLowerCase());
-  return others[Math.floor(Math.random() * others.length)];
-}

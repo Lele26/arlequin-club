@@ -9,6 +9,8 @@ import { installStudio } from './studio';
 const FRAME = { width: 4.3, height: 2.3, nearSide: 1.3 };
 /** Close to the car selection screen of Gran Turismo. */
 const SECONDS_PER_TURN = 10;
+/** Arrival zoom: starts this many times further away, and lasts this many seconds. */
+const ARRIVAL = { distance: 4, seconds: 1.8 };
 /** Pointer travel, in pixels, above which a press is a drag and not a click. */
 const CLICK_TOLERANCE = 6;
 
@@ -29,7 +31,7 @@ export class ClioScene {
 
   private readonly canvas: HTMLCanvasElement;
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(27, 1, 0.1, 60);
+  private readonly camera = new THREE.PerspectiveCamera(27, 1, 0.1, 120);
   private readonly retro: RetroPass;
   private readonly resolution = { value: new THREE.Vector2(1, 1) };
   private readonly controls: OrbitControls;
@@ -37,6 +39,9 @@ export class ClioScene {
   private readonly resizeObserver: ResizeObserver;
   private readonly listeners = new AbortController();
   private lastFrame = 0;
+  private fitDistance = 1;
+  /** Progress of the arrival zoom, from 0 to 1. */
+  private arrival = 1;
   private press?: { x: number; y: number };
 
   constructor(
@@ -78,13 +83,23 @@ export class ClioScene {
     this.controls.autoRotate = value;
   }
 
+  /** Starts far away, then rushes to the car like the car selection of the first Gran Turismo games. */
+  playArrival(): void {
+    this.arrival = 0;
+    this.placeCamera();
+    this.retro.render(this.scene, this.camera);
+  }
+
   start(): void {
     this.lastFrame = performance.now();
     this.renderer.setAnimationLoop((time) => {
       const seconds = Math.min(0.05, Math.max(0, time - this.lastFrame) / 1000);
       this.lastFrame = time;
-      this.car.update(seconds);
       this.controls.update(seconds);
+      if (this.arrival < 1) {
+        this.arrival = Math.min(1, this.arrival + seconds / ARRIVAL.seconds);
+        this.placeCamera();
+      }
       this.retro.render(this.scene, this.camera);
     });
   }
@@ -111,12 +126,19 @@ export class ClioScene {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     const halfHeight = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const distance =
+    this.fitDistance =
       FRAME.nearSide +
       Math.max(FRAME.height / 2 / halfHeight, FRAME.width / 2 / (halfHeight * this.camera.aspect));
-    this.camera.position.sub(this.controls.target).setLength(distance).add(this.controls.target);
+    this.placeCamera();
     // Resizing clears the canvas: redraw at once to avoid a flash.
     this.retro.render(this.scene, this.camera);
+  }
+
+  private placeCamera(): void {
+    const eased = (1 - this.arrival) ** 3;
+    const distance = this.fitDistance * (1 + (ARRIVAL.distance - 1) * eased);
+    const { target } = this.controls;
+    this.camera.position.sub(target).setLength(distance).add(target);
   }
 
   private async pick(event: MouseEvent): Promise<void> {

@@ -23,6 +23,7 @@ export class SiteColors {
   set(name: ColorName, hex: string): void {
     this.values.update((values) => ({ ...values, [name]: hex }));
     this.root.style.setProperty(`--${name}`, hex);
+    this.root.style.setProperty(`--on-${name}`, `var(--${readableOn(hex)})`);
   }
 
   /** Swaps this colour with another swappable one at random. */
@@ -34,4 +35,13 @@ export class SiteColors {
     this.set(name, values[other]);
     this.set(other, values[name]);
   }
+}
+
+/** Black or white, whichever contrasts most with this background (WCAG relative luminance). */
+function readableOn(hex: string): 'noir' | 'blanc' {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const x = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? 'noir' : 'blanc';
 }

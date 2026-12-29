@@ -1,32 +1,12 @@
-
-<section id="accueil" class="section-hero">
-  <div class="hero-grid">
-    <video #heroVideo class="hero-video" autoplay muted loop playsinline
-         preload="metadata" poster="videos/hero-poster.jpg" aria-hidden="true">
-    <source src="videos/hero.webm" type="video/webm">
-    <source src="videos/hero.mp4" type="video/mp4">
-  </video>
-  <div class="hero-veil"></div>
-    <app-car-panels />
-
-    <div class="hero-text">
-      <p class="hero-tag fade-up">association automobile · clio 1 · raid tout-terrain</p>
-      <h1 class="hero-title fade-up delay-1">
-        <span class="line-rouge">six</span>
-        <span class="line-bleu">couleurs.</span>
-        <span class="line-jaune">un</span>
-        <span class="line-vert">bolide.</span>
-      </h1>
-      <p class="hero-sub fade-up delay-2">une clio 1 multicolore, des pistes, des aventures.</p>
-      <p class="hero-sub2 fade-up delay-2">bienvenue dans notre garage.</p>
-      <a routerLink="/raids" class="hero-cta fade-up delay-3">voir les raids. →</a>
-    </div>
-  </div>
-
-  <div class="hero-scroll" aria-hidden="true">
-    <span>défiler pour découvrir</span>
-    <div class="scroll-line"></div>
-    <span>↓</span>
+<section id="accueil" class="showroom">
+  <h1 class="showroom-title">
+    <span class="line"><span class="rouge">six</span>&ngsp;<span class="bleu">couleurs.</span></span>
+    <span class="line"><span class="jaune">un</span>&ngsp;<span class="vert">bolide.</span></span>
+  </h1>
+  <app-clio-3d class="showroom-car" />
+  <div class="showroom-foot">
+    <p class="hero-sub">une clio 1 multicolore, des pistes, des aventures.<br>bienvenue dans notre garage.</p>
+    <a routerLink="/raids" class="hero-cta">voir les raids. →</a>
   </div>
 </section>
 <section id="about" class="section-about">

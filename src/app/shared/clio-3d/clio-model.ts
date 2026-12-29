@@ -10,19 +10,6 @@ const SHADING_GREY = 188;
 /** Grey step between two panel indexes in `paint-panels.png`. */
 const PANEL_STEP = 30;
 
-export interface ClioSetup {
-  /** Body lift, in millimetres. */
-  lift: number;
-  /** Extra track width per side, in millimetres. */
-  track: number;
-  /** Black plastic wheel-arch extensions. */
-  archExtensions: boolean;
-  roofRack: boolean;
-}
-
-export const STOCK_SETUP: ClioSetup = { lift: 0, track: 0, archExtensions: false, roofRack: false };
-export const RAID_SETUP: ClioSetup = { lift: 60, track: 35, archExtensions: true, roofRack: true };
-
 const TO_LINEAR = Float32Array.from({ length: 256 }, (_, i) => {
   const x = i / 255;
   return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
@@ -78,16 +65,8 @@ export async function loadClio(): Promise<ClioModel> {
 
 /** The Clio itself: metres, Y up, front towards +Z, origin on the ground at the centre. */
 export class ClioModel {
-  private readonly body: THREE.Object3D;
-  private readonly arches: THREE.Object3D;
-  private readonly rack: THREE.Object3D;
-  private readonly wheels: { object: THREE.Object3D; x: number }[];
   private readonly meshes;
   private readonly painted: Set<THREE.MeshStandardMaterial>;
-
-  private setup = STOCK_SETUP;
-  private lift = 0;
-  private track = 0;
 
   private colors?: PanelColors;
   private layers?: Promise<PaintLayers>;
@@ -96,40 +75,19 @@ export class ClioModel {
   private disposed = false;
 
   constructor(readonly object: THREE.Object3D) {
-    this.body = find(object, 'carrosserie');
-    this.arches = find(object, 'elargisseurs');
-    this.rack = find(object, 'galerie');
-    this.wheels = ['roue_AVG', 'roue_AVD', 'roue_ARG', 'roue_ARD'].map((name) => {
-      const wheel = find(object, name);
-      return { object: wheel, x: wheel.position.x };
-    });
+    // Raid options shipped with the model, not used on the site.
+    find(object, 'elargisseurs').visible = false;
+    find(object, 'galerie').visible = false;
     this.meshes = meshesOf(object);
     this.painted = new Set(
       this.meshes.map((mesh) => mesh.material).filter((material) => material.map),
     );
     for (const mesh of this.meshes) mesh.castShadow = mesh.receiveShadow = true;
     for (const { map } of this.painted) if (map) sharpen(map);
-    this.applySetup(STOCK_SETUP);
   }
 
   get materials(): Set<THREE.Material> {
     return new Set(this.meshes.map((mesh) => mesh.material));
-  }
-
-  applySetup(setup: ClioSetup): void {
-    this.setup = setup;
-    this.arches.visible = setup.archExtensions;
-    this.rack.visible = setup.roofRack;
-  }
-
-  /** Eases the body and wheels towards the current setup. Pass `Infinity` to jump there. */
-  update(seconds: number): void {
-    const ratio = 1 - Math.exp(-seconds * 7);
-    this.lift += (this.setup.lift / 1000 - this.lift) * ratio;
-    this.track += (this.setup.track / 1000 - this.track) * ratio;
-    this.body.position.y = this.lift;
-    for (const wheel of this.wheels)
-      wheel.object.position.x = wheel.x + Math.sign(wheel.x) * this.track;
   }
 
   async paint(colors: PanelColors): Promise<void> {
