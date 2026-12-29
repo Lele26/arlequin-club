@@ -39,6 +39,21 @@ import type { ClioScene } from './clio-scene';
       [class.ready]="ready()"
       [attr.aria-hidden]="ready() ? null : true"
     ></canvas>
+    @if (ready()) {
+      <button
+        type="button"
+        [attr.aria-label]="
+          spinning() ? 'Arrêter la rotation de la voiture' : 'Faire tourner la voiture'
+        "
+        (click)="spinning.set(!spinning())"
+      >
+        <svg viewBox="0 0 8 8" aria-hidden="true">
+          <path
+            [attr.d]="spinning() ? 'M1 1h2v6H1zM5 1h2v6H5z' : 'M2 0h1v1h1v1h1v1h1v2H5v1H4v1H3v1H2z'"
+          />
+        </svg>
+      </button>
+    }
   `,
   styles: `
     :host {
@@ -61,16 +76,39 @@ import type { ClioScene } from './clio-scene';
     canvas.ready {
       opacity: 1;
     }
+    button {
+      position: absolute;
+      top: 50%;
+      right: 1rem;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--blanc);
+      background: var(--noir);
+      color: var(--blanc);
+      cursor: none; /* the site draws its own cursor */
+    }
+    button:hover {
+      background: var(--blanc);
+      color: var(--noir);
+    }
+    svg {
+      width: 16px;
+      fill: currentColor;
+      shape-rendering: crispEdges;
+    }
   `,
 })
 export class Clio3d {
   /** Lifted body, wider track, arch extensions and roof rack. */
   readonly raidReady = input(false);
-  readonly autoRotate = input(false);
 
   private readonly siteColors = inject(SiteColors);
   private readonly colors = computed(() => panelColors(this.siteColors.current()));
   protected readonly ready = signal(false);
+  /** The car turns by itself, unless the visitor asked their system for less motion. */
+  protected readonly spinning = signal(!prefersReducedMotion());
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly scene = signal<ClioScene | null>(null);
@@ -84,7 +122,7 @@ export class Clio3d {
 
     effect(() => {
       const scene = this.scene();
-      if (scene) scene.autoRotate = this.autoRotate();
+      if (scene) scene.autoRotate = this.spinning();
     });
     effect(() => {
       const setups = this.setups();
@@ -150,4 +188,8 @@ export class Clio3d {
       // No WebGL or no model: the still picture stays in place.
     }
   }
+}
+
+function prefersReducedMotion(): boolean {
+  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

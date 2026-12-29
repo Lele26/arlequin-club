@@ -7,6 +7,8 @@ import { installStudio } from './studio';
 
 /** Space the car needs whatever its angle, roof rack and antenna included, in metres. */
 const FRAME = { width: 4.3, height: 2.3, nearSide: 1.3 };
+/** Close to the car selection screen of Gran Turismo. */
+const SECONDS_PER_TURN = 10;
 /** Pointer travel, in pixels, above which a press is a drag and not a click. */
 const CLICK_TOLERANCE = 6;
 
@@ -54,7 +56,7 @@ export class ClioScene {
     this.controls.enableDamping = true;
     this.controls.minPolarAngle = 0.6;
     this.controls.maxPolarAngle = 1.52;
-    this.controls.autoRotateSpeed = 1;
+    this.controls.autoRotateSpeed = 60 / SECONDS_PER_TURN;
     this.controls.target.set(0, 0.75, 0);
     // OrbitControls would otherwise block page scrolling on touch screens
     this.canvas.style.touchAction = 'pan-y';
