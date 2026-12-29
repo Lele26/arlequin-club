@@ -4,18 +4,32 @@ Ces règles valent pour tout le monde, y compris les agents IA. Les règles prop
 
 ## Branches
 
-| Branche      | Rôle                               | Comment elle change                          |
-| ------------ | ---------------------------------- | -------------------------------------------- |
-| `main`       | Production, protégée               | Pull request depuis `work`, pour une release |
-| `work`       | Développement, protégée            | Pull request depuis une branche par sujet    |
-| `type/sujet` | Un seul sujet, durée de vie courte | Commits directs, supprimée après la fusion   |
+| Branche            | Rôle                               | Comment elle change                                                          |
+| ------------------ | ---------------------------------- | ---------------------------------------------------------------------------- |
+| `main`             | Production, protégée               | Pull request depuis `work` pour une release, ou depuis `hotfix/…` en urgence |
+| `work`             | Développement, protégée            | Pull request depuis une branche par sujet, ou depuis `main` après un hotfix  |
+| `type/description` | Un seul sujet, durée de vie courte | Commits directs, supprimée après la fusion                                   |
 
 - Personne ne pousse directement sur `main` ni sur `work`.
-- Une nouvelle tâche a sa branche, créée à partir de `work` à jour, et sa pull request vise `work`. Le nom de la branche dit le type et le sujet : `feat/page-raids`, `fix/formulaire-contact`, `docs/readme`, `chore/dependances`. Les branches `claude/…` créées par les agents suivent le même parcours.
+- Une nouvelle tâche a sa branche, créée à partir de `work` à jour, et sa pull request vise `work`.
 - Une pull request traite un seul sujet.
 - D'une branche de sujet vers `work` : fusion en « squash », pour garder un commit par sujet.
 - De `work` vers `main` : pull request de release, ouverte quand `work` est propre (voir ci-dessous). Commit de fusion, jamais de « squash », sinon les deux branches divergent.
-- Correctif urgent en production : branche `hotfix/sujet` depuis `main`, pull request vers `main`, puis `main` est reportée dans `work` par une pull request, avec un commit de fusion.
+- Correctif urgent en production : branche `hotfix/description` depuis `main`, pull request vers `main`, puis `main` est reportée dans `work` par une autre pull request. Les deux se fusionnent avec un commit de fusion.
+
+### Nom des branches
+
+Le nom suit [Conventional Branch](https://conventionalbranch.org/) : `type/description`.
+
+| Type                  | Usage                                       | Exemple                  |
+| --------------------- | ------------------------------------------- | ------------------------ |
+| `feature/` ou `feat/` | Nouvelle fonctionnalité                     | `feat/page-raids`        |
+| `bugfix/` ou `fix/`   | Correction de bug                           | `fix/formulaire-contact` |
+| `hotfix/`             | Correctif urgent en production              | `hotfix/envoi-mail`      |
+| `chore/`              | Le reste : documentation, dépendances, etc. | `chore/dependances`      |
+
+- La description est en minuscules sans accent, avec des chiffres si besoin et des tirets entre les mots. Les points sont réservés aux numéros de version, par exemple `chore/angular-v22.3`.
+- Choix propres à ce repo : `work` est une branche permanente au même titre que `main`, les agents IA n'utilisent pas de préfixe à leur nom comme `claude/`, et une release part directement de `work`, sans branche `release/`.
 
 ## Avant d'ouvrir une pull request
 
@@ -27,6 +41,8 @@ npx prettier --check <fichiers modifiés>
 
 Si `mail-api` change, lancer aussi `npm test` dans ce dossier.
 
+Le titre de la pull request suit le format des commits (voir [Commits](#commits)). Lors de la fusion en « squash », vérifier que le message du commit reprend ce titre.
+
 La pull request dit ce qui change et comment le vérifier. Un changement visible est accompagné d'une capture d'écran, sur ordinateur et sur mobile (375 px).
 
 ## Avant une release vers `main`
@@ -37,11 +53,17 @@ La pull request dit ce qui change et comment le vérifier. Un changement visible
 - il ne reste ni donnée d'essai, ni page inachevée visible, ni bug bloquant connu ;
 - le site a été vérifié à la main, sur ordinateur et sur mobile.
 
-La pull request s'intitule `Release : résumé` et liste ce qui part en production.
+La pull request s'intitule `chore(release): résumé` et liste ce qui part en production.
 
 ## Commits
 
-- En français, sous la forme `Zone : changement`, par exemple `Contact : focus sur le premier champ en erreur`.
+Les messages suivent [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) : `type(portée): description`.
+
+- **Type :** `feat` (fonctionnalité), `fix` (correction de bug), `docs`, `style` (formatage), `refactor`, `perf`, `test`, `build`, `ci` ou `chore`.
+- **Portée :** facultative, la zone concernée, par exemple `contact`, `blog` ou `mail-api`.
+- **Description :** en français, courte, sans majuscule au début ni point final.
+- **Changement incompatible :** `!` avant les deux-points, ou une ligne `BREAKING CHANGE: explication` en fin de message.
+- Exemples : `feat(raids): ajoute la page des raids`, `fix(contact): place le focus sur le premier champ en erreur`.
 - Un commit ne mélange pas du formatage et un changement de comportement.
 
 ## Code
