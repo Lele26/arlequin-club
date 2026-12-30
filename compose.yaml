@@ -16,7 +16,17 @@ services:
     image: arlequin-contact-api
     container_name: arlequin-contact-api
     restart: unless-stopped
-    env_file: .env
+    # Valeurs lues dans l'environnement : champ « Environment variables » de Portainer,
+    # ou fichier .env à côté de ce fichier si on lance docker compose à la main.
+    environment:
+      MAIL_TO: ${MAIL_TO:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     volumes:
       - blog-data:/data   # articles + images du blog (conservés entre les mises à jour)
 
