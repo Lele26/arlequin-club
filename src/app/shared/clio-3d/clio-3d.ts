@@ -95,9 +95,13 @@ import type { ClioScene } from './clio-scene';
         bottom: 0;
       }
     }
+    @media (max-width: 900px) and (orientation: landscape) {
+      button {
+        top: 0; /* clear of the page's own button, just below */
+      }
+    }
     button.shuffle {
-      margin-top: 56px;
-      margin-bottom: -56px;
+      right: calc(1rem + 52px); /* beside the pause button */
       width: auto;
       padding-inline: 1rem;
       font:
