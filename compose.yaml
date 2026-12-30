@@ -1,6 +1,7 @@
 services:
   web:
     build: .
+    pull_policy: build   # image construite ici (pas sur Docker Hub) : ne jamais tenter de la télécharger
     image: arlequin-club
     container_name: arlequin-club
     restart: unless-stopped
@@ -13,6 +14,7 @@ services:
   # Gère aussi les articles du blog (/api/articles). Non exposé à l'extérieur : seul Nginx l'appelle via /api/.
   contact-api:
     build: ./mail-api
+    pull_policy: build
     image: arlequin-contact-api
     container_name: arlequin-contact-api
     restart: unless-stopped
