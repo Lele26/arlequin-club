@@ -36,7 +36,7 @@
   transition: border-color 0.2s, color 0.2s;
 }
 .nav-links a:hover,
-.nav-links a.is-active { color: var(--jaune); border-color: var(--jaune); }
+.nav-links a.is-active { color: var(--text-jaune); border-color: var(--jaune); }
 
 .nav-burger {
   display: none;

@@ -27,7 +27,7 @@ import { RouterLink } from '@angular/router';
       font-size: clamp(3rem, 9vw, 7rem);
       line-height: 0.95;
       text-transform: uppercase;
-      span { color: var(--jaune); }
+      span { color: var(--text-jaune); }
     }
     .text {
       font-family: 'Instrument Serif', serif;

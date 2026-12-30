@@ -38,7 +38,7 @@
     opacity: 0.55;
   }
 
-  a { color: var(--jaune); text-decoration: none; }
+  a { color: var(--text-jaune); text-decoration: none; }
   a:hover { text-decoration: underline; }
 }
 
@@ -144,7 +144,7 @@
   .error {
     font-family: 'Space Mono', monospace;
     font-size: 0.72rem;
-    color: var(--rouge);
+    color: var(--text-rouge);
   }
 }
 
@@ -163,7 +163,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   background: var(--jaune);
-  color: #0d0d0d;
+  color: var(--on-jaune);
   border: 0;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
@@ -183,8 +183,8 @@
   font-size: 0.85rem;
   border-radius: 8px;
 
-  &.ok  { background: rgba(0, 158, 73, 0.15); color: var(--vert); }
-  &.err { background: rgba(237, 28, 36, 0.15); color: var(--rouge); }
+  &.ok  { background: rgba(0, 158, 73, 0.15); color: var(--text-vert); }
+  &.err { background: rgba(237, 28, 36, 0.15); color: var(--text-rouge); }
 }
 
 /* ── mobile ── */

@@ -1,32 +1,12 @@
-
-<section id="accueil" class="section-hero">
-  <div class="hero-grid">
-    <video #heroVideo class="hero-video" autoplay muted loop playsinline
-         preload="metadata" poster="videos/hero-poster.jpg" aria-hidden="true">
-    <source src="videos/hero.webm" type="video/webm">
-    <source src="videos/hero.mp4" type="video/mp4">
-  </video>
-  <div class="hero-veil"></div>
-    <app-car-panels />
-
-    <div class="hero-text">
-      <p class="hero-tag fade-up">association automobile · clio 1 · raid tout-terrain</p>
-      <h1 class="hero-title fade-up delay-1">
-        <span class="line-rouge">six</span>
-        <span class="line-bleu">couleurs.</span>
-        <span class="line-jaune">un</span>
-        <span class="line-vert">bolide.</span>
-      </h1>
-      <p class="hero-sub fade-up delay-2">une clio 1 multicolore, des pistes, des aventures.</p>
-      <p class="hero-sub2 fade-up delay-2">bienvenue dans notre garage.</p>
-      <a routerLink="/raids" class="hero-cta fade-up delay-3">voir les raids. →</a>
-    </div>
-  </div>
-
-  <div class="hero-scroll" aria-hidden="true">
-    <span>défiler pour découvrir</span>
-    <div class="scroll-line"></div>
-    <span>↓</span>
+<section id="accueil" class="showroom">
+  <h1 class="showroom-title">
+    <span class="line"><span class="rouge">six</span>&ngsp;<span class="bleu">couleurs.</span></span>
+    <span class="line"><span class="jaune">un</span>&ngsp;<span class="vert">bolide.</span></span>
+  </h1>
+  <app-clio-3d class="showroom-car" />
+  <div class="showroom-foot">
+    <p class="hero-sub">une clio 1 multicolore, des pistes, des aventures.<br>bienvenue dans notre garage.</p>
+    <a routerLink="/raids" class="hero-cta">voir les raids. →</a>
   </div>
 </section>
 <section id="about" class="section-about">
@@ -53,19 +33,19 @@
 
     <div class="asso-stats">
       <div class="stat-block">
-        <span class="stat-num" style="color:var(--rouge)">2026</span>
+        <span class="stat-num" style="color:var(--text-rouge)">2026</span>
         <span class="stat-label">année de création</span>
       </div>
       <div class="stat-block">
-        <span class="stat-num" style="color:var(--bleu)">0</span>
+        <span class="stat-num" style="color:var(--text-bleu)">0</span>
         <span class="stat-label">raids accomplis</span>
       </div>
       <div class="stat-block">
-        <span class="stat-num" style="color:var(--vert)">{{ raidsActifs }}</span>
+        <span class="stat-num" style="color:var(--text-vert)">{{ raidsActifs }}</span>
         <span class="stat-label">raid à faire / en cours</span>
       </div>
       <div class="stat-block">
-        <span class="stat-num" style="color:var(--jaune)">0</span>
+        <span class="stat-num" style="color:var(--text-jaune)">0</span>
         <span class="stat-label">km parcourus</span>
       </div>
     </div>
@@ -77,7 +57,7 @@
   <section id="blog" class="section-blog" (click)="scroll.memoriser()">
     <p class="section-eyebrow"><a routerLink="/blog" class="titre-lien">le blog.</a></p>
     <h2 class="section-title">
-      <a routerLink="/blog" class="titre-lien">le journal <span style="color: var(--jaune)">de bord.</span></a>
+      <a routerLink="/blog" class="titre-lien">le journal <span style="color: var(--text-jaune)">de bord.</span></a>
     </h2>
 
     <ul class="blog-cartes">
@@ -100,7 +80,7 @@
 
 <section id="contact" class="section-contact">
   <p class="section-eyebrow">un projet ensemble ?</p>
-  <h2 class="section-title">devenez<br><span style="color: var(--jaune)">partenaire.</span></h2>
+  <h2 class="section-title">devenez<br><span style="color: var(--text-jaune)">partenaire.</span></h2>
   <p class="contact-sub">votre marque sur une clio arlequin qui sillonne les pistes. parlons-en.</p>
 
   <a routerLink="/contact" class="hero-cta">nous écrire. →</a>

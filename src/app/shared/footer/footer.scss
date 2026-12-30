@@ -22,7 +22,7 @@
 }
 .footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
 .footer-nav a { font-size: 0.72rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); }
-.footer-nav a:hover { color: var(--jaune); }
+.footer-nav a:hover { color: var(--text-jaune); }
 
 .footer-bottom {
   display: flex;

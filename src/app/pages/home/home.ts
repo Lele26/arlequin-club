@@ -1,14 +1,14 @@
-import { afterNextRender, Component, computed, effect, ElementRef, inject, resource, viewChild } from '@angular/core';
+import { Component, computed, effect, inject, resource } from '@angular/core';
 import { DatePipe, NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { AccueilScroll } from '../../shared/accueil-scroll';
 import { ArticlesService, imageUrl } from '../../shared/articles.service';
-import { CarPanels } from '../../shared/car-panels/car-panels';
+import { Clio3d } from '../../shared/clio-3d/clio-3d';
 import { extrait, premiereImage } from '../../shared/extrait';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CarPanels, NgOptimizedImage, DatePipe],
+  imports: [RouterLink, Clio3d, NgOptimizedImage, DatePipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -26,8 +26,6 @@ export class Home {
   protected readonly scroll = inject(AccueilScroll);
   private positionARestaurer = this.scroll.consommer();
 
-  private heroVideo = viewChild<ElementRef<HTMLVideoElement>>('heroVideo');
-
   constructor() {
     // Retour depuis un article : on attend que les articles soient chargés (la page prend alors sa hauteur définitive)
     effect(() => {
@@ -35,17 +33,6 @@ export class Home {
       const y = this.positionARestaurer;
       this.positionARestaurer = null;
       setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' }), 50);
-    });
-
-    // L'attribut `muted` posé par Angular après coup n'est pas pris en compte par les navigateurs :
-    // sans muet réel, l'autoplay est bloqué après un rechargement (F5). On force donc muet + lecture.
-    afterNextRender(() => {
-      const video = this.heroVideo()?.nativeElement;
-      if (!video) return;
-      video.muted = true;
-      try {
-        video.play()?.catch(() => { /* lecture refusée : la vidéo reste sur son image d'aperçu */ });
-      } catch { /* environnement sans lecteur vidéo (tests) */ }
     });
   }
 }

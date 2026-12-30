@@ -15,10 +15,10 @@ export class Contact {
   private route = inject(ActivatedRoute);
 
   subjects = [
-    { value: 'sponsoring', label: 'devenir sponsor.', color: 'var(--rouge)' },
-    { value: 'soutien',    label: 'nous soutenir.',   color: 'var(--bleu)' },
-    { value: 'question',   label: 'une question.',    color: 'var(--jaune)' },
-    { value: 'autre',      label: 'autre.',           color: 'var(--vert)' },
+    { value: 'sponsoring', label: 'devenir sponsor.', color: 'var(--text-rouge)' },
+    { value: 'soutien',    label: 'nous soutenir.',   color: 'var(--text-bleu)' },
+    { value: 'question',   label: 'une question.',    color: 'var(--text-jaune)' },
+    { value: 'autre',      label: 'autre.',           color: 'var(--text-vert)' },
   ];
 
   /** Sujet présélectionné par un lien du type /contact?sujet=soutien (sinon « sponsoring »). */
