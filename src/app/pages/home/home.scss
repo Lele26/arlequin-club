@@ -3,10 +3,11 @@
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
-  min-height: calc(100dvh - var(--header-h) - 6px);
+  /* fills the screen under the header; svh, so the bars of a phone browser neither hide the bottom nor resize the car */
+  min-height: calc(100svh - var(--header-h) - 6px);
   padding: 1.5rem 2.5rem 2rem;
   overflow: hidden;
-  background: radial-gradient(ellipse 60% 45% at 50% 68%, #6b6e72 0, #34363a 55%, var(--noir) 100%);
+  background: radial-gradient(ellipse 60% 45% at 50% var(--light, 68%), #6b6e72 0, #34363a 55%, var(--noir) 100%);
 }
 
 .showroom-title {
@@ -14,7 +15,7 @@
   inset: 1rem 0 auto;
   font-family: 'Bebas Neue', sans-serif;
   font-weight: 400;
-  font-size: min(22vw, 34dvh);
+  font-size: min(17.5vw, 27svh);
   line-height: 0.8;
   letter-spacing: -0.035em;
   word-spacing: -0.02em;
@@ -31,7 +32,7 @@
 .showroom-car {
   min-height: 0;
   /* low enough to keep the title readable, and runs under the footer so the shadow is never cut */
-  margin: 36dvh -2.5rem -8.5rem;
+  margin: 24svh -2.5rem -8.5rem;
 }
 
 .showroom-foot {
@@ -47,15 +48,22 @@
   .hero-sub { color: var(--blanc); }
 }
 
-@media (max-width: 1100px) and (min-width: 901px) {
+@media (max-width: 1300px) and (min-width: 901px) {
   .showroom-foot .hero-sub { max-width: 11rem; } /* beside the car, not over it */
 }
 
 @media (max-width: 900px) {
-  .showroom { min-height: 0; }
-  /* the dvh limits keep the car on the first screen of a phone in landscape */
-  .showroom-title { font-size: min(23vw, 22dvh); }
-  .showroom-car { height: min(78vw, 50dvh); margin: min(31vw, 26dvh) -2.5rem 0; }
+  .showroom-title { font-size: min(23vw, 22svh); }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .showroom { --light: 58%; } /* the car sits higher */
+  .showroom-car { margin: min(30vw, 30svh) -2.5rem 0; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .showroom-car { margin-block: 23svh -7.5rem; }
+  .showroom-foot .hero-sub { max-width: 11rem; }
 }
 
 @media (max-width: 640px) {
